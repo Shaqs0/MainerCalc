@@ -1,0 +1,11 @@
+
+:root {
+    --font-montserrat: 'Montserrat';
+    --font-roboto: 'Roboto';
+    --button-and-input: #161A20;
+}
+
+body {
+  background-color: #262D37;
+}
+

@@ -1,4 +1,12 @@
 .none_radius {
     display: flex;
+    height: 10vh;
+    width: 100%;
 
+    border: none;
+    background-color: var(--button-and-input);
+}
+
+.none_radius ::selection {
+    border: none;
 }

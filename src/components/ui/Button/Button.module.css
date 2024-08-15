@@ -1,0 +1,18 @@
+.add_device {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    height: 6vh;
+    padding-left: 4%;
+    width: 100%;
+
+    border: none;
+    color: #26b7ec;
+    font-size: 16px;
+    font-weight: bolder;
+    background-color: var(--button-and-input);
+}
+
+.add_device p {
+    margin-left: 1%;
+}

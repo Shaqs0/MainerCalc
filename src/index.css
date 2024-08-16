@@ -1,8 +1,8 @@
 :root {
-    --button-and-input: #161A20;
+    --button-and-input: #363535;
 }
 
 body {
-  background-color: #262D37;
+  background-color: #232324;
+  height: 100%;
 }
-

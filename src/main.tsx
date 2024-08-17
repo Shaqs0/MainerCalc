@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import { DevicesPage, MainPage } from './pages';
+import { DevicesPage, MainPage, QuantityOfDevices } from './pages';
 
 const router = createBrowserRouter([
 	{
@@ -12,6 +12,10 @@ const router = createBrowserRouter([
 	{
 		path: '/devices',
 		element: <DevicesPage/>
+	},
+	{
+		path: '/quantity',
+		element: <QuantityOfDevices/>
 	}
 ]);
 

@@ -11,12 +11,12 @@ export function MainPage() {
 					<div className={styles.add_device}>
 						<Button appearence='add_device'>
 							<Plus/>
-							<p className={styles.no_underline}>Add Device</p>
+							<p className={styles.no_underline}>Добавить устройство</p>
 						</Button>
 					</div>
 				</Link>      
 				<div className={styles.input}>
-					<p>Electricity cost:</p>
+					<p>Стоимость электричества:</p>
 					<Input appearence="none_radius" placeholder='RUB/kWh'/>
 				</div>
 			</div>

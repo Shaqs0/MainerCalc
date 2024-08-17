@@ -4,5 +4,6 @@
 
 body {
   background-color: #232324;
+  overflow: hidden;
   height: 100%;
 }

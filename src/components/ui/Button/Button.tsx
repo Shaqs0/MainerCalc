@@ -7,6 +7,7 @@ export function Button ({ className, appearence = 'device', ...props }: ButtonPr
 		<button className={cn( className, {
 			[styles['device']]: appearence === 'device',
 			[styles['add_device']]: appearence === 'add_device',
+			[styles['next']]: appearence === 'next',
 		})} {...props}/>
 	);
 }

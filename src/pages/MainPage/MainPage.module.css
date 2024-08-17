@@ -36,4 +36,8 @@
     text-decoration: none;
 }
 
-
+.buttonWrapper {
+    width: 100%;  
+    box-sizing: border-box; 
+    text-align: center; 
+  }

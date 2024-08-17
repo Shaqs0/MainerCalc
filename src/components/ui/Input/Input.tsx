@@ -24,12 +24,11 @@ export function Input({ className, appearence = 'none_radius', placeholder, ...p
 				onChange={handleChange}
 				type="number"
 				{...props}
-				style={{ '--value-length': value.length } as React.CSSProperties}
 			/>
 			{placeholder && (
 				<span
 					className={cn(styles.placeholder, {
-						[styles.shifted]: value.length > 3,
+						[styles.shifted]: value.length > 0,
 					})}
 				>
 					{placeholder}

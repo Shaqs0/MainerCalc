@@ -1,45 +1,49 @@
 .inputWrapper {
-    position: relative;
-    width: 100%;
-  }
-  
-  .input {
-    height: 8vh;
-    padding: 12px;
-    width: 100%;
-    border: none;
-    border-radius: 4px;
-    background-color: var(--button-and-input);
-    font-size: 24px;
-    color: white;
-    box-sizing: border-box;
-  }
-  
-  .noneRadius:focus,
-  .radius:focus {
-    outline: none;
-  }
-  
-  .placeholder {
-    position: absolute;
-    left: 20%;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 22px;
-    font-weight: bold;
-    color: #838383;
-  }
-  
-  .shifted {
-    margin-left: 7%;
-  }
+  position: relative;
+  width: 100%;
+}
 
-  .radius {
-    border-radius: 15px;
+.input {
+  height: 8vh;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--button-and-input);
+  font-size: 24px;
+  color: white;
+  box-sizing: border-box;
+}
+
+.noneRadius:focus,
+.radius:focus {
+  outline: none;
+}
+
+.placeholder {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  font-weight: bold;
+  color: #838383;
+  transition: transform 0.2s ease, font-size 0.2s ease;
+}
+
+.shifted {
+  transform: translateY(-160%); 
+  font-size: 16px; 
+  color: #838383; 
+  left: 12px;
+}
+
+.radius {
+  border-radius: 15px;
+}
+
+@media (max-width: 380px) {
+  .placeholder {
+      left: 10px; 
   }
-  
-  @media (max-width: 380px) {
-    .placeholder {
-      left: 22%;
-    }
 }

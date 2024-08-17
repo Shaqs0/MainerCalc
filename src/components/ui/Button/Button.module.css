@@ -29,3 +29,13 @@
 .add_device p {
     margin-left: 1%;
 }
+
+.next {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 10vh;
+    width: 100%;
+    font-weight: 700;
+    font-size: 18px;
+}

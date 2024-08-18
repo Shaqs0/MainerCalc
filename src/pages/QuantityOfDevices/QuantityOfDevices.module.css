@@ -24,6 +24,7 @@
   height: auto; 
   width: 96%; 
   position: relative;
+  border-radius: 12px;
 }
 
 .input p {
@@ -35,7 +36,6 @@
 
 .buttonWrapper {
   width: 100%; 
-  padding: 10px; 
   box-sizing: border-box; 
   text-align: center; 
 }

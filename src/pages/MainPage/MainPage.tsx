@@ -19,9 +19,6 @@ export function MainPage() {
 					<p>Стоимость электричества:</p>
 					<Input appearence="none_radius" placeholder='RUB/kWh'/>
 				</div>
-				<div className={styles.buttonWrapper}>
-					<Button appearence='next'>NEXT</Button>
-				</div>
 			</div>
 		</div>
 	);

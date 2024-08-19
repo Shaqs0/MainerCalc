@@ -26,6 +26,7 @@ body {
     max-height: 80vh;
     box-sizing: border-box;
     overflow: hidden;
+    position: relative; 
 }
 
 .header {
@@ -35,17 +36,13 @@ body {
 
 .header p {
     margin: 10px 0;
-    font-size: 16px;
+    font-size: 24px;
+    font-weight: 700;
     color: #a0a0a0;
 }
 
 .incomeValue {
     font-size: 24px;
-    font-weight: bold;
-}
-
-.negative {
-    color: #ff4e4e;
 }
 
 .detailsContainer {
@@ -56,46 +53,63 @@ body {
     padding: 15px;
 }
 
-.footer {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px;
-    background-color: #232324;
-    border-radius: 5px;
-}
-
 .details {
-    background-color: #232324;
-    padding: 15px;
-    border-radius: 5px;
-    margin-bottom: 20px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .detailItem {
-    display: contents;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1rem;
+    padding: 10px 0;
+}
+
+.detailItem div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.detailItem div span {
+    margin-bottom: 2px;
 }
 
 .detailItem span:first-child {
-    font-weight: bold;
-    text-align: left;
-    margin-left: 10%;
+    display: flex;
+    align-items: center;
+    gap: 5px;
 }
 
-.detailItem span:not(:first-child) {
-    text-align: right;
-    margin-right: 25%;
-}
-
-.detailItem .btc {
-    grid-column: 2;
-}
-
+.detailItem .btc,
 .detailItem .usd {
-    grid-column: 2;
-    font-weight: bold;
+    text-align: right;
+}
+
+.btc {
+    font-size: 1rem;
+    color: #ffffff;
+}
+
+.usd {
+    font-size: 0.85rem;
+    color: #b0b0b0;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+    border-top: 2px solid #333;
+    margin-top: 10px;
+}
+
+.icon {
+    font-size: 0.85em;
+    vertical-align: middle;
 }
 
 .tabMenu {
@@ -141,14 +155,17 @@ body {
 .orderButton {
     background-color: #3b82f6;
     color: #ffffff;
-    width: 100%;
+    width: calc(100% - 30px); 
     padding: 10px;
     border: none;
     border-radius: 5px;
     font-size: 14px;
     cursor: pointer;
     transition: background-color 0.3s ease;
-    margin-top: auto;
+    position: absolute; 
+    bottom: 0; 
+    left: 15px; 
+    margin-top: 0; 
     height: 8vh;
 }
 
@@ -160,10 +177,6 @@ body {
     .container {
         max-width: 100%;
         padding: 15px;
-    }
-
-    .header p {
-        font-size: 14px;
     }
 
     .incomeValue {

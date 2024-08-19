@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import styles from './Income.module.css';
+import { Bitcoin, Coins, HandCoins, Zap } from 'lucide-react';
 
 const formatNumber = (number:number, fractionDigits = 2) => {
 	return number.toLocaleString('en-US', {
@@ -18,23 +19,29 @@ export function IncomePage() {
 				<div className={styles.detailsContainer}>
 					<div className={styles.details}>
 						<div className={styles.detailItem}>
-							<span>Income:</span>
-							<span className={styles.btc}>{formatNumber(0.00051088, 8)} BTC</span>
-							<span className={styles.usd}>{formatNumber(30.63)} USD</span>
+							<span><Coins className={styles.icon}/>Income:</span>
+							<div>
+								<span className={styles.btc}>{formatNumber(0.00051088, 8)} BTC</span><br />
+								<span className={styles.usd}>{formatNumber(30.63)} USD</span>
+							</div>
 						</div>
 						<div className={styles.detailItem}>
-							<span>Electricity cost:</span>
-							<span className={styles.btc}>{formatNumber(69.58141043, 8)} BTC</span>
-							<span className={styles.usd}>{formatNumber(4171392.00)} USD</span>
+							<span><Zap className={styles.icon}/>Electricity cost:</span>
+							<div>
+								<span className={styles.btc}>{formatNumber(69.58141043, 8)} BTC</span><br />
+								<span className={styles.usd}>{formatNumber(4171392.00)} USD</span>
+							</div>
 						</div>
 						<div className={styles.detailItem}>
-							<span>Profit:</span>
-							<span className={`${styles.btc} ${styles.negative}`}>{formatNumber(-69.58089955, 8)} BTC</span>
-							<span className={`${styles.usd} ${styles.negative}`}>{formatNumber(-4171361.37)} USD</span>
+							<span><HandCoins className={styles.icon}/>Profit:</span>
+							<div>
+								<span className={`${styles.btc} ${styles.negative}`}>{formatNumber(-69.58089955, 8)} BTC</span><br />
+								<span className={`${styles.usd} ${styles.negative}`}>{formatNumber(-4171361.37)} USD</span>
+							</div>
 						</div>
 					</div>
 					<div className={styles.footer}>
-						<span>Bitcoin price:</span>
+						<span><Bitcoin className={styles.icon}/>Bitcoin price:</span>
 						<span>{formatNumber(59949.81)} USD</span>
 					</div>
 				</div>
@@ -44,24 +51,30 @@ export function IncomePage() {
 				<div className={styles.detailsContainer}>
 					<div className={styles.details}>
 						<div className={styles.detailItem}>
-							<span>Income:</span>
-							<span className={styles.btc}>{formatNumber(0.00357616, 8)} BTC</span>
-							<span className={styles.usd}>{formatNumber(214.41)} USD</span>
+							<span><Coins className={styles.icon}/>Income:</span>
+							<div>
+								<span className={styles.btc}>{formatNumber(0.00043575, 8)} BTC</span><br />
+								<span className={styles.usd}>{formatNumber(25.31)} USD</span>
+							</div>
 						</div>
 						<div className={styles.detailItem}>
-							<span>Electricity cost:</span>
-							<span className={styles.btc}>{formatNumber(487.0708729, 8)} BTC</span>
-							<span className={styles.usd}>{formatNumber(29199744.00)} USD</span>
+							<span><Zap className={styles.icon}/>Electricity cost:</span>
+							<div>
+								<span className={styles.btc}>{formatNumber(0.00000000, 8)} BTC</span><br />
+								<span className={styles.usd}>{formatNumber(0.00)} USD</span>
+							</div>
 						</div>
 						<div className={styles.detailItem}>
-							<span>Profit:</span>
-							<span className={`${styles.btc} ${styles.negative}`}>{formatNumber(-487.06729674, 8)} BTC</span>
-							<span className={`${styles.usd} ${styles.negative}`}>{formatNumber(-29199529.59)} USD</span>
+							<span><HandCoins className={styles.icon}/>Profit:</span>
+							<div>
+								<span className={styles.btc}>{formatNumber(0.00043575, 8)} BTC</span><br />
+								<span className={styles.usd}>{formatNumber(25.31)} USD</span>
+							</div>
 						</div>
 					</div>
 					<div className={styles.footer}>
-						<span>Bitcoin price:</span>
-						<span>{formatNumber(59949.81)} USD</span>
+						<span><Bitcoin className={styles.icon}/>Bitcoin price:</span>
+						<span>{formatNumber(58084.97)} USD</span>
 					</div>
 				</div>
 			);
@@ -70,23 +83,29 @@ export function IncomePage() {
 				<div className={styles.detailsContainer}>
 					<div className={styles.details}>
 						<div className={styles.detailItem}>
-							<span>Income:</span>
-							<span className={styles.btc}>{formatNumber(0.01523064, 8)} BTC</span>
-							<span className={styles.usd}>{formatNumber(914.49)} USD</span>
+							<span><Coins className={styles.icon}/>Income:</span>
+							<div>
+								<span className={styles.btc}>{formatNumber(0.01523064, 8)} BTC</span><br />
+								<span className={styles.usd}>{formatNumber(914.49)} USD</span>
+							</div>
 						</div>
 						<div className={styles.detailItem}>
-							<span>Electricity cost:</span>
-							<span className={styles.btc}>{formatNumber(2087.44243056, 8)} BTC</span>
-							<span className={styles.usd}>{formatNumber(125131776.00)} USD</span>
+							<span><Zap className={styles.icon}/>Electricity cost:</span>
+							<div>
+								<span className={styles.btc}>{formatNumber(2087.44243056, 8)} BTC</span><br />
+								<span className={styles.usd}>{formatNumber(125131776.00)} USD</span>
+							</div>
 						</div>
 						<div className={styles.detailItem}>
-							<span>Profit:</span>
-							<span className={`${styles.btc} ${styles.negative}`}>{formatNumber(-2087.42719992, 8)} BTC</span>
-							<span className={`${styles.usd} ${styles.negative}`}>{formatNumber(-125130861.51)} USD</span>
+							<span><HandCoins className={styles.icon}/>Profit:</span>
+							<div>
+								<span className={`${styles.btc} ${styles.negative}`}>{formatNumber(-2087.42719992, 8)} BTC</span><br />
+								<span className={`${styles.usd} ${styles.negative}`}>{formatNumber(-125130861.51)} USD</span>
+							</div>
 						</div>
 					</div>
 					<div className={styles.footer}>
-						<span>Bitcoin price:</span>
+						<span><Bitcoin className={styles.icon}/>Bitcoin price:</span>
 						<span>{formatNumber(59949.81)} USD</span>
 					</div>
 				</div>
@@ -127,8 +146,8 @@ export function IncomePage() {
 					</button>
 				</div>
 				{renderContent()}
-				<button className={styles.orderButton}>ORDER ASIC-MINERS</button>
 			</div>
+			<button className={styles.orderButton}>ORDER ASIC-MINERS</button>
 		</div>
 	);
 }

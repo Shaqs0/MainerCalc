@@ -1,9 +1,9 @@
 :root {
-    --button-and-input: #363535;
+    --button-and-input: #2C2C2C;
 }
 
 body {
-  background-color: #232324;
+  background-color: #1E1E1E;
   overflow: hidden;
   height: 100%;
 }

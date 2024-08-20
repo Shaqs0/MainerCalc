@@ -8,6 +8,9 @@
     border: none;
 }
 
+.device p {
+    color: white;
+}
 .add_device {
     display: flex;
     justify-content: start;

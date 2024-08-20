@@ -1,14 +1,63 @@
+import axios from 'axios';
 import { DeviceCard } from '../../components/shared';
+import { PREFIX } from '../../helpers/API';
 import styles from './DevicesPage.module.css';
+import { useDispatch, useSelector } from 'react-redux';
+import { setDeviceData } from '../../store/deviceCardSlice';
+import { useEffect } from 'react';
+import { RootState } from '../../store/store';
+
+export interface Device {
+  id: string;
+  imageUrl?: string;
+  title: string;
+}
 
 export function DevicesPage () {
+	const dispatch = useDispatch();
+	const devices = useSelector((state: RootState) => state.device.devices);
+
+	const fetchData = async () => {
+		try {
+			const response = await axios.get(`${PREFIX}/product/brand`, {
+				headers: {
+					'Content-Type': 'application/json',
+					'ngrok-skip-browser-warning': 'any_value',
+				},
+			});
+			const data: string[] = response.data;
+
+			const deviceObjects: Device[] = data.map((title, index) => ({
+				id: `device-${index}`,
+				title,
+				imageUrl: '/path/to/default-image.jpg'
+			}));
+
+			dispatch(setDeviceData(deviceObjects));
+			console.log('Data stored in Redux:', deviceObjects);
+		} catch (error) {
+			console.error(`Error fetching data: ${error}`);
+		}
+	};
+
+	useEffect(() => {
+		fetchData();
+		console.log('Data fetch initiated');
+	}, [dispatch]);
+
 	return (
 		<div className={styles.content}>
 			<p className={styles.title}>
-				Выберите производителя
+        Выберите производителя
 			</p>
-			<div className={styles.card}>
-				<DeviceCard/>
+			<div className={styles.cardContainer}>
+				{devices.map((device: Device) => (
+					<DeviceCard 
+						key={device.id}
+						imageSrc={device.imageUrl || '/path/to/default-image.jpg'}
+						title={device.title}
+					/>
+				))}
 			</div>
 		</div>
 	);

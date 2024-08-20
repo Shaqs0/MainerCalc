@@ -2,3 +2,4 @@ export {MainPage} from './MainPage/MainPage';
 export {DevicesPage} from './DevicesPage/DevicesPage';
 export {QuantityOfDevices} from './QuantityOfDevices/QuantityOfDevices';
 export {IncomePage} from './IncomePage/IncomePage';
+export {CartPage} from './Cart/CartPage';

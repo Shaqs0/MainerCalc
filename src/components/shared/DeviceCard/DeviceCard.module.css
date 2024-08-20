@@ -4,38 +4,81 @@
 	align-items: center;
 	border-radius: 10px;
 	padding: 15px;
-	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 	transition: transform 0.2s;
-}
-
-.content:hover {
+  }
+  
+  .content:hover {
 	transform: scale(1.05);
-}
-
-.image {
+  }
+  
+  .image {
 	width: 100%;
 	height: auto;
 	border-radius: 10px;
 	object-fit: cover;
-}
-
-.textContainer {
+  }
+  
+  .textContainer {
 	text-align: center;
 	margin: 10px 0;
-}
-
-.title {
+  }
+  
+  .title {
 	font-size: 18px;
 	font-weight: bold;
 	color: #333;
-}
-
-.description {
+	
+  }
+  
+  .description {
 	font-size: 14px;
 	color: #666;
 	margin-top: 5px;
-}
-
-button {
-	margin-top: 10px;
-}
+  }
+  
+  .button {
+	display: flex;
+	align-items: center;
+	padding: 10px;
+	border: none;
+	background: #007bff;
+	color: white;
+	border-radius: 10px;
+	cursor: pointer;
+	transition: background 0.2s;
+  }
+  
+  .button:hover {
+	background: #0056b3;
+  }
+  
+  .buttonContent {
+	display: flex;
+	align-items: center;
+	width: 100%;
+  }
+  
+  .buttonImage {
+	width: 50px;
+	height: 50px;
+	border-radius: 50%;
+	margin-right: 10px;
+	object-fit: cover;
+  }
+  
+  .buttonText {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+  }
+  
+  .buttonTitle {
+	font-size: 16px;
+	font-weight: bold;
+  }
+  
+  .buttonHashrate {
+	font-size: 14px;
+	color: #ddd;
+  }
+  

@@ -5,6 +5,7 @@ import styles from './DevicesPage.module.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { setDeviceData } from '../../store/deviceCardSlice';
 import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { RootState } from '../../store/store';
 
 export interface Device {
@@ -13,13 +14,14 @@ export interface Device {
   title: string;
 }
 
-export function DevicesPage () {
+export function DevicesPage() {
 	const dispatch = useDispatch();
 	const devices = useSelector((state: RootState) => state.device.devices);
+	const navigate = useNavigate();
 
 	const fetchData = async () => {
 		try {
-			const response = await axios.get(`${PREFIX}/product/brand`, {
+			const response = await axios.get<string[]>(`${PREFIX}/product/brand`, {
 				headers: {
 					'Content-Type': 'application/json',
 					'ngrok-skip-browser-warning': 'any_value',
@@ -40,6 +42,28 @@ export function DevicesPage () {
 		}
 	};
 
+	const handleDeviceClick = async (brand: string) => {
+		try {
+			const response = await axios.get(`${PREFIX}/product/product/lite`, {
+				headers: {
+					'Content-Type': 'application/json',
+					'ngrok-skip-browser-warning': 'any_value',
+				},
+				params: { brand },
+			});
+
+			const modelsData = response.data;
+
+			if (Array.isArray(modelsData) && modelsData.length > 0) {
+				navigate('/models', { state: { modelsData, brand } });
+			} else {
+				console.error('Invalid data format received:', modelsData);
+			}
+		} catch (error) {
+			console.error(`Error fetching model data for ${brand}: ${error}`);
+		}
+	};
+
 	useEffect(() => {
 		fetchData();
 		console.log('Data fetch initiated');
@@ -47,16 +71,19 @@ export function DevicesPage () {
 
 	return (
 		<div className={styles.content}>
-			<p className={styles.title}>
-        Выберите производителя
-			</p>
+			<p className={styles.title}>Выберите производителя</p>
 			<div className={styles.cardContainer}>
 				{devices.map((device: Device) => (
-					<DeviceCard 
+					<div
 						key={device.id}
-						imageSrc={device.imageUrl || '/path/to/default-image.jpg'}
-						title={device.title}
-					/>
+						onClick={() => handleDeviceClick(device.title)} 
+						className={styles.cardWrapper}
+					>
+						<DeviceCard 
+							imageSrc={device.imageUrl || '/path/to/default-image.jpg'}
+							title={device.title}
+						/>
+					</div>
 				))}
 			</div>
 		</div>

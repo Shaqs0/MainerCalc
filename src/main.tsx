@@ -5,6 +5,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { CartPage, DevicesPage, IncomePage, MainPage, QuantityOfDevices } from './pages';
 import { Provider } from 'react-redux';
 import { store } from './store/store';
+import { ModelsPage } from './pages/ModelsPage/ModelsPage';
 
 const router = createBrowserRouter([
 	{
@@ -14,6 +15,10 @@ const router = createBrowserRouter([
 	{
 		path: '/devices',
 		element: <DevicesPage/>
+	},
+	{
+		path: '/models',
+		element: <ModelsPage/>
 	},
 	{
 		path: '/quantity',

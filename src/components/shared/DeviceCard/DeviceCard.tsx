@@ -4,15 +4,19 @@ import styles from './DeviceCard.module.css';
 interface DeviceCardProps {
 	imageSrc: string;
 	title: string;
+	description?: string; 
 }
 
-export function DeviceCard({ imageSrc, title }: DeviceCardProps) {
+export function DeviceCard({ imageSrc, title, description }: DeviceCardProps) {
 	return (
 		<div className={styles.content}>
 			<img src={imageSrc} alt={title} className={styles.image} />
-			<h3 className={styles.title}>{title}</h3>
+			<div className={styles.textContainer}>
+				<h3 className={styles.title}>{title}</h3>
+				{description && <p className={styles.description}>{description}</p>}
+			</div>
 			<Button appearence='device'>
-				{title}  
+				Подробнее
 			</Button>
 		</div>
 	);

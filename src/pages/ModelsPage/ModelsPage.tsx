@@ -19,31 +19,28 @@ export function ModelsPage() {
 	const { modelsData: initialModelsData, brand } = location.state || {};
 	const [modelsData, setModelsData] = useState<Model[]>([]);
 
-	useEffect(() => {
-		if (initialModelsData) {
-			fetchImages(initialModelsData);
-		}
-	}, [initialModelsData]);
-
+	// Функция для загрузки изображений
 	const fetchImages = async (models: Model[]) => {
 		const modelsWithImages = await Promise.all(models.map(async (model) => {
 			try {
-				if (model.imageId) {
+				// Убедимся, что у модели есть imageId, и он больше или равен 2
+				if (model.imageId && model.imageId >= 2) {
 					const imageResponse = await axios.get(`${PREFIX}/product/image`, {
 						headers: {
 							'Content-Type': 'application/json',
 							'ngrok-skip-browser-warning': 'any_value',
 						},
 						params: { imageId: model.imageId },
-						responseType: 'blob',
+						responseType: 'blob', // Ожидаем бинарный ответ
 					});
 
+					// Создаем URL для отображения изображения
 					const imageUrl = URL.createObjectURL(imageResponse.data);
 					return { ...model, imageUrl };
 				}
 				return model;
 			} catch (error) {
-				console.error(`Error fetching image for model ${model.id}:`, error);
+				console.error(`Ошибка при загрузке изображения для модели ${model.id}:`, error);
 				return model;
 			}
 		}));
@@ -51,9 +48,16 @@ export function ModelsPage() {
 		setModelsData(modelsWithImages);
 	};
 
+	// Выполнение загрузки изображений после первого рендера
+	useEffect(() => {
+		if (initialModelsData && initialModelsData.length > 0) {
+			fetchImages(initialModelsData);
+		}
+	}, [initialModelsData]);
+
 	return (
 		<div className={styles.container}>
-			<h1>Models for {brand}</h1>
+			<h1>Модели для {brand}</h1>
 			{modelsData.length > 0 ? (
 				modelsData.map((model) => (
 					<DeviceCard
@@ -64,7 +68,7 @@ export function ModelsPage() {
 					/>
 				))
 			) : (
-				<p>No models found for {brand}</p>
+				<p>Модели для {brand} не найдены</p>
 			)}
 		</div>
 	);

@@ -1,12 +1,12 @@
-import styles from './ShopDevicesPage.module.css';
 import axios from 'axios';
-import { DeviceCard } from '../../components/shared';
-import { PREFIX } from '../../helpers/API';
-import { useDispatch, useSelector } from 'react-redux';
-import { setDeviceData } from '../../store/deviceCardSlice';
 import { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { setDeviceData } from '../../store/deviceCardSlice';
+import { DeviceCard } from '../../components/shared';
 import { RootState } from '../../store/store';
+import styles from './ShopDevicesPage.module.css';
+import { PREFIX } from '../../helpers/API';
 
 export interface Device {
   id: string;
@@ -14,8 +14,7 @@ export interface Device {
   title: string;
 }
 
-
-export function ShopDevicesPage () {
+export function ShopDevicesPage() {
 	const dispatch = useDispatch();
 	const devices = useSelector((state: RootState) => state.device.devices);
 	const navigate = useNavigate();
@@ -33,7 +32,7 @@ export function ShopDevicesPage () {
 			const deviceObjects: Device[] = data.map((title, index) => ({
 				id: `device-${index}`,
 				title,
-				imageUrl: '/path/to/default-image.jpg'
+				imageUrl: '/path/to/default-image.jpg',
 			}));
 
 			dispatch(setDeviceData(deviceObjects));
@@ -45,18 +44,21 @@ export function ShopDevicesPage () {
 
 	const handleDeviceClick = async (brand: string) => {
 		try {
-			const response = await axios.get(`${PREFIX}/product/product/lite`, {
+		
+			const response = await axios.get(`${PREFIX}/product/product`, {
 				headers: {
 					'Content-Type': 'application/json',
 					'ngrok-skip-browser-warning': 'any_value',
 				},
-				params: { brand },
+				params: { brand }, 
 			});
 
 			const modelsData = response.data;
 
 			if (Array.isArray(modelsData) && modelsData.length > 0) {
-				navigate('/models', { state: { modelsData, brand } });
+				
+				const deviceDetails = modelsData[0]; 
+				navigate('/shop', { state: { modelsData, brand, deviceDetails } });
 			} else {
 				console.error('Invalid data format received:', modelsData);
 			}

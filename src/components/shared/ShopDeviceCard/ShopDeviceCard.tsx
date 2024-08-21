@@ -1,0 +1,46 @@
+import { useState } from 'react';
+import styles from './ShopDeviceCard.module.css';
+import { Button } from '../../ui';
+
+interface ShopDeviceCardProps {
+  imageSrc: string;
+  title: string;
+  hashrate: string; // например, "120 TH/s"
+  price: string; // например, "1200 USDT"
+}
+
+export function ShopDeviceCard({ imageSrc, title, hashrate, price }: ShopDeviceCardProps) {
+	const [quantity, setQuantity] = useState(0);
+
+	const handleAdd = () => {
+		setQuantity(prevQuantity => prevQuantity + 1);
+	};
+
+	const handleRemove = () => {
+		if (quantity > 0) {
+			setQuantity(prevQuantity => prevQuantity - 1);
+		}
+	};
+
+	return (
+		<div className={styles.container}>
+			<img src={imageSrc} alt={title} className={styles.image} />
+			<div className={styles.details}>
+				<span className={styles.title}>{title}</span>
+				<span className={styles.hashrate}>{hashrate}</span>
+				<span className={styles.price}>{price}</span>
+			</div>
+			<div className={styles.actions}>
+				{quantity > 0 ? (
+					<div className={styles.quantityControl}>
+						<Button onClick={handleRemove}>-</Button>
+						<span className={styles.quantity}>{quantity}</span>
+						<Button onClick={handleAdd}>+</Button>
+					</div>
+				) : (
+					<Button onClick={handleAdd} className={styles.addButton}>ADD</Button>
+				)}
+			</div>
+		</div>
+	);
+}

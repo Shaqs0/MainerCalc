@@ -1,4 +1,3 @@
-
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { Device } from '../pages/DevicesPage/DevicesPage';
 

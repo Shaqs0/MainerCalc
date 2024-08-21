@@ -6,8 +6,9 @@ import styles from './QuantityOfDevices.module.css';
 export function QuantityOfDevices() {
 	const location = useLocation();
 	const navigate = useNavigate();
-	const { selectedModel, electricityCost } = location.state || {};
+	const { selectedModel, brand } = location.state || {};
 	const [deviceQuantity, setDeviceQuantity] = useState('');
+	const [electricityCost, setElectricityCost] = useState('');
 
 	const handleNextClick = () => {
 		navigate('/total', { 
@@ -32,9 +33,19 @@ export function QuantityOfDevices() {
 					className={styles.input}
 				/>
 			</div>
+			<div>
+				<p className={styles.title}>Стоимость электроэнергии</p>
+				<Input
+					appearence="radius"
+					placeholder="RUB/kWh"
+					value={electricityCost}
+					onChange={(e) => setElectricityCost(e.target.value)}
+					className={styles.input}
+				/>
+			</div>
 			<div className={styles.buttonWrapper}>
 				<Button appearence="next" onClick={handleNextClick}>
-                    NEXT
+          NEXT
 				</Button>
 			</div>
 		</div>

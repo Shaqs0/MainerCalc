@@ -55,7 +55,7 @@ export function ModelsPage() {
 	}, [initialModelsData]);
 
 	const handleModelClick = (model: Model) => {
-		// Переход на страницу /quantity с передачей выбранной модели
+		// Переход на страницу /quantity с передачей выбранной модели и бренда
 		navigate('/quantity', { state: { selectedModel: model, brand } });
 	};
 
@@ -68,7 +68,7 @@ export function ModelsPage() {
 						<DeviceCard
 							imageSrc={model.imageUrl || '/path/to/default-image.jpg'}
 							title={model.name}
-							description={` ${model.hashrate} TH/s`}
+							description={`${model.hashrate} TH/s`}
 						/>
 					</div>
 				))

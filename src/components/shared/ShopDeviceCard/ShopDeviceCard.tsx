@@ -5,11 +5,12 @@ import { Button } from '../../ui';
 interface ShopDeviceCardProps {
   imageSrc: string;
   title: string;
-  hashrate: string; // например, "120 TH/s"
-  price: string; // например, "1200 USDT"
+  hashrate: string;
+  priceRUB: string; // Цена в рублях
+  priceUSDT: string; // Цена в USDT
 }
 
-export function ShopDeviceCard({ imageSrc, title, hashrate, price }: ShopDeviceCardProps) {
+export function ShopDeviceCard({ imageSrc, title, hashrate, priceRUB, priceUSDT }: ShopDeviceCardProps) {
 	const [quantity, setQuantity] = useState(0);
 
 	const handleAdd = () => {
@@ -28,7 +29,8 @@ export function ShopDeviceCard({ imageSrc, title, hashrate, price }: ShopDeviceC
 			<div className={styles.details}>
 				<span className={styles.title}>{title}</span>
 				<span className={styles.hashrate}>{hashrate}</span>
-				<span className={styles.price}>{price}</span>
+				<span className={styles.price}>Цена (RUB): {priceRUB}</span>
+				<span className={styles.price}>Цена (USDT): {priceUSDT}</span>
 			</div>
 			<div className={styles.actions}>
 				{quantity > 0 ? (
@@ -38,7 +40,7 @@ export function ShopDeviceCard({ imageSrc, title, hashrate, price }: ShopDeviceC
 						<Button onClick={handleAdd}>+</Button>
 					</div>
 				) : (
-					<Button onClick={handleAdd} className={styles.addButton}>ADD</Button>
+					<Button onClick={handleAdd} className={styles.addButton}>Добавить</Button>
 				)}
 			</div>
 		</div>

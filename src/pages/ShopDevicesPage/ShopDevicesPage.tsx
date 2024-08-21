@@ -44,21 +44,24 @@ export function ShopDevicesPage() {
 
 	const handleDeviceClick = async (brand: string) => {
 		try {
-		
 			const response = await axios.get(`${PREFIX}/product/product`, {
 				headers: {
 					'Content-Type': 'application/json',
 					'ngrok-skip-browser-warning': 'any_value',
 				},
-				params: { brand }, 
+				params: { brand },
 			});
-
+      
 			const modelsData = response.data;
-
+      
 			if (Array.isArray(modelsData) && modelsData.length > 0) {
-				
-				const deviceDetails = modelsData[0]; 
-				navigate('/shop', { state: { modelsData, brand, deviceDetails } });
+				navigate('/shop', {
+					state: {
+						modelsData,
+						brand,
+						deviceDetails: modelsData[0], 
+					},
+				});
 			} else {
 				console.error('Invalid data format received:', modelsData);
 			}
@@ -66,6 +69,7 @@ export function ShopDevicesPage() {
 			console.error(`Error fetching model data for ${brand}: ${error}`);
 		}
 	};
+      
 
 	useEffect(() => {
 		fetchData();

@@ -1,23 +1,49 @@
+import axios from 'axios';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import styles from './ShopPage.module.css';
 import { ShopDeviceCard } from '../../components/shared';
+import { PREFIX } from '../../helpers/API';
 
 export function ShopPage() {
 	const location = useLocation();
-	const models = location.state?.modelsData || [];
-	const brand = location.state?.brand || 'Неизвестный бренд'; 
+	const { modelsData, brand } = location.state || {};
+	const [images, setImages] = useState<string[]>([]);
+
+	useEffect(() => {
+		const fetchImages = async () => {
+			try {
+				const imagePromises = modelsData.map(async (model: any) => {
+					const response = await axios.get(`${PREFIX}/product/image`, {
+						responseType: 'blob',
+						params: { imageId: model.imageId }, 
+					});
+					const imageUrl = URL.createObjectURL(response.data);
+					return imageUrl;
+				});
+
+				const imageUrls = await Promise.all(imagePromises); 
+				setImages(imageUrls); 
+			} catch (error) {
+				console.error('Error fetching images:', error);
+			}
+		};
+
+		fetchImages();
+	}, []); 
 
 	return (
 		<div className={styles.container}>
 			<h1 className={styles.title}>Товары бренда: {brand}</h1>
 			<div className={styles.cardContainer}>
-				{models.map((model: any, index: number) => (
+				{modelsData.map((model: any, index: number) => (
 					<ShopDeviceCard
 						key={index}
-						imageSrc={model.imageUrl || '/path/to/default-image.jpg'} 
-						title={model.name} 
-						hashrate={model.hashrate} 
-						price={model.price || 'Не указана'} 
+						imageSrc={images[index] || '/path/to/default-image.jpg'} 
+						title={model.name}
+						hashrate={`${model.hashrate} TH/s`}
+						priceRUB={`${model.priceRUB} RUB`}
+						priceUSDT={`${model.priceUSDT} USDT`}
 					/>
 				))}
 			</div>

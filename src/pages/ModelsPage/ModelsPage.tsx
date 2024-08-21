@@ -19,11 +19,9 @@ export function ModelsPage() {
 	const { modelsData: initialModelsData, brand } = location.state || {};
 	const [modelsData, setModelsData] = useState<Model[]>([]);
 
-	// Функция для загрузки изображений
 	const fetchImages = async (models: Model[]) => {
 		const modelsWithImages = await Promise.all(models.map(async (model) => {
 			try {
-				// Убедимся, что у модели есть imageId, и он больше или равен 2
 				if (model.imageId && model.imageId >= 2) {
 					const imageResponse = await axios.get(`${PREFIX}/product/image`, {
 						headers: {
@@ -31,10 +29,10 @@ export function ModelsPage() {
 							'ngrok-skip-browser-warning': 'any_value',
 						},
 						params: { imageId: model.imageId },
-						responseType: 'blob', // Ожидаем бинарный ответ
+						responseType: 'blob', 
 					});
 
-					// Создаем URL для отображения изображения
+
 					const imageUrl = URL.createObjectURL(imageResponse.data);
 					return { ...model, imageUrl };
 				}
@@ -48,7 +46,6 @@ export function ModelsPage() {
 		setModelsData(modelsWithImages);
 	};
 
-	// Выполнение загрузки изображений после первого рендера
 	useEffect(() => {
 		if (initialModelsData && initialModelsData.length > 0) {
 			fetchImages(initialModelsData);
@@ -64,7 +61,7 @@ export function ModelsPage() {
 						key={model.id}
 						imageSrc={model.imageUrl || '/path/to/default-image.jpg'}
 						title={model.name}
-						description={`Hashrate: ${model.hashrate} TH/s`}
+						description={` ${model.hashrate} TH/s`}
 					/>
 				))
 			) : (

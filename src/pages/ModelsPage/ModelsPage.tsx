@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { DeviceCard } from '../../components/shared';
@@ -16,32 +16,34 @@ interface Model {
 
 export function ModelsPage() {
 	const location = useLocation();
+	const navigate = useNavigate();
 	const { modelsData: initialModelsData, brand } = location.state || {};
 	const [modelsData, setModelsData] = useState<Model[]>([]);
 
 	const fetchImages = async (models: Model[]) => {
-		const modelsWithImages = await Promise.all(models.map(async (model) => {
-			try {
-				if (model.imageId && model.imageId >= 2) {
-					const imageResponse = await axios.get(`${PREFIX}/product/image`, {
-						headers: {
-							'Content-Type': 'application/json',
-							'ngrok-skip-browser-warning': 'any_value',
-						},
-						params: { imageId: model.imageId },
-						responseType: 'blob', 
-					});
+		const modelsWithImages = await Promise.all(
+			models.map(async (model) => {
+				try {
+					if (model.imageId && model.imageId >= 2) {
+						const imageResponse = await axios.get(`${PREFIX}/product/image`, {
+							headers: {
+								'Content-Type': 'application/json',
+								'ngrok-skip-browser-warning': 'any_value',
+							},
+							params: { imageId: model.imageId },
+							responseType: 'blob',
+						});
 
-
-					const imageUrl = URL.createObjectURL(imageResponse.data);
-					return { ...model, imageUrl };
+						const imageUrl = URL.createObjectURL(imageResponse.data);
+						return { ...model, imageUrl };
+					}
+					return model;
+				} catch (error) {
+					console.error(`Ошибка при загрузке изображения для модели ${model.id}:`, error);
+					return model;
 				}
-				return model;
-			} catch (error) {
-				console.error(`Ошибка при загрузке изображения для модели ${model.id}:`, error);
-				return model;
-			}
-		}));
+			})
+		);
 
 		setModelsData(modelsWithImages);
 	};
@@ -52,17 +54,23 @@ export function ModelsPage() {
 		}
 	}, [initialModelsData]);
 
+	const handleModelClick = (model: Model) => {
+		// Переход на страницу /quantity с передачей выбранной модели
+		navigate('/quantity', { state: { selectedModel: model, brand } });
+	};
+
 	return (
 		<div className={styles.container}>
 			<h1>Модели для {brand}</h1>
 			{modelsData.length > 0 ? (
 				modelsData.map((model) => (
-					<DeviceCard
-						key={model.id}
-						imageSrc={model.imageUrl || '/path/to/default-image.jpg'}
-						title={model.name}
-						description={` ${model.hashrate} TH/s`}
-					/>
+					<div key={model.id} onClick={() => handleModelClick(model)}>
+						<DeviceCard
+							imageSrc={model.imageUrl || '/path/to/default-image.jpg'}
+							title={model.name}
+							description={` ${model.hashrate} TH/s`}
+						/>
+					</div>
 				))
 			) : (
 				<p>Модели для {brand} не найдены</p>

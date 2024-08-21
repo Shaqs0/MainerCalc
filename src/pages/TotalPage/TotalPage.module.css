@@ -1,0 +1,120 @@
+/* DevicePage.module.css */
+
+.container {
+    background-color: #1e2a38;
+    color: white;
+    padding: 20px;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .topContent {
+    flex-grow: 1;
+    overflow-y: auto; /* Добавляем прокрутку, если контент занимает много места */
+  }
+  
+  .deviceCard {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #2b3a4a;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    width: 100%;
+  }
+  
+  .deviceImage {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .deviceInfo {
+    flex-grow: 1;
+    margin-left: 10px;
+  }
+  
+  .deviceName {
+    font-weight: bold;
+    margin: 0;
+  }
+  
+  .deviceHashrate {
+    margin: 0;
+    font-size: 0.9em;
+    color: #9ea9b8;
+  }
+  
+  .quantityControls {
+    display: flex;
+    align-items: center;
+  }
+  
+  .quantityButton, .deleteButton {
+    background-color: #3b4a5a;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    margin: 0 5px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .quantityButton:hover, .deleteButton:hover {
+    background-color: #4c5d6d;
+  }
+  
+  .quantity {
+    font-weight: bold;
+    margin: 0 5px;
+  }
+  
+  .addDeviceButton {
+    background-color: transparent;
+    color: #68a7ff;
+    border: none;
+    margin: 15px 0;
+    cursor: pointer;
+    width: 100%;
+    text-align: left;
+  }
+  
+  .addDeviceButton:hover {
+    color: #9ec1ff;
+  }
+  
+  .electricityCost {
+    background-color: #2b3a4a;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .bottomButtonWrapper {
+    display: flex;
+    justify-content: center;
+    padding-top: 10px;
+  }
+  
+  .nextButton {
+    background-color: #68a7ff;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  
+  .nextButton:hover {
+    background-color: #9ec1ff;
+  }
+  

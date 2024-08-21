@@ -8,13 +8,11 @@
 }
 
 .order {
-  background-color: #1d2433;
   padding: 20px;
   border-radius: 10px;
   width: 90vw;
   max-width: 600px;
   color: white;
-  font-family: 'Arial', sans-serif;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -86,7 +84,7 @@
 .checkoutOptions {
   display: flex;
   flex-direction: column;
-  margin-top: 20vh;
+  margin-top: 3vh;
   margin-bottom: 20px;
 }
 

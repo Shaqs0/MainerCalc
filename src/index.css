@@ -1,11 +1,37 @@
+@font-face {
+  font-family: 'Stem';
+  src: url('../fonts/Stem/Stem-Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('../fonts/Suisse Intl/SuisseIntl-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
 
 
 :root {
-    --button-and-input: #2C2C2C;
+  --button-and-input: #2C2C2C;
+  --main-font: 'Stem', sans-serif;
+  --alt-font: 'Suisse Intl', sans-serif; 
 }
+
 
 body {
   background-color: #1E1E1E;
   height: 100%;
   overflow-x: hidden;
+  font-family: var(--main-font); 
+}
+
+h1, h2, h3 {
+  font-family: var(--alt-font); 
+}
+
+button, input {
+  background-color: var(--button-and-input);
+  font-family: var(--main-font); 
 }

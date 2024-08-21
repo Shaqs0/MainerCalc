@@ -4,7 +4,7 @@ import styles from './StartPage.module.css';
 export function StartPage () {
 	return (
 		<div className={styles.container}>
-			<Link to='/shop' className={styles.btn}>
+			<Link to='/shop_devices' className={styles.btn}>
 				SHOP
 			</Link>
 			<Link to='/main' className={styles.btn}>

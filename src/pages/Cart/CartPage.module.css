@@ -71,6 +71,7 @@
 
 .total {
   display: flex;
+  align-items: center;
   flex-direction: row;
   justify-content: space-between;
   font-size: 18px;
@@ -89,7 +90,7 @@
 }
 
 .optionButton {
-  background-color: #283048;
+  background-color: var(--button-and-input);
   color: white;
   border: none;
   padding: 15px;

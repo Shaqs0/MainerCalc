@@ -1,0 +1,17 @@
+body {
+    overflow-x: hidden;
+}
+
+.content .title {
+    display: flex;
+    color: white;
+    font-size: 24px;
+    justify-content: center;
+    margin-top: 15%;
+}
+
+.content .card {
+    display: flex;
+    justify-content: center;
+    margin-top: 15%;
+}

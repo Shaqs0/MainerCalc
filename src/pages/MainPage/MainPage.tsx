@@ -2,17 +2,17 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Plus } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import styles from './MainPage.module.css';
+import { RootState } from '../../store/store';
 import { Button, Input } from '../../components/ui';
 import { setElectricityCost } from '../../store/electricitySlice';
-import { RootState } from '../../store/store';
 
 export function MainPage() {
 	const dispatch = useDispatch();
-	const electricityCost = useSelector((state: RootState) => state.electricity.electricityCost); // Типизируем state
+	const electricityCost = useSelector((state: RootState) => state.electricity.electricityCost);
 	const navigate = useNavigate();
 
 	const handleNextClick = () => {
-		navigate('/devices'); // Переход на следующую страницу
+		navigate('/devices'); 
 	};
 
 	return (

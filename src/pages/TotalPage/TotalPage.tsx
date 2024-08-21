@@ -1,9 +1,15 @@
-import { useSelector } from 'react-redux';
-import styles from './TotalPage.module.css';
+import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../store/store';
+import { setElectricityCost } from '../../store/electricitySlice';
+import styles from './TotalPage.module.css';
 
 export function TotalPage() {
-	const electricityCost = useSelector((state: RootState) => state.electricity.electricityCost); // Типизируем state
+	const dispatch = useDispatch();
+	const electricityCost = useSelector((state: RootState) => state.electricity.electricityCost);
+
+	const handleElectricityCostChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		dispatch(setElectricityCost(e.target.value));
+	};
 
 	return (
 		<div className={styles.container}>
@@ -26,7 +32,13 @@ export function TotalPage() {
 
 				<div className={styles.electricityCost}>
 					<p>Electricity cost:</p>
-					<p>{electricityCost || '0'} RUB/kWh</p> {/* Отображение стоимости электричества */}
+					<input
+						type="text"
+						value={electricityCost}
+						onChange={handleElectricityCostChange}
+						placeholder="RUB/kWh"
+						className={styles.inputField}
+					/>
 				</div>
 			</div>
 

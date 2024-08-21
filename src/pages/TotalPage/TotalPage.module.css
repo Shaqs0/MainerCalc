@@ -117,4 +117,13 @@
   .nextButton:hover {
     background-color: #9ec1ff;
   }
-  
+
+
+.inputField {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px;
+  width: 70%;
+  box-sizing: border-box;
+  font-size: 16px;
+}

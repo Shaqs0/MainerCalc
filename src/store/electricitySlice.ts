@@ -1,15 +1,21 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+
+interface ElectricityState {
+    electricityCost: string;
+}
+
+const initialState: ElectricityState = {
+	electricityCost: '0',
+};
 
 const electricitySlice = createSlice({
 	name: 'electricity',
-	initialState: {
-		electricityCost: ''
-	},
+	initialState,
 	reducers: {
-		setElectricityCost(state, action) {
+		setElectricityCost: (state, action: PayloadAction<string>) => {
 			state.electricityCost = action.payload;
-		}
-	}
+		},
+	},
 });
 
 export const { setElectricityCost } = electricitySlice.actions;

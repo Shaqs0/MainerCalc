@@ -17,7 +17,7 @@ interface Model {
 export function ModelsPage() {
 	const location = useLocation();
 	const navigate = useNavigate();
-	const { modelsData: initialModelsData, brand } = location.state || {};
+	const { modelsData: initialModelsData, brand, devices: existingDevices, electricityCost } = location.state || {};
 	const [modelsData, setModelsData] = useState<Model[]>([]);
 
 	const fetchImages = async (models: Model[]) => {
@@ -55,8 +55,14 @@ export function ModelsPage() {
 	}, [initialModelsData]);
 
 	const handleModelClick = (model: Model) => {
-		// Переход на страницу /quantity с передачей выбранной модели и бренда
-		navigate('/quantity', { state: { selectedModel: model, brand } });
+		navigate('/quantity', { 
+			state: { 
+				selectedModel: model,
+				brand,
+				devices: existingDevices,
+				electricityCost 
+			}
+		});
 	};
 
 	return (

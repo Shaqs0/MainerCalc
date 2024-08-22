@@ -6,16 +6,21 @@ import styles from './QuantityOfDevices.module.css';
 export function QuantityOfDevices() {
 	const location = useLocation();
 	const navigate = useNavigate();
-	const { selectedModel, brand } = location.state || {};
+	const { selectedModel, brand, devices: existingDevices, electricityCost } = location.state || {};
 	const [deviceQuantity, setDeviceQuantity] = useState('');
-	const [electricityCost, setElectricityCost] = useState('');
+	const [electricityCostInput, setElectricityCostInput] = useState(electricityCost || '');
 
 	const handleNextClick = () => {
+		const newDevice = {
+			model: selectedModel,
+			quantity: parseInt(deviceQuantity, 10) || 1 
+		};
+
 		navigate('/total', { 
 			state: { 
-				selectedModel, 
-				deviceQuantity,
-				electricityCost // Передаем стоимость электроэнергии
+				newDevice,
+				devices: existingDevices,
+				electricityCost: electricityCostInput 
 			}
 		});
 	};
@@ -38,8 +43,8 @@ export function QuantityOfDevices() {
 				<Input
 					appearence="radius"
 					placeholder="RUB/kWh"
-					value={electricityCost}
-					onChange={(e) => setElectricityCost(e.target.value)}
+					value={electricityCostInput}
+					onChange={(e) => setElectricityCostInput(e.target.value)}
 					className={styles.input}
 				/>
 			</div>

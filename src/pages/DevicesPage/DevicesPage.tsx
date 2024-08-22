@@ -5,7 +5,7 @@ import styles from './DevicesPage.module.css';
 import { useDispatch, useSelector } from 'react-redux';
 import { setDeviceData } from '../../store/deviceCardSlice';
 import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { RootState } from '../../store/store';
 
 export interface Device {
@@ -18,6 +18,8 @@ export function DevicesPage() {
 	const dispatch = useDispatch();
 	const devices = useSelector((state: RootState) => state.device.devices);
 	const navigate = useNavigate();
+	const location = useLocation();
+	const { devices: existingDevices, electricityCost } = location.state || {};
 
 	const fetchData = async () => {
 		try {
@@ -36,7 +38,6 @@ export function DevicesPage() {
 			}));
 
 			dispatch(setDeviceData(deviceObjects));
-			console.log('Data stored in Redux:', deviceObjects);
 		} catch (error) {
 			console.error(`Error fetching data: ${error}`);
 		}
@@ -55,7 +56,7 @@ export function DevicesPage() {
 			const modelsData = response.data;
 
 			if (Array.isArray(modelsData) && modelsData.length > 0) {
-				navigate('/models', { state: { modelsData, brand } });
+				navigate('/models', { state: { modelsData, brand, devices: existingDevices, electricityCost } });
 			} else {
 				console.error('Invalid data format received:', modelsData);
 			}
@@ -66,7 +67,6 @@ export function DevicesPage() {
 
 	useEffect(() => {
 		fetchData();
-		console.log('Data fetch initiated');
 	}, [dispatch]);
 
 	return (

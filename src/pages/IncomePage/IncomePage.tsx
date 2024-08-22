@@ -1,41 +1,18 @@
 import { useState } from 'react';
-import { useLocation } from 'react-router-dom';
 import styles from './Income.module.css';
 import { Bitcoin, Coins, HandCoins, Zap } from 'lucide-react';
 
-const formatNumber = (number: number | undefined, fractionDigits = 2) => {
-	if (number === undefined || number === null) {
-		return 'N/A'; 
-	}
+const formatNumber = (number: number, fractionDigits = 2) => {
 	return number.toLocaleString('en-US', {
 		minimumFractionDigits: fractionDigits,
 		maximumFractionDigits: fractionDigits,
 	});
 };
 
-interface IncomeData {
-    income: number; // BTC
-    electricityCost: number; // BTC
-    profit: number; // BTC
-    bitcoinPrice: number; // USD
-}
-
 export function IncomePage() {
-	const location = useLocation();
-	const { incomeData } = location.state as { incomeData?: IncomeData };
-
 	const [activeTab, setActiveTab] = useState<'day' | 'week' | 'month'>('day');
 
-	const income = incomeData?.income ?? 0;
-	const electricityCost = incomeData?.electricityCost ?? 0;
-	const profit = incomeData?.profit ?? 0;
-	const bitcoinPrice = incomeData?.bitcoinPrice ?? 0;
-
 	const renderContent = () => {
-		if (!incomeData) {
-			return <p>No data available</p>;
-		}
-
 		switch (activeTab) {
 		case 'day':
 			return (
@@ -44,35 +21,95 @@ export function IncomePage() {
 						<div className={styles.detailItem}>
 							<span><Coins className={styles.coinsIcon}/>Income:</span>
 							<div className={styles.valueContainer}>
-								<span className={styles.btc}>{formatNumber(income, 8)} BTC</span>
-								<span className={styles.usd}>{formatNumber(income * bitcoinPrice)} USD</span>
+								<span className={styles.btc}>{formatNumber(0.00051088, 8)} BTC</span>
+								<span className={styles.usd}>{formatNumber(30.63)} USD</span>
 							</div>
 						</div>
 						<div className={styles.detailItem}>
 							<span><Zap className={styles.zapIcon}/>Electricity cost:</span>
 							<div className={styles.valueContainer}>
-								<span className={styles.btc}>{formatNumber(electricityCost, 8)} BTC</span>
-								<span className={styles.usd}>{formatNumber(electricityCost * bitcoinPrice)} USD</span>
+								<span className={styles.btc}>{formatNumber(69.58141043, 8)} BTC</span>
+								<span className={styles.usd}>{formatNumber(4171392.00)} USD</span>
 							</div>
 						</div>
 						<div className={styles.detailItem}>
 							<span><HandCoins className={styles.handCoinsIcon}/>Profit:</span>
 							<div className={styles.valueContainer}>
-								<span className={`${styles.btc} ${styles.negative}`}>{formatNumber(profit, 8)} BTC</span>
-								<span className={`${styles.usd} ${styles.negative}`}>{formatNumber(profit * bitcoinPrice)} USD</span>
+								<span className={`${styles.btc} ${styles.negative}`}>{formatNumber(-69.58089955, 8)} BTC</span>
+								<span className={`${styles.usd} ${styles.negative}`}>{formatNumber(-4171361.37)} USD</span>
 							</div>
 						</div>
 					</div>
 					<div className={styles.footer}>
 						<span><Bitcoin className={styles.bitcoinIcon}/>Bitcoin price:</span>
-						<span>{formatNumber(bitcoinPrice)} USD</span>
+						<span>{formatNumber(59949.81)} USD</span>
 					</div>
 				</div>
 			);
 		case 'week':
-			return null;
+			return (
+				<div className={styles.detailsContainer}>
+					<div className={styles.details}>
+						<div className={styles.detailItem}>
+							<span><Coins className={styles.coinsIcon}/>Income:</span>
+							<div className={styles.valueContainer}>
+								<span className={styles.btc}>{formatNumber(0.00043575, 8)} BTC</span>
+								<span className={styles.usd}>{formatNumber(25.31)} USD</span>
+							</div>
+						</div>
+						<div className={styles.detailItem}>
+							<span><Zap className={styles.zapIcon}/>Electricity cost:</span>
+							<div className={styles.valueContainer}>
+								<span className={styles.btc}>{formatNumber(0.00000000, 8)} BTC</span>
+								<span className={styles.usd}>{formatNumber(0.00)} USD</span>
+							</div>
+						</div>
+						<div className={styles.detailItem}>
+							<span><HandCoins className={styles.handCoinsIcon}/>Profit:</span>
+							<div className={styles.valueContainer}>
+								<span className={styles.btc}>{formatNumber(0.00043575, 8)} BTC</span>
+								<span className={styles.usd}>{formatNumber(25.31)} USD</span>
+							</div>
+						</div>
+					</div>
+					<div className={styles.footer}>
+						<span><Bitcoin className={styles.bitcoinIcon}/>Bitcoin price:</span>
+						<span>{formatNumber(58084.97)} USD</span>
+					</div>
+				</div>
+			);
 		case 'month':
-			return null;
+			return (
+				<div className={styles.detailsContainer}>
+					<div className={styles.details}>
+						<div className={styles.detailItem}>
+							<span><Coins className={styles.coinsIcon}/>Income:</span>
+							<div className={styles.valueContainer}>
+								<span className={styles.btc}>{formatNumber(0.01523064, 8)} BTC</span>
+								<span className={styles.usd}>{formatNumber(914.49)} USD</span>
+							</div>
+						</div>
+						<div className={styles.detailItem}>
+							<span><Zap className={styles.zapIcon}/>Electricity cost:</span>
+							<div className={styles.valueContainer}>
+								<span className={styles.btc}>{formatNumber(2087.44243056, 8)} BTC</span>
+								<span className={styles.usd}>{formatNumber(125131776.00)} USD</span>
+							</div>
+						</div>
+						<div className={styles.detailItem}>
+							<span><HandCoins className={styles.handCoinsIcon}/>Profit:</span>
+							<div className={styles.valueContainer}>
+								<span className={`${styles.btc} ${styles.negative}`}>{formatNumber(-2087.42719992, 8)} BTC</span>
+								<span className={`${styles.usd} ${styles.negative}`}>{formatNumber(-125130861.51)} USD</span>
+							</div>
+						</div>
+					</div>
+					<div className={styles.footer}>
+						<span><Bitcoin className={styles.bitcoinIcon}/>Bitcoin price:</span>
+						<span>{formatNumber(59949.81)} USD</span>
+					</div>
+				</div>
+			);
 		default:
 			return null;
 		}
@@ -84,7 +121,7 @@ export function IncomePage() {
 				<div className={styles.header}>
 					<p>Your approximate income:</p>
 					<div className={styles.incomeValue}>
-						<span className={styles.negative}>{formatNumber(profit)}</span>
+						<span className={styles.negative}>{formatNumber(-4171361.37)}</span>
 						<span> USD/day</span>
 					</div>
 				</div>

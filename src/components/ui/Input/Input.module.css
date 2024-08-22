@@ -13,37 +13,43 @@
   font-size: 24px;
   color: white;
   box-sizing: border-box;
+  transition: background-color 0.3s ease;
 }
 
-.noneRadius:focus,
-.radius:focus {
+.input:focus {
+  background-color: #333; 
   outline: none;
 }
 
 .placeholder {
   position: absolute;
   left: 12px;
-  top: 47%;
+  top: 50%;
   transform: translateY(-50%);
   font-size: 24px;
   font-weight: bold;
   color: #838383;
-  transition: transform 0.2s ease, font-size 0.2s ease;
+  transition: transform 0.2s ease, font-size 0.2s ease, top 0.2s ease;
+  pointer-events: none; 
 }
 
 .shifted {
-  transform: translateY(-160%); 
+  top: 10%; 
+  transform: translateY(0); 
   font-size: 16px; 
   color: #838383; 
-  left: 12px;
 }
 
 .radius {
   border-radius: 15px;
 }
 
+.noneRadius {
+  border-radius: 4px; 
+}
+
 @media (max-width: 380px) {
   .placeholder {
-      left: 10px; 
+    left: 10px;
   }
 }

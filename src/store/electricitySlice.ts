@@ -5,7 +5,7 @@ interface ElectricityState {
 }
 
 const initialState: ElectricityState = {
-	electricityCost: '0',
+	electricityCost: '',
 };
 
 const electricitySlice = createSlice({

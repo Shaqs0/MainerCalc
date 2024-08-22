@@ -21,16 +21,18 @@ export function MainPage() {
 				<Button
 					appearence='add_device'
 					onClick={handleNextClick}
+					className={styles.add_device}
 				>
 					<Plus />
 					<p className={styles.no_underline}>Добавить устройство</p>
 				</Button>
+        
 				<div className={styles.input}>
-					<p>Стоимость электричества:</p>
+					<label className={styles.inputLabel}>Electricity cost:</label>
 					<Input
 						appearence="none_radius"
 						placeholder='RUB/kWh'
-						value={electricityCost}
+						value={electricityCost === '0' ? '' : electricityCost}
 						onChange={(e) => dispatch(setElectricityCost(e.target.value))}
 					/>
 				</div>

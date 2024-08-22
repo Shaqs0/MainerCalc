@@ -1,15 +1,15 @@
 import { InputProps } from './Input.props';
 import cn from 'classnames';
-import { useState } from 'react';
 import styles from './Input.module.css';
 
-export function Input({ className, appearence = 'none_radius', placeholder, ...props }: InputProps) {
-	const [value, setValue] = useState('');
+export function Input({ className, appearence = 'none_radius', placeholder, value, onChange, ...props }: InputProps) {
 
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const newValue = e.target.value;
-		if (newValue.length <= 5) {
-			setValue(newValue);
+		if (newValue.length <= 5 && /^\d*$/.test(newValue)) {
+			if (onChange) {
+				onChange(e);  
+			}
 		}
 	};
 
@@ -22,13 +22,13 @@ export function Input({ className, appearence = 'none_radius', placeholder, ...p
 				})}
 				value={value}
 				onChange={handleChange}
-				type="number"
+				type="text"
 				{...props}
 			/>
 			{placeholder && (
 				<span
 					className={cn(styles.placeholder, {
-						[styles.shifted]: value.length > 0,
+						[styles.shifted]: value && value.length > 0,
 					})}
 				>
 					{placeholder}

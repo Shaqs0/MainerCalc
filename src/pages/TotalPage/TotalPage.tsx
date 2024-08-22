@@ -11,7 +11,8 @@ interface DeviceModel {
   id: number;
   name: string;
   hashrate: number;
-  device_energy: number; 
+  device_energy: number;
+  energy_consumption: number; 
   imageUrl?: string;
 }
 

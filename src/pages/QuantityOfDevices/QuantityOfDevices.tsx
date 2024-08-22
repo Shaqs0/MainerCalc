@@ -6,7 +6,7 @@ import styles from './QuantityOfDevices.module.css';
 export function QuantityOfDevices() {
 	const location = useLocation();
 	const navigate = useNavigate();
-	const { selectedModel, brand, devices: existingDevices, electricityCost } = location.state || {};
+	const { selectedModel, devices: existingDevices, electricityCost } = location.state || {};
 	const [deviceQuantity, setDeviceQuantity] = useState('');
 	const [electricityCostInput, setElectricityCostInput] = useState(electricityCost || '');
 

@@ -9,7 +9,7 @@ interface Model {
   id: number;
   name: string;
   hashrate: number;
-  Energy_consumption: number;
+  device_energy: number;
   imageId?: number;
   imageUrl?: string;
 }
@@ -20,11 +20,18 @@ export function ModelsPage() {
 	const { modelsData: initialModelsData, brand, devices: existingDevices, electricityCost } = location.state || {};
 	const [modelsData, setModelsData] = useState<Model[]>([]);
 
+	useEffect(() => {
+		console.log('Initial Models Data:', initialModelsData);
+	}, [initialModelsData]);
+
 	const fetchImages = async (models: Model[]) => {
+		console.log('Fetching images for models:', models);
+  
 		const modelsWithImages = await Promise.all(
 			models.map(async (model) => {
 				try {
 					if (model.imageId && model.imageId >= 2) {
+						console.log(`Fetching image for model ${model.id} with imageId ${model.imageId}`);
 						const imageResponse = await axios.get(`${PREFIX}/product/image`, {
 							headers: {
 								'Content-Type': 'application/json',
@@ -33,18 +40,24 @@ export function ModelsPage() {
 							params: { imageId: model.imageId },
 							responseType: 'blob',
 						});
-
-						const imageUrl = URL.createObjectURL(imageResponse.data);
-						return { ...model, imageUrl };
+    
+						if (imageResponse.status === 200) {
+							const imageUrl = URL.createObjectURL(imageResponse.data);
+							console.log('Image URL:', imageUrl);
+							return { ...model, imageUrl };
+						} else {
+							console.error(`Error fetching image: ${imageResponse.statusText}`);
+							return { ...model, imageUrl: '/path/to/default-image.jpg' };
+						}
 					}
-					return model;
+					return { ...model, imageUrl: '/path/to/default-image.jpg' };
 				} catch (error) {
 					console.error(`Ошибка при загрузке изображения для модели ${model.id}:`, error);
-					return model;
+					return { ...model, imageUrl: '/path/to/default-image.jpg' };
 				}
 			})
 		);
-
+  
 		setModelsData(modelsWithImages);
 	};
 
@@ -54,7 +67,18 @@ export function ModelsPage() {
 		}
 	}, [initialModelsData]);
 
+	useEffect(() => {
+		return () => {
+			modelsData.forEach((model) => {
+				if (model.imageUrl) {
+					URL.revokeObjectURL(model.imageUrl);
+				}
+			});
+		};
+	}, [modelsData]);
+
 	const handleModelClick = (model: Model) => {
+		console.log('Model clicked:', model);
 		navigate('/quantity', { 
 			state: { 
 				selectedModel: model,

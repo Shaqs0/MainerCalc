@@ -54,9 +54,22 @@ export function DevicesPage() {
 			});
 
 			const modelsData = response.data;
+			console.log('Models Data:', modelsData); 
 
 			if (Array.isArray(modelsData) && modelsData.length > 0) {
-				navigate('/models', { state: { modelsData, brand, devices: existingDevices, electricityCost } });
+				const devicesWithEnergy = modelsData.map((model: any) => ({
+					...model,
+					device_energy: model.device_energy, 
+				}));
+
+				navigate('/models', {
+					state: {
+						modelsData: devicesWithEnergy,
+						brand,
+						devices: existingDevices,
+						electricityCost
+					},
+				});
 			} else {
 				console.error('Invalid data format received:', modelsData);
 			}
@@ -76,10 +89,10 @@ export function DevicesPage() {
 				{devices.map((device: Device) => (
 					<div
 						key={device.id}
-						onClick={() => handleDeviceClick(device.title)} 
+						onClick={() => handleDeviceClick(device.title)}
 						className={styles.cardWrapper}
 					>
-						<DeviceCard 
+						<DeviceCard
 							imageSrc={device.imageUrl || '/path/to/default-image.jpg'}
 							title={device.title}
 						/>

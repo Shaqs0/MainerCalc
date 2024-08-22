@@ -5,12 +5,13 @@ import styles from './TotalPage.module.css';
 import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
+import { PREFIX } from '../../helpers/API';
 
 interface DeviceModel {
   id: number;
   name: string;
   hashrate: number;
-  Energy_consumption: number;
+  device_energy: number; 
   imageUrl?: string;
 }
 
@@ -36,7 +37,6 @@ export function TotalPage() {
 
 				if (existingDeviceIndex !== -1) {
 					const updatedDevices = [...prevDevices];
-					// Ensure quantity is updated correctly
 					updatedDevices[existingDeviceIndex].quantity = newDevice.quantity;
 					return updatedDevices;
 				} else {
@@ -61,21 +61,42 @@ export function TotalPage() {
 				devices: devices.map(device => ({
 					device_id: device.model.id,
 					device_quantity: device.quantity,
-					device_energy: device.model.Energy_consumption,
+					device_energy: device.model.energy_consumption || 0, 
 					device_hashrate: device.model.hashrate
 				}))
 			};
-
-			const response = await axios.post('http://5.35.92.24/api/v1/calculate/bitcoin', requestData, {
+      
+			console.log('Request Data:', requestData);
+      
+			const response = await axios.post(`${PREFIX}/calculate/bitcoin`, requestData, {
 				headers: {
 					'Content-Type': 'application/json',
 				}
 			});
-
+      
+			console.log('API Response:', response.data);
+      
 			navigate('/income', { state: { incomeData: response.data } });
 		} catch (error) {
 			console.error('Error sending data:', error);
 		}
+	};
+      
+
+	const handleQuantityChange = (device: Device, amount: number) => {
+		setDevices(prevDevices => {
+			const updatedDevices = prevDevices.map(d => {
+				if (d.model.id === device.model.id) {
+					return { ...d, quantity: Math.max(d.quantity + amount, 1) };
+				}
+				return d;
+			});
+			return updatedDevices;
+		});
+	};
+
+	const handleRemoveDevice = (device: Device) => {
+		setDevices(prevDevices => prevDevices.filter(d => d.model.id !== device.model.id));
 	};
 
 	return (
@@ -87,12 +108,28 @@ export function TotalPage() {
 						<div className={styles.deviceInfo}>
 							<p className={styles.deviceName}>{device.model?.name || 'Device Name'}</p>
 							<p className={styles.deviceHashrate}>Hashrate: {device.model?.hashrate || '0'} TH</p>
+							<p className={styles.deviceEnergy}>Energy Consumption: {device.model?.device_energy !== undefined ? device.model.device_energy : 'Unknown'} kWh</p>
 						</div>
 						<div className={styles.quantityControls}>
-							<button className={styles.quantityButton}>-</button>
+							<button 
+								className={styles.quantityButton} 
+								onClick={() => handleQuantityChange(device, -1)} 
+							>
+                -
+							</button>
 							<span className={styles.quantity}>{device.quantity || '0'}</span>
-							<button className={styles.quantityButton}>+</button>
-							<button className={styles.deleteButton}>🗑️</button>
+							<button 
+								className={styles.quantityButton} 
+								onClick={() => handleQuantityChange(device, 1)} 
+							>
+                +
+							</button>
+							<button 
+								className={styles.deleteButton} 
+								onClick={() => handleRemoveDevice(device)}
+							>
+                🗑️
+							</button>
 						</div>
 					</div>
 				))}

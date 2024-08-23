@@ -12,6 +12,7 @@ interface Model {
   device_energy: number;
   imageId?: number;
   imageUrl?: string;
+  energy_consumption: number;
 }
 
 export function ModelsPage() {
@@ -80,14 +81,18 @@ export function ModelsPage() {
 	const handleModelClick = (model: Model) => {
 		console.log('Model clicked:', model);
 		navigate('/quantity', { 
-			state: { 
-				selectedModel: model,
+		  state: { 
+				selectedModel: {
+			  ...model,
+			  device_energy: model.device_energy || model.energy_consumption
+				},
 				brand,
 				devices: existingDevices,
 				electricityCost 
-			}
+		  }
 		});
-	};
+	  };
+	  
 
 	return (
 		<div className={styles.container}>
@@ -98,7 +103,7 @@ export function ModelsPage() {
 						<DeviceCard
 							imageSrc={model.imageUrl || '/path/to/default-image.jpg'}
 							title={model.name}
-							description={`${model.hashrate} TH/s`}
+							description={` ${model.hashrate} TH/s`}
 						/>
 					</div>
 				))

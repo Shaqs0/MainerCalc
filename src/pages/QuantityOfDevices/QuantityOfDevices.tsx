@@ -12,18 +12,22 @@ export function QuantityOfDevices() {
 
 	const handleNextClick = () => {
 		const newDevice = {
-			model: selectedModel,
-			quantity: parseInt(deviceQuantity, 10) || 1 
+		  model: {
+				...selectedModel,
+				device_energy: selectedModel.device_energy || selectedModel.energy_consumption
+		  },
+		  quantity: parseInt(deviceQuantity, 10) || 1 
 		};
-
+	  
 		navigate('/total', { 
-			state: { 
+		  state: { 
 				newDevice,
 				devices: existingDevices,
 				electricityCost: electricityCostInput 
-			}
+		  }
 		});
-	};
+	  };
+	  
 
 	return (
 		<div className={styles.container}>

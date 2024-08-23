@@ -6,13 +6,14 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
 import { PREFIX } from '../../helpers/API';
+import { Button } from '../../components/ui';
 
 interface DeviceModel {
   id: number;
   name: string;
   hashrate: number;
   device_energy: number;
-  energy_consumption: number; 
+  energy_consumption: number;
   imageUrl?: string;
 }
 
@@ -57,32 +58,32 @@ export function TotalPage() {
 
 	const handleNextClick = async () => {
 		try {
-			const requestData = {
+		  const requestData = {
 				price_of_electricity: parseFloat(electricityCost),
 				devices: devices.map(device => ({
-					device_id: device.model.id,
-					device_quantity: device.quantity,
-					device_energy: device.model.energy_consumption || 0, 
-					device_hashrate: device.model.hashrate
+			  device_id: device.model.id,
+			  device_quantity: device.quantity,
+			  device_energy: device.model.device_energy || device.model.energy_consumption || 0,
+			  device_hashrate: device.model.hashrate
 				}))
-			};
-      
-			console.log('Request Data:', requestData);
-      
-			const response = await axios.post(`${PREFIX}/calculate/bitcoin`, requestData, {
+		  };
+	  
+		  console.log('Request Data:', requestData);
+	  
+		  const response = await axios.post(`${PREFIX}/calculate/bitcoin`, requestData, {
 				headers: {
-					'Content-Type': 'application/json',
+			  'Content-Type': 'application/json',
 				}
-			});
-      
-			console.log('API Response:', response.data);
-      
-			navigate('/income', { state: { incomeData: response.data } });
+		  });
+	  
+		  console.log('API Response:', response.data);
+	  
+		  navigate('/income', { state: { incomeData: response.data } });
 		} catch (error) {
-			console.error('Error sending data:', error);
+		  console.error('Error sending data:', error);
 		}
-	};
-      
+	  };
+	  
 
 	const handleQuantityChange = (device: Device, amount: number) => {
 		setDevices(prevDevices => {
@@ -109,24 +110,23 @@ export function TotalPage() {
 						<div className={styles.deviceInfo}>
 							<p className={styles.deviceName}>{device.model?.name || 'Device Name'}</p>
 							<p className={styles.deviceHashrate}>Hashrate: {device.model?.hashrate || '0'} TH</p>
-							<p className={styles.deviceEnergy}>Energy Consumption: {device.model?.device_energy !== undefined ? device.model.device_energy : 'Unknown'} kWh</p>
 						</div>
 						<div className={styles.quantityControls}>
-							<button 
-								className={styles.quantityButton} 
-								onClick={() => handleQuantityChange(device, -1)} 
+							<button
+								className={styles.quantityButton}
+								onClick={() => handleQuantityChange(device, -1)}
 							>
                 -
 							</button>
 							<span className={styles.quantity}>{device.quantity || '0'}</span>
-							<button 
-								className={styles.quantityButton} 
-								onClick={() => handleQuantityChange(device, 1)} 
+							<button
+								className={styles.quantityButton}
+								onClick={() => handleQuantityChange(device, 1)}
 							>
                 +
 							</button>
-							<button 
-								className={styles.deleteButton} 
+							<button
+								className={styles.deleteButton}
 								onClick={() => handleRemoveDevice(device)}
 							>
                 🗑️
@@ -152,9 +152,9 @@ export function TotalPage() {
 			</div>
 
 			<div className={styles.bottomButtonWrapper}>
-				<button className={styles.nextButton} onClick={handleNextClick}>
+				<Button className={styles.nextButton} onClick={handleNextClick} appearence="next">
           NEXT
-				</button>
+				</Button>
 			</div>
 		</div>
 	);

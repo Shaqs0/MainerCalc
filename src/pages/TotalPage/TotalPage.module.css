@@ -1,129 +1,124 @@
 .container {
-    color: white;
-    padding: 20px;
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  .topContent {
-    flex-grow: 1;
-    overflow-y: auto; 
-  }
-  
-  .deviceCard {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: var(--button-and-input);
-    padding: 10px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-    width: 100%;
-  }
-  
-  .deviceImage {
-    width: 50px;
-    height: 50px;
-  }
-  
-  .deviceInfo {
-    flex-grow: 1;
-    margin-left: 10px;
-  }
-  
-  .deviceName {
-    font-weight: bold;
-    margin: 0;
-  }
-  
-  .deviceHashrate {
-    margin: 0;
-    font-size: 0.9em;
-    color: #9ea9b8;
-  }
-  
-  .quantityControls {
-    display: flex;
-    align-items: center;
-  }
-  
-  .quantityButton, .deleteButton {
-    background-color: #1E1E1E;
-    border: none;
-    color: white;
-    padding: 5px 10px;
-    margin: 0 5px;
-    border-radius: 4px;
-    cursor: pointer;
-  }
-  
-  .quantityButton:hover, .deleteButton:hover {
-    background-color: #1E1E1E;
-  }
-  
-  .quantity {
-    font-weight: bold;
-    margin: 0 5px;
-  }
-  
-  .addDeviceButton {
-    background-color: transparent;
-    color: #68a7ff;
-    border: none;
-    margin: 15px 0;
-    cursor: pointer;
-    width: 100%;
-    text-align: left;
-    font-size: 20px;
-  }
-  
-  .addDeviceButton:hover {
-    color: #9ec1ff;
-  }
-  
-  .electricityCost {
-    background-color: var(--button-and-input);
-    padding: 10px;
-    border-radius: 8px;
-    text-align: center;
-    margin-bottom: 10px;
-    display: flex;
-    justify-content: space-between;
-  }
-  
-  .bottomButtonWrapper {
-    display: flex;
-    justify-content: center;
-    padding-top: 10px;
-  }
-  
-  .nextButton {
-    background-color: #68a7ff;
-    color: white;
-    border: none;
-    padding: 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    width: 100%;
-    text-align: center;
-    margin-bottom: 10px;
-  }
-  
-  .nextButton:hover {
-    background-color: #9ec1ff;
-  }
+  color: white;
+  padding: 10px;
+  width: 100vw;
+  max-width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
 
+.topContent {
+  flex-grow: 1;
+  overflow-y: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.deviceCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--button-and-input);
+  padding: 8px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.deviceImage {
+  width: 40px;
+  height: 40px;
+}
+
+.deviceInfo {
+  flex-grow: 1;
+  margin-left: 8px;
+}
+
+.deviceName {
+  font-size: 14px;
+  margin: 0;
+}
+
+.deviceHashrate {
+  margin: 0;
+  font-size: 0.8em;
+  color: #9ea9b8;
+}
+
+.quantityControls {
+  display: flex;
+  align-items: center;
+}
+
+.quantityButton, .deleteButton {
+  background-color: #1E1E1E;
+  border: none;
+  color: white;
+  padding: 4px 8px;
+  margin: 0 4px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.quantityButton:hover, .deleteButton:hover {
+  background-color: #2E2E2E;
+}
+
+.quantity {
+  font-weight: bold;
+  margin: 0 4px;
+}
+
+.addDeviceButton {
+  background-color: transparent;
+  color: #68a7ff;
+  border: none;
+  margin: 10px 0;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font-size: 18px;
+}
+
+.addDeviceButton:hover {
+  color: #9ec1ff;
+}
+
+.electricityCost {
+  background-color: var(--button-and-input);
+  padding: 8px;
+  border-radius: 6px;
+  text-align: center;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+}
 
 .inputField {
   background-color: #1E1E1E;
   color: white;
   border: none;
-  border-radius: 4px;
-  padding: 8px;
-  width: 70%;
+  border-radius: 3px;
+  padding: 6px;
+  width: 65%;
   box-sizing: border-box;
-  font-size: 16px;
+  font-size: 14px;
+}
+
+.bottomButtonWrapper {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+  width: 100%;
+}
+
+.nextButton {
+  width: 100%;
+  font-size: 14px;
+  padding: 8px;
+  border-radius: 6px;
 }

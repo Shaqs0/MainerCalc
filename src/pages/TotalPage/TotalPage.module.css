@@ -1,7 +1,4 @@
-/* DevicePage.module.css */
-
 .container {
-    background-color: #1e2a38;
     color: white;
     padding: 20px;
     width: 100vw;
@@ -12,14 +9,14 @@
   
   .topContent {
     flex-grow: 1;
-    overflow-y: auto; /* Добавляем прокрутку, если контент занимает много места */
+    overflow-y: auto; 
   }
   
   .deviceCard {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: #2b3a4a;
+    background-color: var(--button-and-input);
     padding: 10px;
     margin-bottom: 10px;
     border-radius: 8px;
@@ -53,7 +50,7 @@
   }
   
   .quantityButton, .deleteButton {
-    background-color: #3b4a5a;
+    background-color: #1E1E1E;
     border: none;
     color: white;
     padding: 5px 10px;
@@ -63,7 +60,7 @@
   }
   
   .quantityButton:hover, .deleteButton:hover {
-    background-color: #4c5d6d;
+    background-color: #1E1E1E;
   }
   
   .quantity {
@@ -79,6 +76,7 @@
     cursor: pointer;
     width: 100%;
     text-align: left;
+    font-size: 20px;
   }
   
   .addDeviceButton:hover {
@@ -86,7 +84,7 @@
   }
   
   .electricityCost {
-    background-color: #2b3a4a;
+    background-color: var(--button-and-input);
     padding: 10px;
     border-radius: 8px;
     text-align: center;
@@ -120,7 +118,9 @@
 
 
 .inputField {
-  border: 1px solid #ccc;
+  background-color: #1E1E1E;
+  color: white;
+  border: none;
   border-radius: 4px;
   padding: 8px;
   width: 70%;

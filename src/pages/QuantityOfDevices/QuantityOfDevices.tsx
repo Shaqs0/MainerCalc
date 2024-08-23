@@ -27,9 +27,8 @@ export function QuantityOfDevices() {
 
 	return (
 		<div className={styles.container}>
-			<h1>Введите количество для {selectedModel?.name}</h1>
 			<div>
-				<p className={styles.title}>Количество устройств</p>
+				<p className={styles.title}>Введите количество устройств</p>
 				<Input
 					appearence="radius"
 					placeholder="pcs"
@@ -38,21 +37,12 @@ export function QuantityOfDevices() {
 					className={styles.input}
 				/>
 			</div>
-			<div>
-				<p className={styles.title}>Стоимость электроэнергии</p>
-				<Input
-					appearence="radius"
-					placeholder="RUB/kWh"
-					value={electricityCostInput}
-					onChange={(e) => setElectricityCostInput(e.target.value)}
-					className={styles.input}
-				/>
-			</div>
 			<div className={styles.buttonWrapper}>
 				<Button appearence="next" onClick={handleNextClick}>
-          NEXT
+      NEXT
 				</Button>
 			</div>
 		</div>
+
 	);
 }

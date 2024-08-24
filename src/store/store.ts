@@ -3,7 +3,7 @@ import cartSlice, { CART_PERSISTENT_STATE } from './cart.slice';
 import deviceCardSlice from './deviceCardSlice';
 import electricityReducer from './electricitySlice';
 import { saveState } from './storage';
-import modelReducer from './modelSlice'; 
+import modelReducer from './modelSlice';
 
 
 export const store = configureStore({

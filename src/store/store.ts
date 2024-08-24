@@ -4,6 +4,8 @@ import deviceCardSlice from './deviceCardSlice';
 import electricityReducer from './electricitySlice';
 import { saveState } from './storage';
 import modelReducer from './modelSlice';
+import userReducer from './user.slice';
+
 
 
 export const store = configureStore({
@@ -12,6 +14,7 @@ export const store = configureStore({
 		cart: cartSlice,
 		electricity: electricityReducer,
 		model: modelReducer,
+		user: userReducer,
 	},
 });
 

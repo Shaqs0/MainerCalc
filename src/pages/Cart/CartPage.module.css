@@ -7,6 +7,11 @@
 	box-sizing: border-box;
 }
 
+.trash {
+  height: 3vh;
+  color: white;
+}
+
 .cartContainer h2 {
   color: white;
   width: 90%;
@@ -78,8 +83,14 @@
 
 .quantityButtons {
 	display: flex;
-	border: none;
+	height: 4.5vh;
 	gap: 5px;
+}
+
+.btn {
+  background-color: #1E1E1E;
+  border-radius: 6px;
+  border: none;
 }
 
 .total {

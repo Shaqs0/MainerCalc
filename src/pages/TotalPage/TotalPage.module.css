@@ -122,3 +122,8 @@
   padding: 8px;
   border-radius: 6px;
 }
+
+.trash {
+  height: 2.5vh;
+  color: white;
+}

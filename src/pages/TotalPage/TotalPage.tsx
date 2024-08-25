@@ -8,6 +8,7 @@ import { useState, useEffect } from 'react';
 import { PREFIX } from '../../helpers/API';
 import { Button } from '../../components/ui';
 import { setProductId, setProductName } from '../../store/user.slice';
+import { Trash2 } from 'lucide-react';
 
 interface DeviceModel {
   id: number;
@@ -139,7 +140,7 @@ export function TotalPage() {
 								className={styles.deleteButton}
 								onClick={() => handleRemoveDevice(device)}
 							>
-                🗑️
+								<Trash2 className={styles.trash}/>
 							</button>
 						</div>
 					</div>

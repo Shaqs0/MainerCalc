@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import styles from './CartPage.module.css';
 import { PREFIX } from '../../helpers/API';
 import { RootState } from '../../store/store';
+import { Trash2 } from 'lucide-react';
 
 export function CartPage() {
 	const user_id = useSelector((state: RootState) => state.user.user_id);
@@ -131,9 +132,9 @@ export function CartPage() {
 									<p>Count: <span className={styles.highlight}>{item.product_num}</span></p>
 								</div>
 								<div className={styles.quantityButtons}>
-									<button onClick={() => increaseQuantity(item.product_id)}>+</button>
-									<button onClick={() => deleteProduct(item.product_id)}>🗑️</button>
-									<button onClick={() => decreaseQuantity(item.product_id)}>-</button>
+									<button className={styles.btn} onClick={() => increaseQuantity(item.product_id)}><span className={styles.trash}>-</span></button>
+									<button className={styles.btn} onClick={() => deleteProduct(item.product_id)}><Trash2 className={styles.trash}/></button>
+									<button className={styles.btn} onClick={() => decreaseQuantity(item.product_id)}><span className={styles.trash}>+</span></button>
 								</div>
 								
 							</div>

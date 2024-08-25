@@ -110,40 +110,36 @@ export function CartPage() {
 		fetchData();
 	}, [user_id]);
 
+	const totalPrice = cartItems.reduce(
+		(total, item) => total + (prices[item.product_id]?.priceUsdt || 0) * item.product_num,
+		0
+	);
+
 	return (
 		<div className={styles.cartContainer}>
 			{cartItems.length > 0 ? (
 				<div className={styles.order}>
-					<div className={styles.orderHeader}>
-						<span>Order Summary</span>
-					</div>
 					<div className={styles.orderDetails}>
 						{cartItems.map((item) => (
 							<div className={styles.itemDetails} key={item.product_id}>
 								<img src="icemaker.png" alt={item.name} className={styles.itemImage} />
 								<div className={styles.itemInfo}>
 									<h3>{item.name}</h3>
-									<p>
-                    Count: <span className={styles.highlight}>{item.product_num}</span>
-									</p>
-									<p>
-                    Price (RUB): <span className={styles.highlight}>{prices[item.product_id]?.priceRub || 'Loading...'}</span>
-									</p>
-									<p>
-                    Price (USDT): <span className={styles.highlight}>{prices[item.product_id]?.priceUsdt || 'Loading...'}</span>
-									</p>
-									<div className={styles.quantityButtons}>
-										<button onClick={() => increaseQuantity(item.product_id)}>+</button>
-										<button onClick={() => decreaseQuantity(item.product_id)}>-</button>
-									</div>
-									<button onClick={() => deleteProduct(item.product_id)}>Delete</button>
+									<p>Hashrate: <span>{item.hashrate}</span> th</p>
+									<p className={styles.itemPrice}>{prices[item.product_id]?.priceUsdt || 'Loading...'} USDT</p>
+									<p>Count: <span className={styles.highlight}>{item.product_num}</span></p>
 								</div>
+								<div className={styles.quantityButtons}>
+									<button onClick={() => increaseQuantity(item.product_id)}>+</button>
+									<button onClick={() => decreaseQuantity(item.product_id)}>-</button>
+								</div>
+								<button onClick={() => deleteProduct(item.product_id)}>Delete</button>
 							</div>
 						))}
 					</div>
 					<div className={styles.total}>
-						<span>Total: </span>
-						<span className={styles.totalAmount}>300 USDT</span>
+						<span>Total:</span>
+						<span>{totalPrice} USDT</span>
 					</div>
 					<div className={styles.checkoutOptions}>
 						<button className={styles.optionButton}>Payment method</button>
@@ -152,10 +148,10 @@ export function CartPage() {
 					</div>
 					<div className={styles.checkoutActions}>
 						<button className={styles.cancelButton} onClick={() => navigate('/total')}>
-              Cancel
+							Cancel
 						</button>
 						<button className={styles.checkoutButton} disabled>
-              Checkout
+							Checkout
 						</button>
 					</div>
 				</div>

@@ -55,11 +55,11 @@ export function ShopPage() {
 						key={index}
 						imageSrc={images[index] || '/path/to/default-image.jpg'}
 						title={model.name}
-						hashrate={`${model.hashrate} TH/s`}
+						hashrate={`${model.hashrate}`}
 						priceRUB={`${model.priceRUB} RUB`}
 						priceUSDT={`${model.priceUSDT} USDT`}
 						onAddToCart={() => handleAddToCart(model)}
-						onRemoveFromCart={() => handleRemoveFromCart(model)} // Передаем функцию удаления
+						onRemoveFromCart={() => handleRemoveFromCart(model)} 
 					/>
 				))}
 			</div>

@@ -1,5 +1,6 @@
 .container {
   padding: 16px;
+  padding-bottom: 80px;
 }
 
 .title {
@@ -15,23 +16,25 @@
   gap: 16px 8px;
 }
 
-/* Стили для кнопки "Go to Cart" */
+
 .cartButton {
   position: fixed;
   bottom: 0;
   left: 0;
-  width: 100%; /* Полная ширина экрана */
-  background-color: #ff9800;
+  width: 100%; 
+  background-color: #2511A8;;  
   color: white;
-  padding: 16px 0; /* Увеличенный padding для большего размера */
+  padding: 16px 0; 
   border: none;
-  font-size: 18px; /* Увеличенный размер шрифта */
+  font-size: 18px; 
   font-weight: bold;
   text-align: center;
   cursor: pointer;
   z-index: 1000;
+  cursor: pointer;
 }
 
 .cartButton:hover {
-  background-color: #e68a00;
+  background-color: #221097;
+  cursor: pointer;
 }

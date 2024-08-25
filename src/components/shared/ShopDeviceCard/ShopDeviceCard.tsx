@@ -1,17 +1,35 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import styles from './ShopDeviceCard.module.css';
 import { Button } from '../../ui';
 
 interface ShopDeviceCardProps {
-  imageSrc: string;
-  title: string;
-  hashrate: string;
-  priceRUB: string;
-  priceUSDT: string;
+	imageSrc: string;
+	title: string;
+	hashrate: string;
+	priceRUB: string;
+	priceUSDT: string;
+	onAddToCart: () => void;
+	onRemoveFromCart: () => void; 
 }
 
-export function ShopDeviceCard({ imageSrc, title, hashrate, priceRUB, priceUSDT }: ShopDeviceCardProps) {
+export function ShopDeviceCard({
+	imageSrc,
+	title,
+	hashrate,
+	priceRUB,
+	priceUSDT,
+	onAddToCart,
+	onRemoveFromCart
+}: ShopDeviceCardProps) {
 	const [quantity, setQuantity] = useState(0);
+
+	useEffect(() => {
+		if (quantity > 0) {
+			onAddToCart();
+		} else {
+			onRemoveFromCart();
+		}
+	}, [quantity, onAddToCart, onRemoveFromCart]);
 
 	const handleAdd = () => {
 		setQuantity(prevQuantity => prevQuantity + 1);

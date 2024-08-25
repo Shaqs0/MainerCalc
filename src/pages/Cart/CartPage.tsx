@@ -150,7 +150,7 @@ export function CartPage() {
 						<button className={styles.optionButton}>Contact details</button>
 					</div>
 					<div className={styles.checkoutActions}>
-						<button className={styles.cancelButton} onClick={() => navigate('/total')}>
+						<button className={styles.cancelButton} onClick={() => navigate('/start')}>
 							Cancel
 						</button>
 						<button className={styles.checkoutButton} disabled>

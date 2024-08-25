@@ -1,19 +1,37 @@
-/* ShopPage.module.css */
-
 .container {
-    padding: 16px;
-  }
-  
-  .title {
-    text-align: center;
-    font-size: 24px;
-    color: #ffffff;
-    margin-bottom: 24px;
-  }
-  
-  .cardContainer {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); 
-    gap: 16px 8px; 
-  }
-  
+  padding: 16px;
+}
+
+.title {
+  text-align: center;
+  font-size: 24px;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+.cardContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+  gap: 16px 8px;
+}
+
+/* Стили для кнопки "Go to Cart" */
+.cartButton {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%; /* Полная ширина экрана */
+  background-color: #ff9800;
+  color: white;
+  padding: 16px 0; /* Увеличенный padding для большего размера */
+  border: none;
+  font-size: 18px; /* Увеличенный размер шрифта */
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+.cartButton:hover {
+  background-color: #e68a00;
+}

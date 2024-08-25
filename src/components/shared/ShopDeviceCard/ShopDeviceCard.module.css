@@ -1,65 +1,66 @@
 .container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    border: 1px solid #ddd;
-    padding: 16px;
-    border-radius: 8px;
-    background-color: #1e2a39;
-  }
-  
-  .image {
-    width: 100px;
-    height: auto;
-    margin-bottom: 12px;
-  }
-  
-  .details {
-    text-align: center;
-    margin-bottom: 16px;
-  }
-  
-  .title {
-    font-size: 16px;
-    font-weight: bold;
-    color: #ffffff;
-  }
-  
-  .hashrate {
-    font-size: 14px;
-    color: #a0a0a0;
-  }
-  
-  .price {
-    font-size: 16px;
-    color: #ffa500;
-    margin-top: 8px;
-  }
-  
-  .actions {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  
-  .addButton, .quantityControl Button {
-    background-color: #ffa500;
-    color: #ffffff;
-    padding: 8px 16px;
-    border-radius: 4px;
-    cursor: pointer;
-    border: none;
-    font-size: 14px;
-  }
-  
-  .quantityControl {
-    display: flex;
-    align-items: center;
-  }
-  
-  .quantity {
-    margin: 0 12px;
-    font-size: 16px;
-    color: #ffffff;
-  }
-  
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  border: 1px solid #ddd;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #1e2a39;
+  width: 100%; 
+  box-sizing: border-box;
+}
+
+.image {
+  width: 100px;
+  height: auto;
+  margin: 0 auto 12px;
+}
+
+.details {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.hashrate {
+  font-size: 14px;
+  color: #a0a0a0;
+}
+
+.price {
+  font-size: 16px;
+  color: #ffa500;
+  margin-top: 8px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.addButton, .quantityControl Button {
+  background-color: #ffa500;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+  font-size: 14px;
+}
+
+.quantityControl {
+  display: flex;
+  align-items: center;
+}
+
+.quantity {
+  margin: 0 12px;
+  font-size: 16px;
+  color: #ffffff;
+}

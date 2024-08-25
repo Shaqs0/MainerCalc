@@ -49,6 +49,14 @@
   border-radius: 4px; 
 }
 
+@media (max-width: 460px) {
+  .input {
+    height: 13vh;
+  }
+
+}
+
+
 @media (max-width: 380px) {
   .placeholder {
     left: 10px;

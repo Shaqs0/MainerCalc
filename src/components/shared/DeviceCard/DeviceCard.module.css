@@ -61,8 +61,7 @@
   .buttonImage {
 	width: 50px;
 	height: 50px;
-	border-radius: 50%;
-	margin-right: 7px;
+	margin-right: 12px;
 	object-fit: cover;
   }
   
@@ -73,3 +72,9 @@
 	font-weight: bold;
   }
   
+
+  @media (max-width: 460px) {
+	.button {
+		height: 10vh;
+	}
+  }

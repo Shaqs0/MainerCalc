@@ -15,8 +15,6 @@
     display: flex;
     justify-content: start;
     align-items: center;
-    min-height: 5vh;
-    max-height: 6vh;
     padding-left: 4%;
     gap: 5px;
     width: 100%;

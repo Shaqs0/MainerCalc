@@ -102,7 +102,7 @@ export function ModelsPage() {
 						<DeviceCard
 							imageSrc={model.imageUrl || '/path/to/default-image.jpg'}
 							title={model.name}
-							description={` ${model.hashrate} TH/s`}
+							description={` ${model.hashrate}`}
 						/>
 					</div>
 				))

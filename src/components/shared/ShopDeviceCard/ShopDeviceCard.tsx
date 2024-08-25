@@ -6,8 +6,8 @@ interface ShopDeviceCardProps {
   imageSrc: string;
   title: string;
   hashrate: string;
-  priceRUB: string; // Цена в рублях
-  priceUSDT: string; // Цена в USDT
+  priceRUB: string;
+  priceUSDT: string;
 }
 
 export function ShopDeviceCard({ imageSrc, title, hashrate, priceRUB, priceUSDT }: ShopDeviceCardProps) {
@@ -27,7 +27,9 @@ export function ShopDeviceCard({ imageSrc, title, hashrate, priceRUB, priceUSDT 
 		<div className={styles.container}>
 			<img src={imageSrc} alt={title} className={styles.image} />
 			<div className={styles.details}>
-				<span className={styles.title}>{title}</span>
+				<div className={styles.header}>
+					<span className={styles.title}>{title}</span>
+				</div>
 				<span className={styles.hashrate}>{hashrate}</span>
 				<span className={styles.price}>Цена (RUB): {priceRUB}</span>
 				<span className={styles.price}>Цена (USDT): {priceUSDT}</span>

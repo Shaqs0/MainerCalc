@@ -1,0 +1,19 @@
+/* ShopPage.module.css */
+
+.container {
+    padding: 16px;
+  }
+  
+  .title {
+    text-align: center;
+    font-size: 24px;
+    color: #ffffff;
+    margin-bottom: 24px;
+  }
+  
+  .cardContainer {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); /* Две колонки */
+    gap: 16px; /* Расстояние между карточками */
+  }
+  

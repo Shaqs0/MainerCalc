@@ -53,7 +53,7 @@ export function CartPage() {
 					alert('Server error');
 				}
 			} catch (error) {
-				alert(`Error fetching price for product ${item.product_id}: ${error}`);
+				console.log(`Error fetching price for product ${item.product_id}: ${error}`);
 			}
 		}
 		setPrices(newPrices);
@@ -117,6 +117,7 @@ export function CartPage() {
 
 	return (
 		<div className={styles.cartContainer}>
+			<h2>Order #</h2>
 			{cartItems.length > 0 ? (
 				<div className={styles.order}>
 					<div className={styles.orderDetails}>
@@ -131,9 +132,10 @@ export function CartPage() {
 								</div>
 								<div className={styles.quantityButtons}>
 									<button onClick={() => increaseQuantity(item.product_id)}>+</button>
+									<button onClick={() => deleteProduct(item.product_id)}>🗑️</button>
 									<button onClick={() => decreaseQuantity(item.product_id)}>-</button>
 								</div>
-								<button onClick={() => deleteProduct(item.product_id)}>Delete</button>
+								
 							</div>
 						))}
 					</div>

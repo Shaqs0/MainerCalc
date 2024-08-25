@@ -7,6 +7,13 @@
 	box-sizing: border-box;
 }
 
+.cartContainer h2 {
+  color: white;
+  width: 90%;
+  margin-bottom: -0.2vh;
+  border-bottom: 2px solid #444;
+}
+
 .order {
 	padding: 20px;
 	border-radius: 10px;
@@ -71,7 +78,7 @@
 
 .quantityButtons {
 	display: flex;
-	flex-direction: column;
+	border: none;
 	gap: 5px;
 }
 

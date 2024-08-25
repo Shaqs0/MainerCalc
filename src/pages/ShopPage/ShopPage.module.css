@@ -13,7 +13,7 @@
   
   .cardContainer {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); /* Две колонки */
-    gap: 16px; /* Расстояние между карточками */
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); 
+    gap: 16px 8px; 
   }
   

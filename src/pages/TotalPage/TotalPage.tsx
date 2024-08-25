@@ -59,33 +59,33 @@ export function TotalPage() {
 
 	const handleNextClick = async () => {
 		try {
-		  const requestData = {
+			const requestData = {
 				price_of_electricity: parseFloat(electricityCost),
 				devices: devices.map(device => ({
-			  device_id: device.model.id,
-			  device_quantity: device.quantity,
-			  device_energy: device.model.device_energy || device.model.energy_consumption || 0,
-			  device_hashrate: device.model.hashrate
+					device_id: device.model.id,
+					device_quantity: device.quantity,
+					device_energy: device.model.device_energy || device.model.energy_consumption || 0,
+					device_hashrate: device.model.hashrate
 				}))
-		  };
-	  
-		  console.log('Request Data:', requestData);
-	  
-		  const response = await axios.post(`${PREFIX}/calculate/bitcoin`, requestData, {
+			};
+
+			console.log('Request Data:', requestData);
+	
+			const response = await axios.post(`${PREFIX}/calculate/bitcoin`, requestData, {
 				headers: {
-			  'Content-Type': 'application/json',
+					'Content-Type': 'application/json',
 				}
-		  });
-	  
-		  console.log('API Response:', response.data);
-	  
-		  navigate('/income', { state: { incomeData: response.data } });
-		  console.log(requestData);
+			});
+	
+			console.log('API Response:', response.data);
+  
+			navigate('/income', { state: { incomeData: response.data } });
+			console.log(requestData);
 		} catch (error) {
-		  console.error('Error sending data:', error);
+			console.error('Error sending data:', error);
 		}
-	  };
-	  
+	};
+ 
 
 	const handleQuantityChange = (device: Device, amount: number) => {
 		setDevices(prevDevices => {

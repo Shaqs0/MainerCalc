@@ -2,9 +2,9 @@ import { Button } from '../../ui';
 import styles from './DeviceCard.module.css';
 
 interface DeviceCardProps {
-  imageSrc: string;
+  imageSrc?: string;
   title: string;
-  description?: string; 
+  description?: string;
 }
 
 export function DeviceCard({ imageSrc, title, description }: DeviceCardProps) {
@@ -14,7 +14,9 @@ export function DeviceCard({ imageSrc, title, description }: DeviceCardProps) {
 			</div>
 			<Button className={styles.button}>
 				<div className={styles.buttonContent}>
-					<img src={imageSrc} alt={title} className={styles.buttonImage} />
+					{imageSrc && (
+						<img src={imageSrc} alt={title} className={styles.buttonImage} />
+					)}
 					<div className={styles.buttonText}>
 						<span className={styles.buttonTitle}>{title}</span>
 						<span className={styles.buttonHashrate}>{description}</span>

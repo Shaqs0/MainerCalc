@@ -10,7 +10,7 @@ export function StartPage () {
 
 
 	useEffect(() => {
-		dispatch(setUserId(user?.id));
+		dispatch(setUserId(user?.id.toString()));
 	}, [dispatch]);
 
 	return (

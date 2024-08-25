@@ -22,7 +22,6 @@ export function IncomePage() {
 	const user_id = useSelector((state: RootState) => state.user.user_id);
 	const product_id = useSelector((state: RootState) => state.user.product_id);
 	const product_name = useSelector((state: RootState) => state.user.product_name);
-	console.log(user_id, product_id, product_name);
 
 	const [activeTab, setActiveTab] = useState<'day' | 'week' | 'month'>('day');
 
@@ -90,8 +89,10 @@ export function IncomePage() {
 	const handleOrderClick = async () => {
 		try {
 
+			const userIdStr = encodeURIComponent(user_id.toString());
+	
 			const response = await axios.post(`${PREFIX}/basket/add-product`, {
-				person_id: user_id,
+				person_id: userIdStr, 
 				product_id: product_id,
 				product_name: product_name
 			}, {
@@ -100,7 +101,7 @@ export function IncomePage() {
 				}
 			});
 			console.log('Product added to basket:', response.data);
-
+	
 			navigate('/cart');
 		} catch (error) {
 			alert(`Айди пользователя: ${user_id}

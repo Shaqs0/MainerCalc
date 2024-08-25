@@ -87,7 +87,6 @@ export function ShopDevicesPage() {
 						className={styles.cardWrapper}
 					>
 						<DeviceCard 
-							imageSrc={device.imageUrl || '/path/to/default-image.jpg'}
 							title={device.title}
 						/>
 					</div>

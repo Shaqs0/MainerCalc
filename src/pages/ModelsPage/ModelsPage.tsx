@@ -27,7 +27,7 @@ export function ModelsPage() {
 
 	const fetchImages = async (models: Model[]) => {
 		console.log('Fetching images for models:', models);
-  
+
 		const modelsWithImages = await Promise.all(
 			models.map(async (model) => {
 				try {
@@ -39,9 +39,9 @@ export function ModelsPage() {
 								'ngrok-skip-browser-warning': 'any_value',
 							},
 							params: { imageId: model.imageId },
-							responseType: 'blob',
+							responseType: 'blob', 
 						});
-    
+
 						if (imageResponse.status === 200) {
 							const imageUrl = URL.createObjectURL(imageResponse.data);
 							console.log('Image URL:', imageUrl);
@@ -58,8 +58,8 @@ export function ModelsPage() {
 				}
 			})
 		);
-  
-		setModelsData(modelsWithImages);
+
+		setModelsData(modelsWithImages); 
 	};
 
 	useEffect(() => {
@@ -72,7 +72,7 @@ export function ModelsPage() {
 		return () => {
 			modelsData.forEach((model) => {
 				if (model.imageUrl) {
-					URL.revokeObjectURL(model.imageUrl);
+					URL.revokeObjectURL(model.imageUrl); 
 				}
 			});
 		};
@@ -81,18 +81,17 @@ export function ModelsPage() {
 	const handleModelClick = (model: Model) => {
 		console.log('Model clicked:', model);
 		navigate('/quantity', { 
-		  state: { 
+			state: { 
 				selectedModel: {
-			  ...model,
-			  device_energy: model.device_energy || model.energy_consumption
+					...model,
+					device_energy: model.device_energy || model.energy_consumption
 				},
 				brand,
 				devices: existingDevices,
 				electricityCost 
-		  }
+			}
 		});
-	  };
-	  
+	};
 
 	return (
 		<div className={styles.container}>

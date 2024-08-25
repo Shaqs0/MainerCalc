@@ -1,33 +1,113 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import styles from './CartPage.module.css';
 import { PREFIX } from '../../helpers/API';
 import { RootState } from '../../store/store';
-import { useSelector } from 'react-redux';
 
 export function CartPage() {
 	const user_id = useSelector((state: RootState) => state.user.user_id);
-	const [cartItems, setCartItems] = useState<any[]>([]); 
+	const [cartItems, setCartItems] = useState<any[]>([]);
+	const [prices, setPrices] = useState<{ [key: number]: { priceRub: number, priceUsdt: number } }>({});
+	const navigate = useNavigate();
 
 	const fetchData = async () => {
 		try {
 			const userIdStr = encodeURIComponent(user_id.toString());
-
 			const response = await axios.get(`${PREFIX}/basket/get-product`, {
-				params: { person_id: userIdStr },  
+				params: { person_id: userIdStr },
 				headers: {
 					'Content-Type': 'application/json',
 				},
 			});
 
-			setCartItems(response.data); 
+			setCartItems(response.data);
+			fetchPrices(response.data); 
 		} catch (error) {
 			alert(error);
 		}
 	};
 
+	const fetchPrices = async (items: any[]) => {
+		const newPrices: { [key: number]: { priceRub: number, priceUsdt: number } } = {};
+		for (const item of items) {
+			try {
+				const response = await axios.get(`${PREFIX}/basket/product-price`, {
+					params: {
+						product_id: item.product_id,
+						product_num: item.product_num,
+					},
+				});
+
+				if (response.status === 200) {
+					newPrices[item.product_id] = {
+						priceRub: response.data.priceRub,
+						priceUsdt: response.data.priceUsdt,
+					};
+				} else if (response.status === 307 || response.status === 308) {
+					alert('Redirection occurred');
+				} else if (response.status === 404) {
+					alert('Product not found');
+				} else if (response.status === 500) {
+					alert('Server error');
+				}
+			} catch (error) {
+				alert(`Error fetching price for product ${item.product_id}: ${error}`);
+			}
+		}
+		setPrices(newPrices);
+	};
+
+	const increaseQuantity = async (product_id: number) => {
+		try {
+			const response = await axios.post(`${PREFIX}/basket/product-add`, {
+				person_id: user_id,
+				product_id: product_id,
+			});
+
+			if (response.status === 200) {
+				fetchData();
+			}
+		} catch (error) {
+			alert(`Error increasing quantity: ${error}`);
+		}
+	};
+
+	const decreaseQuantity = async (product_id: number) => {
+		try {
+			const response = await axios.post(`${PREFIX}/basket/product-subtract`, {
+				person_id: user_id,
+				product_id: product_id,
+			});
+
+			if (response.status === 200) {
+				fetchData();
+			}
+		} catch (error) {
+			alert(`Error decreasing quantity: ${error}`);
+		}
+	};
+
+	const deleteProduct = async (product_id: number) => {
+		try {
+			const response = await axios.delete(`${PREFIX}/basket/product-delete`, {
+				data: {
+					person_id: user_id,
+					product_id: product_id,
+				},
+			});
+
+			if (response.status === 200) {
+				fetchData();
+			}
+		} catch (error) {
+			alert(`Error deleting product: ${error}`);
+		}
+	};
+
 	useEffect(() => {
-		fetchData(); 
+		fetchData();
 	}, [user_id]);
 
 	return (
@@ -43,14 +123,27 @@ export function CartPage() {
 								<img src="icemaker.png" alt={item.name} className={styles.itemImage} />
 								<div className={styles.itemInfo}>
 									<h3>{item.name}</h3>
-									<p>Count: <span className={styles.highlight}>{item.product_num}</span></p>
+									<p>
+                    Count: <span className={styles.highlight}>{item.product_num}</span>
+									</p>
+									<p>
+                    Price (RUB): <span className={styles.highlight}>{prices[item.product_id]?.priceRub || 'Loading...'}</span>
+									</p>
+									<p>
+                    Price (USDT): <span className={styles.highlight}>{prices[item.product_id]?.priceUsdt || 'Loading...'}</span>
+									</p>
+									<div className={styles.quantityButtons}>
+										<button onClick={() => increaseQuantity(item.product_id)}>+</button>
+										<button onClick={() => decreaseQuantity(item.product_id)}>-</button>
+									</div>
+									<button onClick={() => deleteProduct(item.product_id)}>Delete</button>
 								</div>
 							</div>
 						))}
 					</div>
 					<div className={styles.total}>
 						<span>Total: </span>
-						<span className={styles.totalAmount}>300 USDT</span> 
+						<span className={styles.totalAmount}>300 USDT</span>
 					</div>
 					<div className={styles.checkoutOptions}>
 						<button className={styles.optionButton}>Payment method</button>
@@ -58,12 +151,16 @@ export function CartPage() {
 						<button className={styles.optionButton}>Contact details</button>
 					</div>
 					<div className={styles.checkoutActions}>
-						<button className={styles.cancelButton}>Cancel</button>
-						<button className={styles.checkoutButton} disabled>Checkout</button>
+						<button className={styles.cancelButton} onClick={() => navigate('/total')}>
+              Cancel
+						</button>
+						<button className={styles.checkoutButton} disabled>
+              Checkout
+						</button>
 					</div>
 				</div>
 			) : (
-				<p>No items in cart</p> 
+				<p>No items in cart</p>
 			)}
 		</div>
 	);

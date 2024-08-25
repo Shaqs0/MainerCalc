@@ -1,101 +1,69 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { PREFIX } from '../../helpers/API';
-import { useSelector } from 'react-redux';
-import { RootState } from '../../store/store';
 import styles from './CartPage.module.css';
-
-interface CartItem {
-  product_id: number;
-  product_name: string;
-  quantity: number;
-}
+import { PREFIX } from '../../helpers/API';
+import { RootState } from '../../store/store';
+import { useSelector } from 'react-redux';
 
 export function CartPage() {
-	const [cartItems, setCartItems] = useState<CartItem[]>([]);
 	const user_id = useSelector((state: RootState) => state.user.user_id);
+	const [cartItems, setCartItems] = useState<any[]>([]); 
 
-	useEffect(() => {
-
-		const fetchCartItems = async () => {
-			try {
-				const response = await axios.get(`${PREFIX}/basket/get-product`, {
-					params: { person_id: user_id },
-				});
-				setCartItems(response.data); 
-			} catch (error) {
-				console.error('Error fetching cart items:', error);
-			}
-		};
-
-		fetchCartItems();
-	}, [user_id]);
-
-	const handleRemoveFromCart = async (product_id: number) => {
+	const fetchData = async () => {
 		try {
-			await axios.delete(`${PREFIX}/basket/product-delete`, {
-				data: {
-					person_id: user_id,
-					product_id: product_id,
-				},
+			const userIdStr = encodeURIComponent(user_id.toString());
+
+			const response = await axios.get(`${PREFIX}/basket/get-product`, {
+				params: { person_id: userIdStr },  
 				headers: {
 					'Content-Type': 'application/json',
 				},
 			});
 
-			setCartItems(cartItems.filter(item => item.product_id !== product_id));
+			setCartItems(response.data); 
 		} catch (error) {
-			console.error('Error removing product from cart:', error);
+			alert(error);
 		}
 	};
 
-	const handleIncreaseQuantity = async (product_id: number) => {
-		try {
-			await axios.post(`${PREFIX}/basket/product-add`, {
-				person_id: user_id,
-				product_id: product_id,
-			});
-
-			setCartItems(cartItems.map(item =>
-				item.product_id === product_id ? { ...item, quantity: item.quantity + 1 } : item
-			));
-		} catch (error) {
-			console.error('Error increasing product quantity:', error);
-		}
-	};
-
-	const handleDecreaseQuantity = async (product_id: number) => {
-		try {
-			await axios.post(`${PREFIX}/basket/product-subtract`, {
-				person_id: user_id,
-				product_id: product_id,
-			});
-
-			setCartItems(cartItems.map(item =>
-				item.product_id === product_id ? { ...item, quantity: Math.max(item.quantity - 1, 1) } : item
-			));
-		} catch (error) {
-			console.error('Error decreasing product quantity:', error);
-		}
-	};
+	useEffect(() => {
+		fetchData(); 
+	}, [user_id]);
 
 	return (
 		<div className={styles.cartContainer}>
-			<h1>Корзина</h1>
-			{cartItems.length === 0 ? (
-				<p>Ваша корзина пуста</p>
-			) : (
-				cartItems.map(item => (
-					<div key={item.product_id} className={styles.cartItem}>
-						<p>{item.product_name}</p>
-						<div className={styles.quantityControls}>
-							<button onClick={() => handleDecreaseQuantity(item.product_id)}>-</button>
-							<span>{item.quantity}</span>
-							<button onClick={() => handleIncreaseQuantity(item.product_id)}>+</button>
-						</div>
-						<button onClick={() => handleRemoveFromCart(item.product_id)}>Удалить</button>
+			{cartItems.length > 0 ? (
+				<div className={styles.order}>
+					<div className={styles.orderHeader}>
+						<span>Order Summary</span>
 					</div>
-				))
+					<div className={styles.orderDetails}>
+						{cartItems.map((item) => (
+							<div className={styles.itemDetails} key={item.product_id}>
+								<img src="icemaker.png" alt={item.name} className={styles.itemImage} />
+								<div className={styles.itemInfo}>
+									<h3>{item.name}</h3>
+									<p>Count: <span className={styles.highlight}>{item.product_num}</span></p>
+								</div>
+							</div>
+						))}
+					</div>
+					<div className={styles.total}>
+						<span>Total: </span>
+						<span className={styles.totalAmount}>300 USDT</span> 
+					</div>
+					<div className={styles.checkoutOptions}>
+						<button className={styles.optionButton}>Payment method</button>
+						<button className={styles.optionButton}>Shipping method</button>
+						<button className={styles.optionButton}>Contact details</button>
+					</div>
+					<div className={styles.checkoutActions}>
+						<button className={styles.cancelButton}>Cancel</button>
+						<button className={styles.checkoutButton} disabled>Checkout</button>
+					</div>
+				</div>
+			) : (
+				<p>No items in cart</p> 
 			)}
 		</div>
 	);

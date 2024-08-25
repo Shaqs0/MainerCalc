@@ -104,10 +104,8 @@ export function IncomePage() {
 	
 			navigate('/cart');
 		} catch (error) {
-			alert(`Айди пользователя: ${user_id}
-				Айди продукта: ${product_id}
-				Название продукта: ${product_name}`);
-			alert(error);
+			console.log(error);
+			alert('Один из товаров уже есть в корзине!');
 		}
 	};
 

@@ -1,15 +1,20 @@
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import styles from './ShopPage.module.css';
 import { ShopDeviceCard } from '../../components/shared';
 import { PREFIX } from '../../helpers/API';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../store/store';
 
 export function ShopPage() {
 	const location = useLocation();
+	const navigate = useNavigate();
 	const { modelsData, brand } = location.state || {};
 	const [images, setImages] = useState<string[]>([]);
-	const [cart, setCart] = useState<any[]>([]); 
+	const [cart, setCart] = useState<any[]>([]);
+	const userId = useSelector((state: RootState) => state.user.user_id);
+	const user_id = encodeURIComponent(userId.toString());
 
 	useEffect(() => {
 		const fetchImages = async () => {
@@ -33,17 +38,58 @@ export function ShopPage() {
 		fetchImages();
 	}, [modelsData]);
 
-
 	const handleAddToCart = (model: any) => {
-		setCart((prevCart) => [...prevCart, model]);
-	};
+		setCart((prevCart) => {
+			const existingProduct = prevCart.find((item) => item.product_id === model.product_id);
 
+			if (existingProduct) {
+				return prevCart.map((item) =>
+					item.product_id === model.product_id
+						? { ...item, quantity: item.quantity + 1 }
+						: item
+				);
+			} else {
+				return [...prevCart, { ...model, quantity: 1 }];
+			}
+		});
+	};
 
 	const handleRemoveFromCart = (model: any) => {
 		setCart((prevCart) => {
-			const updatedCart = prevCart.filter((item) => item !== model);
-			return updatedCart;
+			const existingProduct = prevCart.find((item) => item.product_id === model.product_id);
+
+			if (existingProduct && existingProduct.quantity > 1) {
+				return prevCart.map((item) =>
+					item.product_id === model.product_id
+						? { ...item, quantity: item.quantity - 1 }
+						: item
+				);
+			} else {
+				return prevCart.filter((item) => item.product_id !== model.product_id);
+			}
 		});
+	};
+	const handleOrderClick = async () => {
+		try {
+			const products = cart.map((item) => ({
+				person_id: user_id,
+				product_id: item.product_id,
+				product_name: item.name,
+			}));
+
+			for (const product of products) {
+				await axios.post(`${PREFIX}/basket/add-product`, product, {
+					headers: {
+						'Content-Type': 'application/json',
+					},
+				});
+			}
+
+			navigate('/cart');
+		} catch (error) {
+			console.log(error);
+			alert('Ошибка при добавлении товаров в корзину.' + error);
+		}
 	};
 
 	return (
@@ -59,14 +105,13 @@ export function ShopPage() {
 						priceRUB={`${model.priceRUB} RUB`}
 						priceUSDT={`${model.priceUSDT} USDT`}
 						onAddToCart={() => handleAddToCart(model)}
-						onRemoveFromCart={() => handleRemoveFromCart(model)} 
+						onRemoveFromCart={() => handleRemoveFromCart(model)}
 					/>
 				))}
 			</div>
 
-			
 			{cart.length > 0 && (
-				<button className={styles.cartButton}>
+				<button className={styles.cartButton} onClick={handleOrderClick}>
 					Перейти в корзину
 				</button>
 			)}

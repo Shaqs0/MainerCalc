@@ -103,7 +103,7 @@ export function IncomePage() {
 
 			navigate('/cart');
 		} catch (error) {
-			alert(`Айди пользователя:${user_id}
+			alert(`Айди пользователя: ${user_id}
 				Айди продукта: ${product_id}
 				Название продукта: ${product_name}`);
 			alert(error);

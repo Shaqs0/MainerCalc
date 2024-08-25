@@ -11,5 +11,18 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+       Telegram.WebApp.ready();
+
+       Telegram.WebApp.BackButton.show();
+ 
+       function goBack() {
+         window.history.back(); 
+       }
+
+       Telegram.WebApp.BackButton.onClick(() => {
+         goBack();
+       });
+    </script>
   </body>
 </html>

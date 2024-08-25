@@ -4,13 +4,21 @@ const userSlice = createSlice({
 	name: 'user',
 	initialState: {
 		user_id: '',
+		product_id: 0,
+		product_name: '',
 	},
 	reducers: {
 		setUserId(state, action) {
 			state.user_id = action.payload;
 		},
+		setProductId(state, action) {
+			state.product_id = action.payload;
+		},
+		setProductName(state, action) {
+			state.product_name = action.payload;
+		},
 	},
 });
 
-export const { setUserId } = userSlice.actions;
+export const { setUserId, setProductId, setProductName } = userSlice.actions;
 export default userSlice.reducer;

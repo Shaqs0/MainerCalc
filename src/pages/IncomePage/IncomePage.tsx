@@ -1,7 +1,12 @@
 import { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import axios from 'axios';
 import styles from './Income.module.css';
 import { Bitcoin, Coins, HandCoins, Zap } from 'lucide-react';
+import { RootState } from '../../store/store';
+import { PREFIX } from '../../helpers/API';
+
 
 const formatNumber = (number: number, fractionDigits = 2) => {
 	return number.toLocaleString('ru-RU', {
@@ -12,7 +17,12 @@ const formatNumber = (number: number, fractionDigits = 2) => {
 
 export function IncomePage() {
 	const location = useLocation();
+	const navigate = useNavigate();
 	const incomeData = location.state?.incomeData;
+	const user_id = useSelector((state: RootState) => state.user.user_id);
+	const product_id = useSelector((state: RootState) => state.user.product_id);
+	const product_name = useSelector((state: RootState) => state.user.product_name);
+	console.log(user_id, product_id, product_name);
 
 	const [activeTab, setActiveTab] = useState<'day' | 'week' | 'month'>('day');
 
@@ -77,6 +87,29 @@ export function IncomePage() {
 		);
 	};
 
+	const handleOrderClick = async () => {
+		try {
+
+			const response = await axios.post(`${PREFIX}/basket/add-product`, {
+				person_id: user_id,
+				product_id: product_id,
+				product_name: product_name
+			}, {
+				headers: {
+					'Content-Type': 'application/json',
+				}
+			});
+			console.log('Product added to basket:', response.data);
+
+			navigate('/cart');
+		} catch (error) {
+			alert(`Айди пользователя:${user_id}
+				Айди продукта: ${product_id}
+				Название продукта: ${product_name}`);
+			alert(error);
+		}
+	};
+
 	return (
 		<div className={styles.pageContainer}>
 			<div className={styles.container}>
@@ -111,7 +144,9 @@ export function IncomePage() {
 				</div>
 				{incomeData ? renderContent() : <p>Загрузка данных...</p>}
 			</div>
-			<button className={styles.orderButton}>ЗАКАЗАТЬ ASIC-МАЙНЕРЫ</button>
+			<button className={styles.orderButton} onClick={handleOrderClick}>
+                ЗАКАЗАТЬ ASIC-МАЙНЕРЫ
+			</button>
 		</div>
 	);
 }

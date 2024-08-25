@@ -7,6 +7,7 @@ import axios from 'axios';
 import { useState, useEffect } from 'react';
 import { PREFIX } from '../../helpers/API';
 import { Button } from '../../components/ui';
+import { setProductId, setProductName } from '../../store/user.slice';
 
 interface DeviceModel {
   id: number;
@@ -79,6 +80,7 @@ export function TotalPage() {
 		  console.log('API Response:', response.data);
 	  
 		  navigate('/income', { state: { incomeData: response.data } });
+		  console.log(requestData);
 		} catch (error) {
 		  console.error('Error sending data:', error);
 		}
@@ -100,6 +102,14 @@ export function TotalPage() {
 	const handleRemoveDevice = (device: Device) => {
 		setDevices(prevDevices => prevDevices.filter(d => d.model.id !== device.model.id));
 	};
+
+	useEffect(() => {
+		devices.forEach(device => {
+			dispatch(setProductId(device.model?.id));
+			dispatch(setProductName(device.model?.name));
+		});
+	}, [devices, dispatch]);
+	
 
 	return (
 		<div className={styles.container}>

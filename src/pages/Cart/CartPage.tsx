@@ -132,9 +132,9 @@ export function CartPage() {
 									<p>Count: <span className={styles.highlight}>{item.product_num}</span></p>
 								</div>
 								<div className={styles.quantityButtons}>
-									<button className={styles.btn} onClick={() => increaseQuantity(item.product_id)}><span className={styles.trash}>-</span></button>
+									<button className={styles.btn} onClick={() => decreaseQuantity(item.product_id)}><span className={styles.trash}>-</span></button>
 									<button className={styles.btn} onClick={() => deleteProduct(item.product_id)}><Trash2 className={styles.trash}/></button>
-									<button className={styles.btn} onClick={() => decreaseQuantity(item.product_id)}><span className={styles.trash}>+</span></button>
+									<button className={styles.btn} onClick={() => increaseQuantity(item.product_id)}><span className={styles.trash}>+</span></button>
 								</div>
 								
 							</div>

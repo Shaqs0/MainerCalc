@@ -98,6 +98,10 @@
   justify-content: space-between;
 }
 
+.electricityCost input {
+  font-size: 16px;
+} 
+
 .inputField {
   background-color: #1E1E1E;
   color: white;

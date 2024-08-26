@@ -24,7 +24,7 @@ export function CartPage() {
 			});
 
 			setCartItems(response.data);
-			fetchPrices(response.data); 
+			fetchPrices(response.data);
 		} catch (error) {
 			alert(error);
 		}
@@ -106,10 +106,13 @@ export function CartPage() {
 			alert(`Error deleting product: ${error}`);
 		}
 	};
-
 	useEffect(() => {
 		fetchData();
 	}, [user_id]);
+
+	const getImageUrl = (product_id: number) => {
+		return `${PREFIX}/product/image?imageId=${product_id}`;
+	};
 
 	const totalPrice = cartItems.reduce(
 		(total, item) => total + (prices[item.product_id]?.priceUsdt || 0) * item.product_num,
@@ -124,7 +127,12 @@ export function CartPage() {
 					<div className={styles.orderDetails}>
 						{cartItems.map((item) => (
 							<div className={styles.itemDetails} key={item.product_id}>
-								<img src="icemaker.png" alt={item.name} className={styles.itemImage} />
+								{/* Use the getImageUrl function to fetch and display images */}
+								<img 
+									src={getImageUrl(item.product_id)} 
+									alt={item.name} 
+									className={styles.itemImage} 
+								/>
 								<div className={styles.itemInfo}>
 									<h3>{item.name}</h3>
 									<p>Hashrate: <span>{item.hashrate}</span> th</p>
@@ -136,7 +144,6 @@ export function CartPage() {
 									<button className={styles.btn} onClick={() => deleteProduct(item.product_id)}><Trash2 className={styles.trash}/></button>
 									<button className={styles.btn} onClick={() => increaseQuantity(item.product_id)}><span className={styles.trash}>+</span></button>
 								</div>
-								
 							</div>
 						))}
 					</div>

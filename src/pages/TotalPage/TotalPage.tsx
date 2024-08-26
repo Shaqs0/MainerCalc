@@ -126,7 +126,7 @@ export function TotalPage() {
 						/>
 						<div className={styles.deviceInfo}>
 							<p className={styles.deviceName}>{device.model?.name || 'Device Name'}</p>
-							<p className={styles.deviceHashrate}>Hashrate: {device.model?.hashrate || '0'} TH</p>
+							<p className={styles.deviceHashrate}>Hashrate: {device.model?.hashrate || '0'}</p>
 						</div>
 						<div className={styles.quantityControls}>
 							<button

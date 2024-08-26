@@ -102,8 +102,8 @@ export function ShopPage() {
 						imageSrc={images[index] || '/path/to/default-image.jpg'}
 						title={model.name}
 						hashrate={`${model.hashrate}`}
-						priceRUB={`${model.priceRUB} RUB`}
-						priceUSDT={`${model.priceUSDT} USDT`}
+						priceRUB={`${model.priceRUB}`}
+						priceUSDT={`${model.priceUSDT}`}
 						onAddToCart={() => handleAddToCart(model)}
 						onRemoveFromCart={() => handleRemoveFromCart(model)}
 					/>

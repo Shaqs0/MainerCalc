@@ -24,12 +24,9 @@ export function ModelsPage() {
 	useEffect(() => {
 		console.log('Initial Models Data:', initialModelsData);
 
-		// Fetch images for each model
 		const fetchImages = async () => {
 			const updatedModels = await Promise.all(
 				modelsData.map(async (model) => {
-					
-			
 						
 					try {
 						const response = await axios.get(`${PREFIX}/product/image?imageId=${model.id}`, {
@@ -89,7 +86,7 @@ export function ModelsPage() {
 						<DeviceCard
 							imageSrc={model.imageUrl || '/path/to/default-image.jpg'}
 							title={model.name}
-							description={`${model.hashrate}`}
+							description={` ${model.hashrate}`}
 						/>
 					</div>
 				))

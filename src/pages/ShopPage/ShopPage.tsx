@@ -22,7 +22,7 @@ export function ShopPage() {
 				const imagePromises = modelsData.map(async (model: any) => {
 					const response = await axios.get(`${PREFIX}/product/image`, {
 						responseType: 'blob',
-						params: { imageId: model.imageId },
+						params: { imageId: model.id },
 					});
 					const imageUrl = URL.createObjectURL(response.data);
 					return imageUrl;

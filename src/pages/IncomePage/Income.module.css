@@ -220,6 +220,10 @@ body {
     .orderButton {
         font-size: 12px;
     }
+
+    .footer {
+        font-size: 0.9rem;
+    }
 }
 
 @media (max-width: 390px) { 

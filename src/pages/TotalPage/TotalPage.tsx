@@ -16,7 +16,6 @@ interface DeviceModel {
   hashrate: number;
   device_energy: number;
   energy_consumption: number;
-  imageUrl?: string;
 }
 
 interface Device {
@@ -111,13 +110,20 @@ export function TotalPage() {
 		});
 	}, [devices, dispatch]);
 	
+	const getImageUrl = (id: number) => {
+		return `${PREFIX}/product/image?imageId=${id}`;
+	};
 
 	return (
 		<div className={styles.container}>
 			<div className={styles.topContent}>
 				{devices.map((device, index) => (
 					<div key={index} className={styles.deviceCard}>
-						<img src={device.model?.imageUrl || '/path/to/default-image.jpg'} alt="Device" className={styles.deviceImage} />
+						<img 
+							src={getImageUrl(device.model.id)} 
+							alt="Device" 
+							className={styles.deviceImage} 
+						/>
 						<div className={styles.deviceInfo}>
 							<p className={styles.deviceName}>{device.model?.name || 'Device Name'}</p>
 							<p className={styles.deviceHashrate}>Hashrate: {device.model?.hashrate || '0'} TH</p>
@@ -127,14 +133,14 @@ export function TotalPage() {
 								className={styles.quantityButton}
 								onClick={() => handleQuantityChange(device, -1)}
 							>
-                -
+								-
 							</button>
 							<span className={styles.quantity}>{device.quantity || '0'}</span>
 							<button
 								className={styles.quantityButton}
 								onClick={() => handleQuantityChange(device, 1)}
 							>
-                +
+								+
 							</button>
 							<button
 								className={styles.deleteButton}
@@ -147,7 +153,7 @@ export function TotalPage() {
 				))}
 
 				<button className={styles.addDeviceButton} onClick={handleAddDeviceClick}>
-          + Add device
+					+ Add device
 				</button>
 
 				<div className={styles.electricityCost}>
@@ -164,7 +170,7 @@ export function TotalPage() {
 
 			<div className={styles.bottomButtonWrapper}>
 				<Button className={styles.nextButton} onClick={handleNextClick} appearence="next">
-          NEXT
+					NEXT
 				</Button>
 			</div>
 		</div>

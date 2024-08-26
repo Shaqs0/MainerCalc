@@ -129,7 +129,7 @@ export function CartPage() {
 									<h3>{item.name}</h3>
 									<p>Hashrate: <span>{item.hashrate}</span> th</p>
 									<p className={styles.itemPrice}>{prices[item.product_id]?.priceUsdt || 'Loading...'} USDT</p>
-									<p>Count: <span className={styles.highlight}>{item.product_num}</span></p>
+									<p>Count: <span className={styles.highlight}>{item.product_num > 0 ? item.product_num : 1}</span></p>
 								</div>
 								<div className={styles.quantityButtons}>
 									<button className={styles.btn} onClick={() => decreaseQuantity(item.product_id)}><span className={styles.trash}>-</span></button>

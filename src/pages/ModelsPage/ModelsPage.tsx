@@ -19,60 +19,47 @@ export function ModelsPage() {
 	const location = useLocation();
 	const navigate = useNavigate();
 	const { modelsData: initialModelsData, brand, devices: existingDevices, electricityCost } = location.state || {};
-	const [modelsData, setModelsData] = useState<Model[]>([]);
+	const [modelsData, setModelsData] = useState<Model[]>(initialModelsData || []);
 
 	useEffect(() => {
 		console.log('Initial Models Data:', initialModelsData);
-	}, [initialModelsData]);
 
-	const fetchImages = async (models: Model[]) => {
-		console.log('Fetching images for models:', models);
-
-		const modelsWithImages = await Promise.all(
-			models.map(async (model) => {
-				try {
-					if (model.imageId && model.imageId >= 2) {
-						console.log(`Fetching image for model ${model.id} with imageId ${model.imageId}`);
-						const imageResponse = await axios.get(`${PREFIX}/product/image`, {
-							headers: {
-								'Content-Type': 'application/json',
-								'ngrok-skip-browser-warning': 'any_value',
-							},
-							params: { imageId: model.imageId },
-							responseType: 'blob', 
+		// Fetch images for each model
+		const fetchImages = async () => {
+			const updatedModels = await Promise.all(
+				modelsData.map(async (model) => {
+					
+			
+						
+					try {
+						const response = await axios.get(`${PREFIX}/product/image?imageId=${model.id}`, {
+							responseType: 'blob',
 						});
 
-						if (imageResponse.status === 200) {
-							const imageUrl = URL.createObjectURL(imageResponse.data);
-							console.log('Image URL:', imageUrl);
+						if (response.status === 200) {
+							const imageUrl = URL.createObjectURL(response.data);
 							return { ...model, imageUrl };
-						} else {
-							console.error(`Error fetching image: ${imageResponse.statusText}`);
-							return { ...model, imageUrl: '/path/to/default-image.jpg' };
 						}
+					} catch (error) {
+						console.error(`Failed to fetch image for model ${model.id}:`, error);
+						return model;
 					}
-					return { ...model, imageUrl: '/path/to/default-image.jpg' };
-				} catch (error) {
-					console.error(`Ошибка при загрузке изображения для модели ${model.id}:`, error);
-					return { ...model, imageUrl: '/path/to/default-image.jpg' };
-				}
-			})
-		);
+				
+					return model;
+				})
+			);
 
-		setModelsData(modelsWithImages); 
-	};
+			setModelsData(updatedModels);
+		};
 
-	useEffect(() => {
-		if (initialModelsData && initialModelsData.length > 0) {
-			fetchImages(initialModelsData);
-		}
-	}, [initialModelsData]);
+		fetchImages();
+	}, [modelsData]);
 
 	useEffect(() => {
 		return () => {
 			modelsData.forEach((model) => {
 				if (model.imageUrl) {
-					URL.revokeObjectURL(model.imageUrl); 
+					URL.revokeObjectURL(model.imageUrl);
 				}
 			});
 		};
@@ -80,16 +67,16 @@ export function ModelsPage() {
 
 	const handleModelClick = (model: Model) => {
 		console.log('Model clicked:', model);
-		navigate('/quantity', { 
-			state: { 
+		navigate('/quantity', {
+			state: {
 				selectedModel: {
 					...model,
-					device_energy: model.device_energy || model.energy_consumption
+					device_energy: model.device_energy || model.energy_consumption,
 				},
 				brand,
 				devices: existingDevices,
-				electricityCost 
-			}
+				electricityCost,
+			},
 		});
 	};
 
@@ -102,7 +89,7 @@ export function ModelsPage() {
 						<DeviceCard
 							imageSrc={model.imageUrl || '/path/to/default-image.jpg'}
 							title={model.name}
-							description={` ${model.hashrate}`}
+							description={`${model.hashrate}`}
 						/>
 					</div>
 				))

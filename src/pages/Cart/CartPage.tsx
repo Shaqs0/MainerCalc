@@ -77,6 +77,7 @@ export function CartPage() {
 						'Content-Type': 'application/json',
 					},
 				});
+				alert(item.product_num);
 
 				if (response.status === 200) {
 					newPrices[item.product_id] = {
@@ -148,7 +149,9 @@ export function CartPage() {
 
 	useEffect(() => {
 		fetchTotalPrice();
-	}, [user_id]);
+	});
+
+
 
 	const getImageUrl = (product_id: number) => {
 		return `${PREFIX}/product/image?imageId=${product_id}`;
@@ -175,7 +178,7 @@ export function CartPage() {
 										{prices[item.product_id]?.priceUsdt || 'Loading...'} USDT
 									</p>
 									<p>
-										Count: <span className={styles.highlight}>{item.product_num}</span>
+										Count: <span className={styles.highlight}>{item.product_num >= 1 ? item.product_num : 1}</span>
 									</p>
 								</div>
 								<div className={styles.quantityButtons}>

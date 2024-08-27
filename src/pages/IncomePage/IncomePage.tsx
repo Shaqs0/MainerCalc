@@ -58,6 +58,7 @@ export function IncomePage() {
 						<div className={styles.valueContainer}>
 							<span className={styles.btc}>{formatNumber(currentIncome.costPerBitcoin || 0, 8)} BTC</span>
 							<span className={styles.rub}>{formatNumber(currentIncome.costPerRub || 0)} RUB</span>
+							<span className={styles.rub}>{formatNumber(currentIncome.costPerUsdt|| 0)} USDT</span>
 						</div>
 					</div>
 					{/* Блок с расходами на электричество */}
@@ -66,6 +67,7 @@ export function IncomePage() {
 						<div className={styles.valueContainer}>
 							<span className={styles.btc}>{formatNumber(currentCost.costPerBitcoin || 0, 8)} BTC</span>
 							<span className={styles.rub}>{formatNumber(currentCost.costPerRub || 0)} RUB</span>
+							<span className={styles.rub}>{formatNumber(currentCost.costPerUsdt|| 0)} USDT</span>
 						</div>
 					</div>
 					{/* Блок с прибылью */}
@@ -74,6 +76,7 @@ export function IncomePage() {
 						<div className={styles.valueContainer}>
 							<span className={styles.btc}>{formatNumber(currentProfit.costPerBitcoin || 0, 8)} BTC</span>
 							<span className={styles.rub}>{formatNumber(currentProfit.costPerRub || 0)} RUB</span>
+							<span className={styles.rub}>{formatNumber(currentProfit.costPerUsdt || 0)} USDT</span>
 						</div>
 					</div>
 				</div>
@@ -85,7 +88,6 @@ export function IncomePage() {
 			</div>
 		);
 	};
-
 	const handleOrderClick = async () => {
 		try {
 

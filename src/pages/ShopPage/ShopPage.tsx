@@ -113,7 +113,7 @@ export function ShopPage() {
 						title={model.name}
 						hashrate={`${model.hashrate}`}
 						priceRUB={`${model.priceRUB}`}
-						priceUSDT={`${model.priceUSDT}`}
+						priceUSDT={`${model.priceUSDT.toFixed(0)}`}
 						onAddToCart={() => handleAddToCart(model)}
 						onRemoveFromCart={() => handleRemoveFromCart(model)}
 					/>

@@ -11,6 +11,9 @@ export function CartPage() {
 	const user_id = useSelector((state: RootState) => state.user.user_id);
 	const [cartItems, setCartItems] = useState<any[]>([]);
 	const [prices, setPrices] = useState<{ [key: number]: { priceRub: number, priceUsdt: number } }>({});
+	const [totalPriceUsdt, setTotalPriceUsdt] = useState<number>(0);
+	const [totalPriceRub, setTotalPriceRub] = useState<number>(0);
+	const [courseUsdt, setCourseUsdt] = useState<number>(0);
 	const navigate = useNavigate();
 
 	const fetchData = async () => {
@@ -25,10 +28,37 @@ export function CartPage() {
 
 			const items = response.data;
 			setCartItems(items);
+
 			await fetchPrices(items);
+
+			const totalPriceData = await fetchTotalPrice();
+			setTotalPriceUsdt(totalPriceData.priceUsdt);
+			setTotalPriceRub(totalPriceData.priceRub);
+			setCourseUsdt(totalPriceData.courseUsdt);
 		} catch (error) {
 			setCartItems([]);
 			console.log(error);
+		}
+	};
+
+	const fetchTotalPrice = async () => {
+		try {
+			const userIdStr = encodeURIComponent(user_id.toString());
+			const response = await axios.get(`${PREFIX}/basket/price-all-product`, {
+				params: { person_id: userIdStr },
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			return {
+				priceRub: response.data.priceRub,
+				priceUsdt: response.data.priceUsdt,
+				courseUsdt: response.data.courseUsdt,
+			};
+		} catch (error) {
+			console.log('Error fetching total price:', error);
+			return { priceRub: 0, priceUsdt: 0, courseUsdt: 0 };
 		}
 	};
 
@@ -119,7 +149,7 @@ export function CartPage() {
 		return `${PREFIX}/product/image?imageId=${product_id}`;
 	};
 
-	const totalPrice = cartItems.reduce(
+	const calculatedTotalPrice = cartItems.reduce(
 		(total, item) => total + (prices[item.product_id]?.priceUsdt || 0) * item.product_num,
 		0
 	);
@@ -144,7 +174,7 @@ export function CartPage() {
 										{prices[item.product_id]?.priceUsdt || 'Loading...'} USDT
 									</p>
 									<p>
-                                        Count: <span className={styles.highlight}>{item.product_num}</span>
+										Count: <span className={styles.highlight}>{item.product_num}</span>
 									</p>
 								</div>
 								<div className={styles.quantityButtons}>
@@ -163,7 +193,8 @@ export function CartPage() {
 					</div>
 					<div className={styles.total}>
 						<span>Total:</span>
-						<span>{totalPrice} USDT</span>
+						<span>{totalPriceUsdt.toFixed(2)} USDT</span>
+						<span>({totalPriceRub.toFixed(2)} RUB at {courseUsdt.toFixed(2)} RUB/USDT)</span>
 					</div>
 					<div className={styles.checkoutOptions}>
 						<button className={styles.optionButton}>Payment method</button>
@@ -172,10 +203,10 @@ export function CartPage() {
 					</div>
 					<div className={styles.checkoutActions}>
 						<button className={styles.cancelButton} onClick={() => navigate('/start')}>
-                            Cancel
+							Cancel
 						</button>
 						<button className={styles.checkoutButton} disabled>
-                            Checkout
+							Checkout
 						</button>
 					</div>
 				</div>

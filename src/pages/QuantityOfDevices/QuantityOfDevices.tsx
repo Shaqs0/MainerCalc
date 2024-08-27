@@ -35,7 +35,7 @@ export function QuantityOfDevices() {
 				<p className={styles.title}>Введите количество устройств</p>
 				<Input
 					appearence="radius"
-					placeholder="pcs"
+					placeholder="Шт"
 					value={deviceQuantity}
 					onChange={(e) => setDeviceQuantity(e.target.value)}
 					className={styles.input}

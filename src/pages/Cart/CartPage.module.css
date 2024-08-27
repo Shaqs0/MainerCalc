@@ -146,3 +146,15 @@
 	cursor: not-allowed;
 	font-size: 16px;
 }
+
+.checkoutOptions {
+	display: flex;
+	flex-direction: column;
+  }
+  
+  .checkoutOptions a,
+  .checkoutOptions button {
+	flex: 1;
+	margin: 5px 0;
+  }
+  

@@ -7,3 +7,6 @@ export {IncomePage} from './IncomePage/IncomePage';
 export {ShopPage} from './ShopPage/ShopPage';
 export {ShopDevicesPage} from './ShopDevicesPage/ShopDevicesPage';
 export {CartPage} from './Cart/CartPage';
+export {ContactPage} from './ContactPage/ContactPage';
+export {PaymentPage} from './PaymentPage/PaymentPage';
+export {ShippingPage} from './ShippingPage/ShippingPage';

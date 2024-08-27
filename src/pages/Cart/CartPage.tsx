@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import styles from './CartPage.module.css';
 import { PREFIX } from '../../helpers/API';
 import { RootState } from '../../store/store';
@@ -149,10 +149,6 @@ export function CartPage() {
 		return `${PREFIX}/product/image?imageId=${product_id}`;
 	};
 
-	const calculatedTotalPrice = cartItems.reduce(
-		(total, item) => total + (prices[item.product_id]?.priceUsdt || 0) * item.product_num,
-		0
-	);
 
 	return (
 		<div className={styles.cartContainer}>
@@ -197,9 +193,16 @@ export function CartPage() {
 						<span>({totalPriceRub.toFixed(2)} RUB at {courseUsdt.toFixed(2)} RUB/USDT)</span>
 					</div>
 					<div className={styles.checkoutOptions}>
-						<button className={styles.optionButton}>Payment method</button>
-						<button className={styles.optionButton}>Shipping method</button>
-						<button className={styles.optionButton}>Contact details</button>
+						<Link to='/payment'  className={styles.optionButton}>
+							Payment method
+						</Link>
+
+						<Link to='/shipping' className={styles.optionButton}>
+							Shipping method
+						</Link>
+						<Link to='/contact' className={styles.optionButton}>
+						Contact details
+						</Link>
 					</div>
 					<div className={styles.checkoutActions}>
 						<button className={styles.cancelButton} onClick={() => navigate('/start')}>

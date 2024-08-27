@@ -27,35 +27,22 @@ export const cartSlice = createSlice({
 			state.items = state.items.filter(i => i.id !== action.payload);
 		},
 		remove: (state, action: PayloadAction<number>) => {
-			const existed = state.items.find(i => i.id === action.payload);
-			if (!existed) {
-				return;
-			}
-			if (existed.count === 1) {
-				state.items = state.items.filter(i => i.id !== action.payload);
+			const itemIndex = state.items.findIndex(i => i.id === action.payload);
+			if (itemIndex === -1) return; 
+			const item = state.items[itemIndex];
+			if (item.count === 1) {
+				state.items.splice(itemIndex, 1);
 			} else {
-				state.items.map(i => {
-					if (i.id === action.payload) {
-						i.count -= 1;
-					}
-					return i;
-				});
-				return;
+				state.items[itemIndex].count -= 1;
 			}
-			
 		},
 		add: (state, action: PayloadAction<number>) => {
-			const existed = state.items.find(i => i.id === action.payload);
-			if (!existed) {
+			const itemIndex = state.items.findIndex(i => i.id === action.payload);
+			if (itemIndex === -1) {
 				state.items.push({ id: action.payload, count: 1 });
-				return;
+			} else {
+				state.items[itemIndex].count += 1;
 			}
-			state.items.map(i => {
-				if (i.id === action.payload) {
-					i.count += 1;
-				}
-				return i;
-			});
 		}
 	}
 });

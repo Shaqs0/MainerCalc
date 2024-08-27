@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import styles from './ShopPage.module.css';
@@ -38,21 +38,32 @@ export function ShopPage() {
 		fetchImages();
 	}, [modelsData]);
 
-	const handleAddToCart = (model: any) => {
-		setCart((prevCart) => {
-			const existingProduct = prevCart.find((item) => item.product_id === model.product_id);
+	const handleAddToCart = useCallback((model: any) => {
+		console.log('Adding model to cart:', model); // Debugging
 
-			if (existingProduct) {
-				return prevCart.map((item) =>
-					item.product_id === model.product_id
-						? { ...item, quantity: item.quantity + 1 }
-						: item
-				);
+		setCart((prevCart) => {
+			console.log('Previous cart:', prevCart); // Debugging
+
+			const existingProductIndex = prevCart.findIndex((item) => item.product_id === model.product_id);
+
+			if (existingProductIndex >= 0) {
+				// Update the quantity of the existing product
+				const updatedCart = [...prevCart];
+				updatedCart[existingProductIndex] = {
+					...updatedCart[existingProductIndex],
+					quantity: updatedCart[existingProductIndex].quantity + 1,
+				};
+				console.log('Updated cart:', updatedCart); // Debugging
+				return updatedCart;
 			} else {
-				return [...prevCart, { ...model, quantity: 1 }];
+				// Add the new product to the cart
+				const newCart = [...prevCart, { ...model, quantity: 1 }];
+				console.log('New cart:', newCart); // Debugging
+				return newCart;
 			}
 		});
-	};
+	}, [setCart]);
+	
 
 	const handleRemoveFromCart = (model: any) => {
 		setCart((prevCart) => {

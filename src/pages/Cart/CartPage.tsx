@@ -23,21 +23,27 @@ export function CartPage() {
 				},
 			});
 
-			setCartItems(response.data);
-			fetchPrices(response.data);
+			const items = response.data;
+			setCartItems(items);
+			await fetchPrices(items);
 		} catch (error) {
-			alert(error);
+			setCartItems([]);
+			console.log(error);
 		}
 	};
 
 	const fetchPrices = async (items: any[]) => {
 		const newPrices: { [key: number]: { priceRub: number, priceUsdt: number } } = {};
-		for (const item of items) {
+        
+		const pricePromises = items.map(async (item) => {
 			try {
 				const response = await axios.get(`${PREFIX}/basket/product-price`, {
 					params: {
 						product_id: item.product_id,
 						product_num: item.product_num,
+					},
+					headers: {
+						'Content-Type': 'application/json',
 					},
 				});
 
@@ -46,17 +52,15 @@ export function CartPage() {
 						priceRub: response.data.priceRub,
 						priceUsdt: response.data.priceUsdt,
 					};
-				} else if (response.status === 307 || response.status === 308) {
-					alert('Redirection occurred');
-				} else if (response.status === 404) {
-					alert('Product not found');
-				} else if (response.status === 500) {
-					alert('Server error');
+				} else {
+					alert('Error fetching product price');
 				}
 			} catch (error) {
 				console.log(`Error fetching price for product ${item.product_id}: ${error}`);
 			}
-		}
+		});
+
+		await Promise.all(pricePromises);
 		setPrices(newPrices);
 	};
 
@@ -106,6 +110,7 @@ export function CartPage() {
 			alert(`Error deleting product: ${error}`);
 		}
 	};
+
 	useEffect(() => {
 		fetchData();
 	}, [user_id]);
@@ -127,7 +132,6 @@ export function CartPage() {
 					<div className={styles.orderDetails}>
 						{cartItems.map((item) => (
 							<div className={styles.itemDetails} key={item.product_id}>
-								{/* Use the getImageUrl function to fetch and display images */}
 								<img 
 									src={getImageUrl(item.product_id)} 
 									alt={item.name} 
@@ -135,14 +139,24 @@ export function CartPage() {
 								/>
 								<div className={styles.itemInfo}>
 									<h3>{item.name}</h3>
-									<p>Hashrate: <span>{item.hashrate}</span> th</p>
-									<p className={styles.itemPrice}>{prices[item.product_id]?.priceUsdt || 'Loading...'} USDT</p>
-									<p>Count: <span className={styles.highlight}>{item.product_num > 0 ? item.product_num : 1}</span></p>
+									<p>Hashrate: <span>{item.hashrate}</span> TH</p>
+									<p className={styles.itemPrice}>
+										{prices[item.product_id]?.priceUsdt || 'Loading...'} USDT
+									</p>
+									<p>
+                                        Count: <span className={styles.highlight}>{item.product_num}</span>
+									</p>
 								</div>
 								<div className={styles.quantityButtons}>
-									<button className={styles.btn} onClick={() => decreaseQuantity(item.product_id)}><span className={styles.trash}>-</span></button>
-									<button className={styles.btn} onClick={() => deleteProduct(item.product_id)}><Trash2 className={styles.trash}/></button>
-									<button className={styles.btn} onClick={() => increaseQuantity(item.product_id)}><span className={styles.trash}>+</span></button>
+									<button className={styles.btn} onClick={() => decreaseQuantity(item.product_id)}>
+										<span className={styles.trash}>-</span>
+									</button>
+									<button className={styles.btn} onClick={() => deleteProduct(item.product_id)}>
+										<Trash2 className={styles.trash} />
+									</button>
+									<button className={styles.btn} onClick={() => increaseQuantity(item.product_id)}>
+										<span className={styles.trash}>+</span>
+									</button>
 								</div>
 							</div>
 						))}
@@ -158,15 +172,24 @@ export function CartPage() {
 					</div>
 					<div className={styles.checkoutActions}>
 						<button className={styles.cancelButton} onClick={() => navigate('/start')}>
-							Cancel
+                            Cancel
 						</button>
 						<button className={styles.checkoutButton} disabled>
-							Checkout
+                            Checkout
 						</button>
 					</div>
 				</div>
 			) : (
-				<p>No items in cart</p>
+				<div className={styles.order}>
+					<div className={styles.orderDetails}>
+						<p className={styles.emptyCartMessage}>В данный момент ваша корзина пуста</p>
+					</div>
+					<div className={styles.checkoutActions}>
+						<button className={styles.continueShoppingButton} onClick={() => navigate('/shop')}>
+							Продолжить покупки
+						</button>
+					</div>
+				</div>
 			)}
 		</div>
 	);

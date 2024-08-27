@@ -16,21 +16,21 @@ export function DeviceCard({ imageSrc, title, description, extraction = true, on
 			onClick={extraction ? onClick : undefined}
 		>
 			<div className={styles.textContainer}>
-			</div>
-			<Button className={styles.button}>
-				<div className={styles.buttonContent}>
-					{imageSrc && (
-						<img src={imageSrc} alt={title} className={styles.buttonImage} />
-					)}
-					<div className={styles.buttonText}>
-						<span className={styles.buttonTitle}>{title}</span>
-						<span className={styles.buttonHashrate}>{description}</span>
-						{!extraction && (
-							<span className={styles.unavailableText}>Товар для расчёта недоступен</span>
+				<Button className={styles.button}>
+					<div className={styles.buttonContent}>
+						{imageSrc && (
+							<img src={imageSrc} alt={title} className={styles.buttonImage} />
 						)}
+						<div className={styles.buttonText}>
+							<span className={styles.buttonTitle}>{title}</span>
+							<span className={styles.buttonHashrate}> {description}</span> 
+							{!extraction && (
+								<span className={styles.unavailableText}>Товар для расчёта недоступен</span>
+							)}
+						</div>
 					</div>
-				</div>
-			</Button>
+				</Button>
+			</div>
 		</div>
 	);
 }

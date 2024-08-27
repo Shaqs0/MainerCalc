@@ -29,12 +29,13 @@ export function DevicesPage() {
 					'ngrok-skip-browser-warning': 'any_value',
 				},
 			});
-			const data: string[] = response.data;
+			console.log('Brands Data:', response.data);
 
+			const data: string[] = response.data;
 			const deviceObjects: Device[] = data.map((title, index) => ({
 				id: `device-${index}`,
 				title,
-				imageUrl: '/path/to/default-image.jpg'
+				imageUrl: '/path/to/default-image.jpg',
 			}));
 
 			dispatch(setDeviceData(deviceObjects));
@@ -45,42 +46,42 @@ export function DevicesPage() {
 
 	const handleDeviceClick = async (brand: string) => {
 		try {
-		  const response = await axios.get(`${PREFIX}/product/product`, {
+			const response = await axios.get(`${PREFIX}/product/product`, {
 				headers: {
-			  'Content-Type': 'application/json',
-			  'ngrok-skip-browser-warning': 'any_value',
+					'Content-Type': 'application/json',
+					'ngrok-skip-browser-warning': 'any_value',
 				},
 				params: { brand },
-		  });
-	  
-		  const modelsData = response.data;
-		  console.log('Models Data:', modelsData);  
-	  
-		  if (Array.isArray(modelsData) && modelsData.length > 0) {
+			});
+			console.log('Models Data:', response.data);
+	
+			const modelsData = response.data;
+			if (Array.isArray(modelsData) && modelsData.length > 0) {
 				const devicesWithEnergyAndExtraction = modelsData.map((model: any) => ({
-			  id: model.id,
-			  name: model.name,
-			  hashrate: model.hashrate_value,
-			  device_energy: model.device_energy || 0,  
-			  extraction: model.extraction,  
+					id: model.id,
+					name: model.name,
+					device_energy: model.device_energy || 0,
+					extraction: model.extraction,
+					hashrate: model.hashrate || 0,
 				}));
-	  
+
+	
 				navigate('/models', {
-			  state: {
+					state: {
 						modelsData: devicesWithEnergyAndExtraction,
 						brand,
 						devices: existingDevices,
 						electricityCost,
-			  },
+					},
 				});
-		  } else {
+			} else {
 				console.error('Invalid data format received:', modelsData);
-		  }
+			}
 		} catch (error) {
-		  console.error(`Error fetching model data for ${brand}: ${error}`);
+			console.error(`Error fetching model data for ${brand}: ${error}`);
 		}
-	  };
-	  
+	};
+	
 
 	useEffect(() => {
 		fetchData();

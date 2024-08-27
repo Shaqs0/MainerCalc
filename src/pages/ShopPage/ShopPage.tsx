@@ -39,15 +39,14 @@ export function ShopPage() {
 	}, [modelsData]);
 
 	const handleAddToCart = useCallback((model: any) => {
-		console.log('Adding model to cart:', model); // Debugging
+		console.log('Adding model to cart:', model); 
 
 		setCart((prevCart) => {
-			console.log('Previous cart:', prevCart); // Debugging
+			console.log('Previous cart:', prevCart);
 
 			const existingProductIndex = prevCart.findIndex((item) => item.product_id === model.product_id);
 
 			if (existingProductIndex >= 0) {
-				// Update the quantity of the existing product
 				const updatedCart = [...prevCart];
 				updatedCart[existingProductIndex] = {
 					...updatedCart[existingProductIndex],

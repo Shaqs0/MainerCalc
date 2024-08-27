@@ -8,12 +8,12 @@ import { PREFIX } from '../../helpers/API';
 interface Model {
   id: number;
   name: string;
-  hashrate: number;
+  hashrate: string;
   device_energy: number;
   imageId?: number;
   imageUrl?: string;
   energy_consumption: number;
-  extraction: boolean; 
+  extraction: boolean;
 }
 
 export function ModelsPage() {
@@ -80,7 +80,7 @@ export function ModelsPage() {
 						<DeviceCard
 							imageSrc={model.imageUrl || '/path/to/default-image.jpg'}
 							title={model.name}
-							description={` ${model.hashrate}`}
+							description={model.hashrate} 
 							extraction={model.extraction}
 							onClick={() => handleModelClick(model)}
 						/>

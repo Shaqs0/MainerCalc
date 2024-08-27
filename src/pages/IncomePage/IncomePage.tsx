@@ -86,6 +86,22 @@ export function IncomePage() {
 		);
 	};
 
+
+	const increaseQuantity = async (product_id: number) => {
+		try {
+			const response = await axios.post(`${PREFIX}/basket/product-add`, {
+				person_id: user_id,
+				product_id: product_id,
+			});
+
+			if (response.status === 200) {
+				navigate('/cart');
+			}
+		} catch (error) {
+			alert(`Ошибка увеличения количества товара: ${error}`);
+		}
+	};
+
 	const handleOrderClick = async () => {
 		try {
 
@@ -105,7 +121,8 @@ export function IncomePage() {
 			navigate('/cart');
 		} catch (error) {
 			console.log(error);
-			alert('Один из товаров уже есть в корзине!');
+			increaseQuantity(product_id);
+			navigate('/cart');
 		}
 	};
 

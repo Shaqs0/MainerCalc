@@ -21,11 +21,17 @@ export function ModelsPage() {
 	const navigate = useNavigate();
 	const { modelsData: initialModelsData, brand, devices: existingDevices, electricityCost } = location.state || {};
 	const [modelsData, setModelsData] = useState<Model[]>(initialModelsData || []);
+  
+	const imageCache: { [key: number]: string } = {};
 
 	useEffect(() => {
 		const fetchImages = async () => {
 			const updatedModels = await Promise.all(
 				modelsData.map(async (model) => {
+					if (imageCache[model.id]) {
+						return { ...model, imageUrl: imageCache[model.id] };
+					}
+
 					try {
 						const response = await axios.get(`${PREFIX}/product/image?imageId=${model.id}`, {
 							responseType: 'blob',
@@ -33,6 +39,7 @@ export function ModelsPage() {
 
 						if (response.status === 200) {
 							const imageUrl = URL.createObjectURL(response.data);
+							imageCache[model.id] = imageUrl; // Cache the image URL
 							return { ...model, imageUrl };
 						}
 					} catch (error) {
@@ -52,6 +59,7 @@ export function ModelsPage() {
 			modelsData.forEach((model) => {
 				if (model.imageUrl) {
 					URL.revokeObjectURL(model.imageUrl);
+					// Optionally remove from cache here if desired
 				}
 			});
 		};

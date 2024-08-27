@@ -62,6 +62,7 @@ export function CartPage() {
 		}
 	};
 
+
 	const fetchPrices = async (items: any[]) => {
 		const newPrices: { [key: number]: { priceRub: number, priceUsdt: number } } = {};
         
@@ -145,6 +146,10 @@ export function CartPage() {
 		fetchData();
 	}, [user_id]);
 
+	useEffect(() => {
+		fetchTotalPrice();
+	}, [user_id]);
+
 	const getImageUrl = (product_id: number) => {
 		return `${PREFIX}/product/image?imageId=${product_id}`;
 	};
@@ -189,8 +194,10 @@ export function CartPage() {
 					</div>
 					<div className={styles.total}>
 						<span>Total:</span>
-						<span>{totalPriceUsdt.toFixed(2)} USDT</span>
-						<span>({totalPriceRub.toFixed(2)} RUB at {courseUsdt.toFixed(2)} RUB/USDT)</span>
+						<div className={styles.total_values}>
+							<span>{totalPriceUsdt.toFixed(2)} USDT</span>
+							<span>{totalPriceRub.toFixed(2)} RUB</span>
+						</div>
 					</div>
 					<div className={styles.checkoutOptions}>
 						<Link to='/payment'  className={styles.optionButton}>

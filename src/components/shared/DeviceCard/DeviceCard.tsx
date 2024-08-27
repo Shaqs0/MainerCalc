@@ -5,11 +5,16 @@ interface DeviceCardProps {
   imageSrc?: string;
   title: string;
   description?: string;
+  extraction?: boolean;
+  onClick?: () => void;
 }
 
-export function DeviceCard({ imageSrc, title, description }: DeviceCardProps) {
+export function DeviceCard({ imageSrc, title, description, extraction = true, onClick }: DeviceCardProps) {
 	return (
-		<div className={styles.content}>
+		<div 
+			className={`${styles.content} ${!extraction ? styles.disabled : ''}`} 
+			onClick={extraction ? onClick : undefined}
+		>
 			<div className={styles.textContainer}>
 			</div>
 			<Button className={styles.button}>
@@ -20,6 +25,9 @@ export function DeviceCard({ imageSrc, title, description }: DeviceCardProps) {
 					<div className={styles.buttonText}>
 						<span className={styles.buttonTitle}>{title}</span>
 						<span className={styles.buttonHashrate}>{description}</span>
+						{!extraction && (
+							<span className={styles.unavailableText}>Товар для расчёта недоступен</span>
+						)}
 					</div>
 				</div>
 			</Button>

@@ -45,38 +45,42 @@ export function DevicesPage() {
 
 	const handleDeviceClick = async (brand: string) => {
 		try {
-			const response = await axios.get(`${PREFIX}/product/product/lite`, {
+		  const response = await axios.get(`${PREFIX}/product/product`, {
 				headers: {
-					'Content-Type': 'application/json',
-					'ngrok-skip-browser-warning': 'any_value',
+			  'Content-Type': 'application/json',
+			  'ngrok-skip-browser-warning': 'any_value',
 				},
 				params: { brand },
-			});
-
-			const modelsData = response.data;
-			console.log('Models Data:', modelsData); 
-
-			if (Array.isArray(modelsData) && modelsData.length > 0) {
-				const devicesWithEnergy = modelsData.map((model: any) => ({
-					...model,
-					device_energy: model.device_energy, 
+		  });
+	  
+		  const modelsData = response.data;
+		  console.log('Models Data:', modelsData);  
+	  
+		  if (Array.isArray(modelsData) && modelsData.length > 0) {
+				const devicesWithEnergyAndExtraction = modelsData.map((model: any) => ({
+			  id: model.id,
+			  name: model.name,
+			  hashrate: model.hashrate_value,
+			  device_energy: model.device_energy || 0,  
+			  extraction: model.extraction,  
 				}));
-
+	  
 				navigate('/models', {
-					state: {
-						modelsData: devicesWithEnergy,
+			  state: {
+						modelsData: devicesWithEnergyAndExtraction,
 						brand,
 						devices: existingDevices,
-						electricityCost
-					},
+						electricityCost,
+			  },
 				});
-			} else {
+		  } else {
 				console.error('Invalid data format received:', modelsData);
-			}
+		  }
 		} catch (error) {
-			console.error(`Error fetching model data for ${brand}: ${error}`);
+		  console.error(`Error fetching model data for ${brand}: ${error}`);
 		}
-	};
+	  };
+	  
 
 	useEffect(() => {
 		fetchData();

@@ -73,6 +73,19 @@
   }
   
 
+  .disabled {
+	opacity: 0.5;
+	pointer-events: none; 
+	cursor: not-allowed; 
+  }
+  
+  .unavailableText {
+	color: red;
+	font-size: 0.9rem;
+	margin-top: 5px;
+	display: block;
+  }
+
   @media (max-width: 460px) {
 	.button {
 		height: 10vh;

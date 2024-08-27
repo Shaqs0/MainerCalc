@@ -53,12 +53,12 @@ export function ShopPage() {
 					...updatedCart[existingProductIndex],
 					quantity: updatedCart[existingProductIndex].quantity + 1,
 				};
-				console.log('Updated cart:', updatedCart); // Debugging
+				console.log('Updated cart:', updatedCart); 
 				return updatedCart;
 			} else {
-				// Add the new product to the cart
+		
 				const newCart = [...prevCart, { ...model, quantity: 1 }];
-				console.log('New cart:', newCart); // Debugging
+				console.log('New cart:', newCart); 
 				return newCart;
 			}
 		});

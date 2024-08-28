@@ -94,7 +94,7 @@ export function ShopPage() {
 				});
 			}
 
-			navigate('/cart');
+			navigate('/gopayment');
 		} catch (error) {
 			console.log(error);
 			alert('Ошибка при добавлении товаров в корзину.' + error);

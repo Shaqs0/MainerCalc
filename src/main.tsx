@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import { CartPage, ContactPage, DevicesPage, IncomePage, MainPage, PaymentPage, QuantityOfDevices, ShippingPage, ShopDevicesPage, ShopPage, StartPage, TotalPage } from './pages';
+import { CartPage, ContactPage, DevicesPage, GoToPaymentPage, IncomePage, MainPage, PaymentPage, QuantityOfDevices, ShippingPage, ShopDevicesPage, ShopPage, StartPage, TotalPage } from './pages';
 import { Provider } from 'react-redux';
 import { store } from './store/store';
 import { ModelsPage } from './pages/ModelsPage/ModelsPage';
@@ -43,6 +43,10 @@ const router = createBrowserRouter([
 	{
 		path: '/shop',
 		element: <ShopPage/>
+	},
+	{
+		path: '/gopayment',
+		element: <GoToPaymentPage/>
 	},
 	{
 		path: '/cart',

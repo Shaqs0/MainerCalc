@@ -1,82 +1,64 @@
 import { useState } from 'react';
 import styles from './Shipping.module.css';
+import { useNavigate } from 'react-router-dom';
 
-export function ShippingPage () {
-	const [selectedOption, setSelectedOption] = useState('');
+export function ShippingPage() {
+	const [deliveryMethod, setDeliveryMethod] = useState('');
+	const navigate = useNavigate();
 
-	const handleOptionChange = (event) => {
-		setSelectedOption(event.target.value);
+	const handleNextClick = () => {
+		console.log('Selected delivery method:', deliveryMethod);
+		if (deliveryMethod === 'delivery') {
+			navigate('/delivery');
+		} else if (deliveryMethod === 'pickup') {
+			navigate('/cart');
+		} else {
+			alert('Please select a delivery method');
+		}
 	};
 
 	return (
 		<div className={styles.container}>
-			<div className={styles.paymentMethodBox}>
-				<div className={styles.paymentMethodTitle}>PAYMENT METHOD</div>
-        
-				<div className={styles.paymentMethodOption}>
-					<label htmlFor="usdtSelf">USDT (pay by myself)</label>
+			<div className={styles.deliveryMethod}>
+				<h2 className={styles.title}>DELIVERY METHOD</h2>
+				<div className={styles.option}>
 					<input
 						type="radio"
-						id="usdtSelf"
-						name="paymentMethod"
-						value="USDT (pay by myself)"
-						checked={selectedOption === 'USDT (pay by myself)'}
-						onChange={handleOptionChange}
+						id="pickup"
+						name="delivery"
+						className={styles.radio}
+						onChange={() => {
+							setDeliveryMethod('pickup');
+							console.log('Method set to pickup');
+						}}
 					/>
+					<label htmlFor="pickup">
+						<div className={styles.optionText}>
+							Pickup from the office in Moscow
+							<br />
+							<span className={styles.subText}>Polikarpova street, 27c3 (10:00-21:00)</span>
+						</div>
+					</label>
 				</div>
-
-				<div className={styles.paymentMethodOption}>
-					<label htmlFor="usdtManager">USDT (pay with the manager)</label>
+				<div className={styles.option}>
 					<input
 						type="radio"
-						id="usdtManager"
-						name="paymentMethod"
-						value="USDT (pay with the manager)"
-						checked={selectedOption === 'USDT (pay with the manager)'}
-						onChange={handleOptionChange}
+						id="delivery"
+						name="delivery"
+						className={styles.radio}
+						onChange={() => {
+							setDeliveryMethod('delivery');
+							console.log('Method set to delivery');
+						}}
 					/>
+					<label htmlFor="delivery">
+						<div className={styles.optionText}>Delivery</div>
+					</label>
 				</div>
-
-				<div className={styles.paymentMethodOption}>
-					<label htmlFor="cashlessVat">Cashless payment with VAT</label>
-					<input
-						type="radio"
-						id="cashlessVat"
-						name="paymentMethod"
-						value="Cashless payment with VAT"
-						checked={selectedOption === 'Cashless payment with VAT'}
-						onChange={handleOptionChange}
-					/>
-				</div>
-
-				<div className={styles.paymentMethodOption}>
-					<label htmlFor="cardTransfer">Transfer from card to card</label>
-					<input
-						type="radio"
-						id="cardTransfer"
-						name="paymentMethod"
-						value="Transfer from card to card"
-						checked={selectedOption === 'Transfer from card to card'}
-						onChange={handleOptionChange}
-					/>
-				</div>
-
-				<div className={styles.paymentMethodOption}>
-					<label htmlFor="cash">Cash</label>
-					<input
-						type="radio"
-						id="cash"
-						name="paymentMethod"
-						value="Cash"
-						checked={selectedOption === 'Cash'}
-						onChange={handleOptionChange}
-					/>
-				</div>
-
-				<button className={styles.nextButton}>
-          NEXT
-				</button>
 			</div>
+			<button className={styles.nextButton} onClick={handleNextClick}>
+				NEXT
+			</button>
 		</div>
 	);
 }

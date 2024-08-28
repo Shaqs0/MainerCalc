@@ -1,5 +1,5 @@
 import { configureStore } from '@reduxjs/toolkit';
-import cartSlice from './cart.slice';
+import cartSlice, { CART_PERSISTENT_STATE } from './cart.slice';
 import deviceCardSlice from './deviceCardSlice';
 import electricityReducer from './electricitySlice';
 import { saveState } from './storage';
@@ -19,7 +19,7 @@ export const store = configureStore({
 });
 
 store.subscribe(() => {
-	saveState(store.getState().cart);
+	saveState(store.getState().cart, CART_PERSISTENT_STATE);
 });
 
 export type RootState = ReturnType<typeof store.getState>;

@@ -1,51 +1,51 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { RootState } from './store';
+import { PayloadAction, createSlice } from '@reduxjs/toolkit';
+import { loadState } from './storage';
 
-interface CartItem {
-    product_id: string;
-    name: string;
-    hashrate: string;
-    priceRUB: string;
-    priceUSDT: string;
-    quantity: number;
+export const CART_PERSISTENT_STATE = 'cartData';
+
+export interface CartItem {
+	id: number;
+	count: number;
 }
 
-interface CartState {
-    items: CartItem[];
+export interface CartState {
+	items: CartItem[];
 }
 
-const initialState: CartState = {
-	items: [],
+const initialState: CartState = loadState<CartState>(CART_PERSISTENT_STATE) ?? {
+	items: []
 };
 
-const cartSlice = createSlice({
+export const cartSlice = createSlice({
 	name: 'cart',
 	initialState,
 	reducers: {
-		addToCart(state, action: PayloadAction<CartItem>) {
-			const existingItemIndex = state.items.findIndex(item => item.product_id === action.payload.product_id);
-			if (existingItemIndex >= 0) {
-				state.items[existingItemIndex].quantity += 1;
-			} else {
-				state.items.push({ ...action.payload, quantity: 1 });
-			}
-		},
-		removeFromCart(state, action: PayloadAction<{ product_id: string }>) {
-			const existingItemIndex = state.items.findIndex(item => item.product_id === action.payload.product_id);
-			if (existingItemIndex >= 0 && state.items[existingItemIndex].quantity > 1) {
-				state.items[existingItemIndex].quantity -= 1;
-			} else {
-				state.items = state.items.filter(item => item.product_id !== action.payload.product_id);
-			}
-		},
-		clearCart(state) {
+		clean: (state) => {
 			state.items = [];
+		},
+		delete: (state, action: PayloadAction<number>) => {
+			state.items = state.items.filter(i => i.id !== action.payload);
+		},
+		remove: (state, action: PayloadAction<number>) => {
+			const itemIndex = state.items.findIndex(i => i.id === action.payload);
+			if (itemIndex === -1) return; 
+			const item = state.items[itemIndex];
+			if (item.count === 1) {
+				state.items.splice(itemIndex, 1);
+			} else {
+				state.items[itemIndex].count -= 1;
+			}
+		},
+		add: (state, action: PayloadAction<number>) => {
+			const itemIndex = state.items.findIndex(i => i.id === action.payload);
+			if (itemIndex === -1) {
+				state.items.push({ id: action.payload, count: 1 });
+			} else {
+				state.items[itemIndex].count += 1;
+			}
 		}
-	},
+	}
 });
 
-export const { addToCart, removeFromCart, clearCart } = cartSlice.actions;
-
-export const selectCartItems = (state: RootState) => state.cart.items;
-
 export default cartSlice.reducer;
+export const cartActions = cartSlice.actions;

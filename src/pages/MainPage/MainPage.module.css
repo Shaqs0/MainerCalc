@@ -24,6 +24,7 @@
     margin-top: 20px;
   }
   
+
   .inputWrapper {
     position: relative;
     width: 100%;
@@ -91,21 +92,14 @@
       margin-bottom: 15px;
     }
   
-    .input {
-      margin-top: 6vh;
-    }
+
   
     .inputLabel {
       font-size: 18px;
     }
   
-    .placeholder {
-      font-size: 20px;
-    }
+
   
-    .shifted {
-      font-size: 12px;
-    }
   
     .inputWrapper {
       width: 100%;

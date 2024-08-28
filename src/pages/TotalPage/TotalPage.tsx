@@ -1,14 +1,14 @@
 import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '../../store/store';
+import { setElectricityCost } from '../../store/electricitySlice';
 import styles from './TotalPage.module.css';
 import { useLocation, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useState, useEffect } from 'react';
 import { PREFIX } from '../../helpers/API';
 import { Button } from '../../components/ui';
-import { Trash2 } from 'lucide-react';
-import { RootState } from '../../store/store';
-import { setElectricityCost } from '../../store/electricitySlice';
 import { setProductId, setProductName } from '../../store/user.slice';
+import { Trash2 } from 'lucide-react';
 
 interface DeviceModel {
   id: number;

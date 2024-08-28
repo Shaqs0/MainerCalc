@@ -6,7 +6,7 @@ export function Input({ className, appearence = 'none_radius', placeholder, valu
 
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		const newValue = e.target.value;
-		if (newValue.length <= 5 && /^\d*$/.test(newValue)) {
+		if (newValue.length <= 5 && /^\d*\.?\d*$/.test(newValue)) {
 			if (onChange) {
 				onChange(e);  
 			}

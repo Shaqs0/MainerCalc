@@ -39,21 +39,31 @@ export function ShopPage() {
 	}, [modelsData]);
 
 	const handleAddToCart = useCallback((model: any) => {
+		console.log('Adding model to cart:', model); // Debugging
+
 		setCart((prevCart) => {
+			console.log('Previous cart:', prevCart); // Debugging
+
 			const existingProductIndex = prevCart.findIndex((item) => item.product_id === model.product_id);
 
 			if (existingProductIndex >= 0) {
+				// Update the quantity of the existing product
 				const updatedCart = [...prevCart];
 				updatedCart[existingProductIndex] = {
 					...updatedCart[existingProductIndex],
 					quantity: updatedCart[existingProductIndex].quantity + 1,
 				};
+				console.log('Updated cart:', updatedCart); // Debugging
 				return updatedCart;
 			} else {
-				return [...prevCart, { ...model, quantity: 1 }];
+				// Add the new product to the cart
+				const newCart = [...prevCart, { ...model, quantity: 1 }];
+				console.log('New cart:', newCart); // Debugging
+				return newCart;
 			}
 		});
-	}, []);
+	}, [setCart]);
+	
 
 	const handleRemoveFromCart = (model: any) => {
 		setCart((prevCart) => {
@@ -70,34 +80,26 @@ export function ShopPage() {
 			}
 		});
 	};
-
 	const handleOrderClick = async () => {
 		try {
-			// Ensure cart state is correct before sending requests
-			if (cart.length > 0) {
-				const products = cart.map((item) => ({
-					person_id: user_id,
-					product_id: item.product_id,
-					product_name: item.name,
-				}));
+			const products = cart.map((item) => ({
+				person_id: user_id,
+				product_id: item.product_id,
+				product_name: item.name,
+			}));
 
-				// Send each product to the backend
-				for (const product of products) {
-					await axios.post(`${PREFIX}/basket/add-product`, product, {
-						headers: {
-							'Content-Type': 'application/json',
-						},
-					});
-				}
-
-				// Navigate to the cart page after all products are added
-				navigate('/cart');
-			} else {
-				alert('Корзина пуста.');
+			for (const product of products) {
+				await axios.post(`${PREFIX}/basket/add-product`, product, {
+					headers: {
+						'Content-Type': 'application/json',
+					},
+				});
 			}
+
+			navigate('/cart');
 		} catch (error) {
 			console.log(error);
-			navigate('/cart');
+			alert('Ошибка при добавлении товаров в корзину.' + error);
 		}
 	};
 
@@ -112,7 +114,7 @@ export function ShopPage() {
 						title={model.name}
 						hashrate={`${model.hashrate}`}
 						priceRUB={`${model.priceRUB}`}
-						priceUSDT={`${model.priceUSDT.toFixed(0)}`}
+						priceUSDT={`${model.priceUSDT}`}
 						onAddToCart={() => handleAddToCart(model)}
 						onRemoveFromCart={() => handleRemoveFromCart(model)}
 					/>
@@ -121,7 +123,7 @@ export function ShopPage() {
 
 			{cart.length > 0 && (
 				<button className={styles.cartButton} onClick={handleOrderClick}>
-                    Перейти в корзину
+					Перейти в корзину
 				</button>
 			)}
 		</div>

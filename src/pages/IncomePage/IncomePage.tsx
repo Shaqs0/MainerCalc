@@ -4,8 +4,8 @@ import { useSelector } from 'react-redux';
 import axios from 'axios';
 import styles from './Income.module.css';
 import { Bitcoin, Coins, HandCoins, Zap } from 'lucide-react';
-import { RootState } from '../../store/store';
 import { PREFIX } from '../../helpers/API';
+import { RootState } from '../../store/store';
 
 
 const formatNumber = (number: number, fractionDigits = 2) => {

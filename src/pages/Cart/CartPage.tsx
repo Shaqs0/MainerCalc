@@ -4,8 +4,8 @@ import { useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom';
 import styles from './CartPage.module.css';
 import { PREFIX } from '../../helpers/API';
-import { RootState } from '../../store/store';
 import { Trash2 } from 'lucide-react';
+import { RootState } from '../../store/store';
 
 export function CartPage() {
 	const user_id = useSelector((state: RootState) => state.user.user_id);

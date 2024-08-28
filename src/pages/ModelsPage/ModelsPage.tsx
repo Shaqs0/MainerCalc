@@ -59,7 +59,7 @@ export function ModelsPage() {
 			modelsData.forEach((model) => {
 				if (model.imageUrl) {
 					URL.revokeObjectURL(model.imageUrl);
-					// Optionally remove from cache here if desired
+					
 				}
 			});
 		};

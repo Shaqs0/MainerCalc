@@ -39,11 +39,7 @@ export function ShopPage() {
 	}, [modelsData]);
 
 	const handleAddToCart = useCallback((model: any) => {
-		console.log('Adding model to cart:', model); 
-
 		setCart((prevCart) => {
-			console.log('Previous cart:', prevCart);
-
 			const existingProductIndex = prevCart.findIndex((item) => item.product_id === model.product_id);
 
 			if (existingProductIndex >= 0) {
@@ -52,17 +48,12 @@ export function ShopPage() {
 					...updatedCart[existingProductIndex],
 					quantity: updatedCart[existingProductIndex].quantity + 1,
 				};
-				console.log('Updated cart:', updatedCart); 
 				return updatedCart;
 			} else {
-		
-				const newCart = [...prevCart, { ...model, quantity: 1 }];
-				console.log('New cart:', newCart); 
-				return newCart;
+				return [...prevCart, { ...model, quantity: 1 }];
 			}
 		});
-	}, [setCart]);
-	
+	}, []);
 
 	const handleRemoveFromCart = (model: any) => {
 		setCart((prevCart) => {
@@ -79,26 +70,34 @@ export function ShopPage() {
 			}
 		});
 	};
+
 	const handleOrderClick = async () => {
 		try {
-			const products = cart.map((item) => ({
-				person_id: user_id,
-				product_id: item.product_id,
-				product_name: item.name,
-			}));
+			// Ensure cart state is correct before sending requests
+			if (cart.length > 0) {
+				const products = cart.map((item) => ({
+					person_id: user_id,
+					product_id: item.product_id,
+					product_name: item.name,
+				}));
 
-			for (const product of products) {
-				await axios.post(`${PREFIX}/basket/add-product`, product, {
-					headers: {
-						'Content-Type': 'application/json',
-					},
-				});
+				// Send each product to the backend
+				for (const product of products) {
+					await axios.post(`${PREFIX}/basket/add-product`, product, {
+						headers: {
+							'Content-Type': 'application/json',
+						},
+					});
+				}
+
+				// Navigate to the cart page after all products are added
+				navigate('/cart');
+			} else {
+				alert('Корзина пуста.');
 			}
-
-			navigate('/cart');
 		} catch (error) {
 			console.log(error);
-			alert('Ошибка при добавлении товаров в корзину.' + error);
+			navigate('/cart');
 		}
 	};
 
@@ -122,7 +121,7 @@ export function ShopPage() {
 
 			{cart.length > 0 && (
 				<button className={styles.cartButton} onClick={handleOrderClick}>
-					Перейти в корзину
+                    Перейти в корзину
 				</button>
 			)}
 		</div>

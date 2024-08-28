@@ -3,10 +3,10 @@ import { DeviceCard } from '../../components/shared';
 import { PREFIX } from '../../helpers/API';
 import styles from './DevicesPage.module.css';
 import { useDispatch, useSelector } from 'react-redux';
-import { setDeviceData } from '../../store/deviceCardSlice';
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { RootState } from '../../store/store';
+import { setDeviceData } from '../../store/deviceCardSlice';
 
 export interface Device {
   id: string;

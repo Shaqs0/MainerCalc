@@ -2,11 +2,11 @@ import axios from 'axios';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { setDeviceData } from '../../store/deviceCardSlice';
 import { DeviceCard } from '../../components/shared';
-import { RootState } from '../../store/store';
 import styles from './ShopDevicesPage.module.css';
 import { PREFIX } from '../../helpers/API';
+import { RootState } from '../../store/store';
+import { setDeviceData } from '../../store/deviceCardSlice';
 
 export interface Device {
   id: string;

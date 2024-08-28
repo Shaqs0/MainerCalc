@@ -2,9 +2,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Plus } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import styles from './MainPage.module.css';
-import { RootState } from '../../store/store';
 import { Button, Input } from '../../components/ui';
 import { setElectricityCost } from '../../store/electricitySlice';
+import { RootState } from '../../store/store';
 
 export function MainPage() {
 	const dispatch = useDispatch();

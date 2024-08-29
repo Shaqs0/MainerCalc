@@ -1,42 +1,36 @@
+import { useLocation } from 'react-router-dom';
 import styles from './GoToPaymentPage.module.css';
 
 export function GoToPaymentPage() {
+	const location = useLocation();
+	const { cart } = location.state || {};
+
 	return (
 		<div className={styles.container}>
-			<div className={styles.card}>
-				<img
-					src="path-to-image.png"
-					alt="Whatsminer M50"
-					className={styles.productImage}
-				/>
-				<div className={styles.price}>1220 USDT</div>
-				<div className={styles.productName}>Whatsminer M50</div>
-				<div className={styles.hashrate}>Hashrate: 122 th</div>
-				<div className={styles.quantityControl}>
-					<button className={styles.deleteButton}>🗑</button>
-					<button className={styles.minusButton}>-</button>
-					<div className={styles.quantity}>1</div>
-					<button className={styles.plusButton}>+</button>
-				</div>
-			</div>
-			<div className={styles.card}>
-				<img
-					src="path-to-image.png"
-					alt="Whatsminer M50"
-					className={styles.productImage}
-				/>
-				<div className={styles.price}>1200 USDT</div>
-				<div className={styles.productName}>Whatsminer M50</div>
-				<div className={styles.hashrate}>Hashrate: 120 th</div>
-				<div className={styles.quantityControl}>
-					<button className={styles.deleteButton}>🗑</button>
-					<button className={styles.minusButton}>-</button>
-					<div className={styles.quantity}>1</div>
-					<button className={styles.plusButton}>+</button>
-				</div>
-			</div>
+			{cart && cart.length > 0 ? (
+				cart.map((item: any, index: number) => (
+					<div key={index} className={styles.card}>
+						<img
+							src="path-to-image.png"
+							alt={item.product_name}
+							className={styles.productImage}
+						/>
+						<div className={styles.price}>{item.priceUSDT} USDT</div>
+						<div className={styles.productName}>{item.product_name}</div>
+						<div className={styles.hashrate}>Hashrate: {item.hashrate} th</div>
+						<div className={styles.quantityControl}>
+							<button className={styles.deleteButton}>🗑</button>
+							<button className={styles.minusButton}>-</button>
+							<div className={styles.quantity}>{item.quantity}</div>
+							<button className={styles.plusButton}>+</button>
+						</div>
+					</div>
+				))
+			) : (
+				<p>No items in cart</p>
+			)}
 			<button className={styles.nextButton}>
-          Go to Payment
+                Go to Payment
 			</button>
 		</div>
 	);

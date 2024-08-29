@@ -40,8 +40,6 @@ export function ShopPage() {
 
 	const handleAddToCart = useCallback((model: any) => {
 		console.log('Current Cart:', cart);
-		alert(`Current Cart: ${JSON.stringify(cart, null, 2)}`);
-	
 		setCart((prevCart) => {
 			
 			const updatedCart = [...prevCart];
@@ -50,20 +48,11 @@ export function ShopPage() {
 			updatedCart.push({ ...model, quantity: 1 });
 	
 			console.log('Updated Cart:', updatedCart);
-			alert(`Updated Cart: ${JSON.stringify(updatedCart, null, 2)}`);
 
 			return updatedCart;
 		});
 	}, [cart]);
 	
-	
-	
-	
-	
-	
-	
-	
-
 	const handleRemoveFromCart = (model: any) => {
 		setCart((prevCart) => {
 			const existingProduct = prevCart.find((item) => item.product_id === model.product_id);
@@ -85,8 +74,14 @@ export function ShopPage() {
 				person_id: user_id,
 				product_id: item.product_id,
 				product_name: item.name,
+				quantity: item.quantity, 
+				priceUSDT: item.priceUSDT, 
+				hashrate: item.hashrate, 
 			}));
+	
 
+			console.log('Products being sent to /gopayment:', products);
+	
 			for (const product of products) {
 				await axios.post(`${PREFIX}/basket/add-product`, product, {
 					headers: {
@@ -95,12 +90,12 @@ export function ShopPage() {
 				});
 			}
 
-			navigate('/gopayment');
+			navigate('/gopayment', { state: { cart: products } });
 		} catch (error) {
 			console.log(error);
-			alert('Ошибка при добавлении товаров в корзину.' + error);
 		}
 	};
+	
 
 	return (
 		<div className={styles.container}>

@@ -25,7 +25,7 @@ export function ShopPage() {
 						params: { imageId: model.id },
 					});
 					const imageUrl = URL.createObjectURL(response.data);
-					return imageUrl;
+					return { modelId: model.id, imageUrl }; 
 				});
 
 				const imageUrls = await Promise.all(imagePromises);
@@ -40,19 +40,18 @@ export function ShopPage() {
 
 	const handleAddToCart = useCallback((model: any) => {
 		console.log('Current Cart:', cart);
+	
 		setCart((prevCart) => {
-			
 			const updatedCart = [...prevCart];
-	
-		
-			updatedCart.push({ ...model, quantity: 1 });
-	
+			const image = images.find(img => img.modelId === model.id)?.imageUrl; 
+
+			updatedCart.push({ ...model, quantity: 1, image }); 
 			console.log('Updated Cart:', updatedCart);
 
 			return updatedCart;
 		});
-	}, [cart]);
-	
+	}, [cart, images]);
+
 	const handleRemoveFromCart = (model: any) => {
 		setCart((prevCart) => {
 			const existingProduct = prevCart.find((item) => item.product_id === model.product_id);
@@ -68,6 +67,7 @@ export function ShopPage() {
 			}
 		});
 	};
+
 	const handleOrderClick = async () => {
 		try {
 			const products = cart.map((item) => ({
@@ -77,8 +77,8 @@ export function ShopPage() {
 				quantity: item.quantity, 
 				priceUSDT: item.priceUSDT, 
 				hashrate: item.hashrate, 
+				image: item.image, 
 			}));
-	
 
 			console.log('Products being sent to /gopayment:', products);
 	
@@ -104,7 +104,7 @@ export function ShopPage() {
 				{modelsData.map((model: any, index: number) => (
 					<ShopDeviceCard
 						key={index}
-						imageSrc={images[index] || '/path/to/default-image.jpg'}
+						imageSrc={images.find(img => img.modelId === model.id)?.imageUrl || '/path/to/default-image.jpg'}
 						title={model.name}
 						hashrate={`${model.hashrate}`}
 						priceRUB={`${model.priceRUB}`}

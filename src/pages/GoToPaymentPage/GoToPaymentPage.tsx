@@ -11,7 +11,7 @@ export function GoToPaymentPage() {
 				cart.map((item: any, index: number) => (
 					<div key={index} className={styles.card}>
 						<img
-							src="path-to-image.png"
+							src={item.image || 'path-to-image.png'} 
 							alt={item.product_name}
 							className={styles.productImage}
 						/>

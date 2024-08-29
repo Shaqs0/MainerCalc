@@ -39,28 +39,29 @@ export function ShopPage() {
 	}, [modelsData]);
 
 	const handleAddToCart = useCallback((model: any) => {
-		console.log('Adding model to cart:', model); 
-
+		console.log('Current Cart:', cart);
+		alert(`Current Cart: ${JSON.stringify(cart, null, 2)}`);
+	
 		setCart((prevCart) => {
-			console.log('Previous cart:', prevCart); 
+			
+			const updatedCart = [...prevCart];
+	
+		
+			updatedCart.push({ ...model, quantity: 1 });
+	
+			console.log('Updated Cart:', updatedCart);
+			alert(`Updated Cart: ${JSON.stringify(updatedCart, null, 2)}`);
 
-			const existingProductIndex = prevCart.findIndex((item) => item.product_id === model.product_id);
-
-			if (existingProductIndex >= 0) {
-				const updatedCart = [...prevCart];
-				updatedCart[existingProductIndex] = {
-					...updatedCart[existingProductIndex],
-					quantity: updatedCart[existingProductIndex].quantity + 1,
-				};
-				console.log('Updated cart:', updatedCart); 
-				return updatedCart;
-			} else {
-				const newCart = [...prevCart, { ...model, quantity: 1 }];
-				console.log('New cart:', newCart); 
-				return newCart;
-			}
+			return updatedCart;
 		});
-	}, [setCart]);
+	}, [cart]);
+	
+	
+	
+	
+	
+	
+	
 	
 
 	const handleRemoveFromCart = (model: any) => {

@@ -62,10 +62,9 @@ export function CartPage() {
 		}
 	};
 
-
 	const fetchPrices = async (items: any[]) => {
 		const newPrices: { [key: number]: { priceRub: number, priceUsdt: number } } = {};
-        
+
 		const pricePromises = items.map(async (item) => {
 			try {
 				const response = await axios.get(`${PREFIX}/basket/product-price`, {
@@ -77,7 +76,6 @@ export function CartPage() {
 						'Content-Type': 'application/json',
 					},
 				});
-				alert(item.product_num);
 
 				if (response.status === 200) {
 					newPrices[item.product_id] = {
@@ -85,7 +83,7 @@ export function CartPage() {
 						priceUsdt: response.data.priceUsdt,
 					};
 				} else {
-					alert('Error fetching product price');
+					console.log('Error fetching product price');
 				}
 			} catch (error) {
 				console.log(`Error fetching price for product ${item.product_id}: ${error}`);
@@ -107,7 +105,7 @@ export function CartPage() {
 				fetchData();
 			}
 		} catch (error) {
-			alert(`Error increasing quantity: ${error}`);
+			console.log(`Error increasing quantity: ${error}`);
 		}
 	};
 
@@ -122,7 +120,7 @@ export function CartPage() {
 				fetchData();
 			}
 		} catch (error) {
-			alert(`Error decreasing quantity: ${error}`);
+			console.log(`Error decreasing quantity: ${error}`);
 		}
 	};
 
@@ -139,7 +137,7 @@ export function CartPage() {
 				fetchData();
 			}
 		} catch (error) {
-			alert(`Error deleting product: ${error}`);
+			console.log(`Error deleting product: ${error}`);
 		}
 	};
 
@@ -151,12 +149,20 @@ export function CartPage() {
 		fetchTotalPrice();
 	});
 
-
-
 	const getImageUrl = (product_id: number) => {
 		return `${PREFIX}/product/image?imageId=${product_id}`;
 	};
 
+	const handleCheckout = () => {
+		const cartData = {
+			person_id: user_id,
+			items: cartItems,
+			total_price_usdt: totalPriceUsdt,
+			total_price_rub: totalPriceRub
+		};
+		localStorage.setItem('cartData', JSON.stringify(cartData));
+		navigate('/payment');
+	};
 
 	return (
 		<div className={styles.cartContainer}>
@@ -166,10 +172,10 @@ export function CartPage() {
 					<div className={styles.orderDetails}>
 						{cartItems.map((item) => (
 							<div className={styles.itemDetails} key={item.product_id}>
-								<img 
-									src={getImageUrl(item.product_id)} 
-									alt={item.name} 
-									className={styles.itemImage} 
+								<img
+									src={getImageUrl(item.product_id)}
+									alt={item.name}
+									className={styles.itemImage}
 								/>
 								<div className={styles.itemInfo}>
 									<h3>{item.name}</h3>
@@ -178,7 +184,7 @@ export function CartPage() {
 										{prices[item.product_id]?.priceUsdt || 'Loading...'} USDT
 									</p>
 									<p>
-										Count: <span className={styles.highlight}>{item.product_num >= 1 ? item.product_num : 1}</span>
+                                        Count: <span className={styles.highlight}>{item.product_num >= 1 ? item.product_num : 1}</span>
 									</p>
 								</div>
 								<div className={styles.quantityButtons}>
@@ -203,20 +209,20 @@ export function CartPage() {
 						</div>
 					</div>
 					<div className={styles.checkoutOptions}>
-						<Link to='/payment'  className={styles.optionButton}>
-							Payment method
+						<Link to='/payment' className={styles.optionButton}>
+                            Payment method
 						</Link>
 
 						<Link to='/shipping' className={styles.optionButton}>
-							Shipping method
+                            Shipping method
 						</Link>
 						<Link to='/contact' className={styles.optionButton}>
-						Contact details
+                            Contact details
 						</Link>
 					</div>
 					<div className={styles.checkoutActions}>
-						<button className={styles.checkoutButton} disabled>
-							Checkout
+						<button className={styles.checkoutButton} onClick={handleCheckout}>
+                            Checkout
 						</button>
 					</div>
 				</div>
@@ -227,7 +233,7 @@ export function CartPage() {
 					</div>
 					<div className={styles.checkoutActions}>
 						<button className={styles.continueShoppingButton} onClick={() => navigate('/shop')}>
-							Продолжить покупки
+                            Продолжить покупки
 						</button>
 					</div>
 				</div>

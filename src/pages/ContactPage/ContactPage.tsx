@@ -1,21 +1,83 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 import styles from './ContactPage.module.css';
+import { PREFIX } from '../../helpers/API';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../store/store';
 
-export function ContactPage () {
+export function ContactPage() {
+	const [fullName, setFullName] = useState('');
+	const [phone, setPhone] = useState('');
+	const navigate = useNavigate();
+	const userId = useSelector((state: RootState) => state.user.user_id);
+	const user_id = encodeURIComponent(userId.toString());
+
+	const handleNext = async () => {
+		const contactData = {
+			fullName,
+			phone,
+		};
+		localStorage.setItem('contactData', JSON.stringify(contactData));
+
+		await sendApplication();
+		navigate('/');
+	};
+
+	const sendApplication = async () => {
+		const cartData = JSON.parse(localStorage.getItem('cartData'));
+		const paymentData = JSON.parse(localStorage.getItem('paymentData'));
+		const shippingData = JSON.parse(localStorage.getItem('shippingData'));
+		const contactData = JSON.parse(localStorage.getItem('contactData'));
+
+		const requestData = {
+			person_id: user_id,
+			payment_method: paymentData.payment_method,
+			shipping_method: shippingData.deliveryMethod,
+			contact_information: {
+				surname: contactData.fullName.split(' ')[0] || '',
+				name: contactData.fullName.split(' ')[1] || '',
+				patronymic: contactData.fullName.split(' ')[2] || ''
+			},
+			phone_number: contactData.phone,
+			save_person_data: true
+		};
+
+		try {
+			const response = await axios.post(`${PREFIX}/basket/sending-application`, requestData, {
+				headers: {
+					'Content-Type': 'application/json',
+				},
+			});
+
+			if (response.status === 200) {
+				console.log('Order successfully sent!');
+				alert('Order successfully sent!\n' + (response.data.message || ''));
+			}
+		} catch (error) {
+			console.log('Error sending order:', error);
+		}
+	};
+
 	return (
 		<div className={styles.container}>
 			<div className={styles.contactBox}>
 				<div className={styles.contactTitle}>Your Contact Details</div>
-				<input 
-					type="text" 
-					placeholder="Full name, last name and middle name" 
+				<input
+					type="text"
+					placeholder="Full name, last name and middle name"
 					className={styles.inputField}
+					value={fullName}
+					onChange={(e) => setFullName(e.target.value)}
 				/>
-				<input 
-					type="text" 
-					placeholder="Phone" 
+				<input
+					type="text"
+					placeholder="Phone"
 					className={styles.inputField}
+					value={phone}
+					onChange={(e) => setPhone(e.target.value)}
 				/>
-				<button className={styles.nextButton}>Next</button>
+				<button className={styles.nextButton} onClick={handleNext}>Next</button>
 			</div>
 		</div>
 	);

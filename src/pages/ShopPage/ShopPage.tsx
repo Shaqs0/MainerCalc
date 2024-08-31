@@ -43,21 +43,65 @@ export function ShopPage() {
 
 	const handleAddToCart = useCallback((model: any) => {
 		setCart((prevCart) => {
-			const updatedCart = [...prevCart];
-			const image = images.find(img => img.modelId === model.id)?.imageUrl; 
+			const existingItemIndex = prevCart.findIndex(item => item.product_id === model.id);
 	
-			updatedCart.push({ ...model, quantity: 1, image });
-	
-			// Сохраняем ID и имя товара в глобальное состояние
-			dispatch(setProductId(model.id));
-			dispatch(setProductName(model.name));
-	
-			// Логгирование через alert
-			alert(`Added to store:\nID: ${model.id}\nName: ${model.name}`);
-	
-			return updatedCart;
+			if (existingItemIndex > -1) {
+				const updatedCart = prevCart.map((item, index) =>
+					index === existingItemIndex
+						? { ...item, quantity: item.quantity + 1 }
+						: item
+				);
+
+				const updatedItem = updatedCart[existingItemIndex];
+				const productData = {
+					person_id: user_id,
+					product_id: updatedItem.id,
+					product_num: updatedItem.quantity,
+					product_name: updatedItem.name,
+					product_name_full: `${updatedItem.name} Full`,
+				};
+
+				axios.post(`${PREFIX}/basket/add-product`, productData, {
+					headers: {
+						'Content-Type': 'application/json',
+					},
+				}).then(() => {
+					alert(`Product added:\nID: ${updatedItem.id}\nName: ${updatedItem.name}\nQuantity: ${updatedItem.quantity}`);
+				}).catch(error => {
+					console.error('Error adding product to cart:', error);
+				});
+
+				return updatedCart;
+			} else {
+				const image = images.find(img => img.modelId === model.id)?.imageUrl;
+				const newCart = [...prevCart, { ...model, quantity: 1, image }];
+				
+				const productData = {
+					person_id: user_id,
+					product_id: model.id,
+					product_num: 1,
+					product_name: model.name,
+					product_name_full: `${model.name} Full`,
+				};
+
+				axios.post(`${PREFIX}/basket/add-product`, productData, {
+					headers: {
+						'Content-Type': 'application/json',
+					},
+				}).then(() => {
+					alert(`Product added:\nID: ${model.id}\nName: ${model.name}\nQuantity: 1`);
+				}).catch(error => {
+					console.error('Error adding product to cart:', error);
+				});
+
+				return newCart;
+			}
 		});
-	}, [cart, images, dispatch]);
+	
+		dispatch(setProductId(model.id));
+		dispatch(setProductName(model.name));
+	
+	}, [images, dispatch, user_id]);
 	
 
 	const handleRemoveFromCart = (model: any) => {
@@ -65,13 +109,33 @@ export function ShopPage() {
 			const existingProduct = prevCart.find((item) => item.product_id === model.product_id);
 
 			if (existingProduct && existingProduct.quantity > 1) {
-				return prevCart.map((item) =>
+				const updatedCart = prevCart.map((item) =>
 					item.product_id === model.product_id
 						? { ...item, quantity: item.quantity - 1 }
 						: item
 				);
+
+				const updatedItem = updatedCart.find(item => item.product_id === model.product_id);
+				const productData = {
+					person_id: user_id,
+					product_id: updatedItem.id,
+					product_num: updatedItem.quantity,
+					product_name: updatedItem.name,
+					product_name_full: `${updatedItem.name} Full`,
+				};
+
+				axios.post(`${PREFIX}/basket/add-product`, productData, {
+					headers: {
+						'Content-Type': 'application/json',
+					},
+				}).catch(error => {
+					console.error('Error updating product quantity:', error);
+				});
+
+				return updatedCart;
 			} else {
-				return prevCart.filter((item) => item.product_id !== model.product_id);
+				const updatedCart = prevCart.filter((item) => item.product_id !== model.product_id);
+				return updatedCart;
 			}
 		});
 	};
@@ -80,8 +144,10 @@ export function ShopPage() {
 		try {
 			const products = cart.map((item) => ({
 				person_id: user_id,
-				product_id: product_id,
+				product_id: item.product_id,
+				product_num: item.quantity,
 				product_name: item.name,
+				product_name_full: `${item.name} Full`,
 			}));
 
 			console.log('Products being sent to /gopayment:', products);
@@ -94,13 +160,11 @@ export function ShopPage() {
 				});
 			}
 
-			navigate('/gopayment', { state: { cart: products } });
+			navigate('/cart', { state: { cart: products } });
 		} catch (error) {
 			console.log(error);
 		}
 	};
-
-	
 
 	return (
 		<div className={styles.container}>

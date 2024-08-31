@@ -90,26 +90,32 @@ export function IncomePage() {
 	};
 	const handleOrderClick = async () => {
 		try {
-
 			const userIdStr = encodeURIComponent(user_id.toString());
-	
+			
+		
+			const product_num = 1; 
+			const product_name_full = `${product_name}`;
+			
 			const response = await axios.post(`${PREFIX}/basket/add-product`, {
-				person_id: userIdStr, 
+				person_id: userIdStr,
 				product_id: product_id,
-				product_name: product_name
+				product_num: product_num,
+				product_name: product_name,
+				product_name_full: product_name_full
 			}, {
 				headers: {
 					'Content-Type': 'application/json',
 				}
 			});
 			console.log('Product added to basket:', response.data);
-	
+			
 			navigate('/cart');
 		} catch (error) {
 			console.log(error);
 			navigate('/cart');
 		}
 	};
+	
 
 	return (
 		<div className={styles.pageContainer}>

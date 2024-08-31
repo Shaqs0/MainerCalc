@@ -5,7 +5,7 @@
 
 .input {
   height: 8vh;
-  padding: 10px 10px 1px 10px; 
+  padding: 10px 10px 10px 10px; 
   width: 100%;
   border: none;
   border-radius: 4px;
@@ -14,7 +14,7 @@
   color: white;
   box-sizing: border-box;
   transition: background-color 0.3s ease;
-  caret-color: transparent; 
+
 }
 
 .input:focus {
@@ -26,20 +26,13 @@
 .placeholder {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
+  left: 10px;
   font-size: 24px;
   font-weight: bold;
   color: #838383;
-  transition: transform 0.2s ease, font-size 0.2s ease, top 0.2s ease;
-  pointer-events: none; 
-}
-
-.shifted {
-  top: 10%; 
-  transform: translateY(0); 
-  transform: translateX(-10%); 
-  font-size: 16px; 
-  color: #838383; 
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: none; 
 }
 
 .radius {
@@ -56,9 +49,7 @@
   .input {
     height: 11vh;
   }
-
 }
-
 
 @media (max-width: 380px) {
   .placeholder {

@@ -15,7 +15,7 @@ export function ShopPage() {
 	const { modelsData, brand } = location.state || {};
 	const [images, setImages] = useState<string[]>([]);
 	const [cart, setCart] = useState<any[]>([]);
-	const product_id = useSelector((state: RootState) => state.user.product_id);
+	
 	const userId = useSelector((state: RootState) => state.user.user_id);
 	const user_id = encodeURIComponent(userId.toString());
 
@@ -66,7 +66,7 @@ export function ShopPage() {
 						'Content-Type': 'application/json',
 					},
 				}).then(() => {
-					alert(`Product added:\nID: ${updatedItem.id}\nName: ${updatedItem.name}\nQuantity: ${updatedItem.quantity}`);
+	
 				}).catch(error => {
 					console.error('Error adding product to cart:', error);
 				});

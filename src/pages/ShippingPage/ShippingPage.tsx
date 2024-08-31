@@ -9,7 +9,7 @@ export function ShippingPage() {
 	const handleNextClick = () => {
 		if (deliveryMethod) {
 			const shippingData = {
-				deliveryMethod
+				deliveryMethod,
 			};
 			localStorage.setItem('shippingData', JSON.stringify(shippingData));
 			navigate('/contact');
@@ -22,6 +22,7 @@ export function ShippingPage() {
 		<div className={styles.container}>
 			<div className={styles.deliveryMethod}>
 				<h2 className={styles.title}>DELIVERY METHOD</h2>
+
 				<div className={styles.option}>
 					<input
 						type="radio"
@@ -30,14 +31,15 @@ export function ShippingPage() {
 						className={styles.radio}
 						onChange={() => setDeliveryMethod('pickup')}
 					/>
-					<label htmlFor="pickup">
+					<label htmlFor="pickup" className={styles.optionLabel}>
 						<div className={styles.optionText}>
-                            Pickup from the office in Moscow
+							Pickup from the office in Moscow
 							<br />
 							<span className={styles.subText}>Polikarpova street, 27c3 (10:00-21:00)</span>
 						</div>
 					</label>
 				</div>
+
 				<div className={styles.option}>
 					<input
 						type="radio"
@@ -46,13 +48,14 @@ export function ShippingPage() {
 						className={styles.radio}
 						onChange={() => setDeliveryMethod('delivery')}
 					/>
-					<label htmlFor="delivery">
+					<label htmlFor="delivery" className={styles.optionLabel}>
 						<div className={styles.optionText}>Delivery</div>
 					</label>
 				</div>
 			</div>
+
 			<button className={styles.nextButton} onClick={handleNextClick}>
-                NEXT
+				NEXT
 			</button>
 		</div>
 	);

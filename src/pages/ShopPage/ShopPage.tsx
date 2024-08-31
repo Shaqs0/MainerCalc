@@ -4,15 +4,18 @@ import axios from 'axios';
 import styles from './ShopPage.module.css';
 import { ShopDeviceCard } from '../../components/shared';
 import { PREFIX } from '../../helpers/API';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../store/store';
+import { setProductId, setProductName } from '../../store/user.slice';
 
 export function ShopPage() {
 	const location = useLocation();
 	const navigate = useNavigate();
+	const dispatch = useDispatch();  
 	const { modelsData, brand } = location.state || {};
 	const [images, setImages] = useState<string[]>([]);
 	const [cart, setCart] = useState<any[]>([]);
+	const product_id = useSelector((state: RootState) => state.user.product_id);
 	const userId = useSelector((state: RootState) => state.user.user_id);
 	const user_id = encodeURIComponent(userId.toString());
 
@@ -39,18 +42,23 @@ export function ShopPage() {
 	}, [modelsData]);
 
 	const handleAddToCart = useCallback((model: any) => {
-		console.log('Current Cart:', cart);
-	
 		setCart((prevCart) => {
 			const updatedCart = [...prevCart];
 			const image = images.find(img => img.modelId === model.id)?.imageUrl; 
-
-			updatedCart.push({ ...model, quantity: 1, image }); 
-			console.log('Updated Cart:', updatedCart);
-
+	
+			updatedCart.push({ ...model, quantity: 1, image });
+	
+			// Сохраняем ID и имя товара в глобальное состояние
+			dispatch(setProductId(model.id));
+			dispatch(setProductName(model.name));
+	
+			// Логгирование через alert
+			alert(`Added to store:\nID: ${model.id}\nName: ${model.name}`);
+	
 			return updatedCart;
 		});
-	}, [cart, images]);
+	}, [cart, images, dispatch]);
+	
 
 	const handleRemoveFromCart = (model: any) => {
 		setCart((prevCart) => {
@@ -72,16 +80,12 @@ export function ShopPage() {
 		try {
 			const products = cart.map((item) => ({
 				person_id: user_id,
-				product_id: item.product_id,
+				product_id: product_id,
 				product_name: item.name,
-				quantity: item.quantity, 
-				priceUSDT: item.priceUSDT, 
-				hashrate: item.hashrate, 
-				image: item.image, 
 			}));
 
 			console.log('Products being sent to /gopayment:', products);
-	
+    
 			for (const product of products) {
 				await axios.post(`${PREFIX}/basket/add-product`, product, {
 					headers: {
@@ -95,6 +99,7 @@ export function ShopPage() {
 			console.log(error);
 		}
 	};
+
 	
 
 	return (

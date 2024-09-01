@@ -89,7 +89,7 @@ export function ShopPage() {
 						'Content-Type': 'application/json',
 					},
 				}).then(() => {
-					alert(`Product added:\nID: ${model.id}\nName: ${model.name}\nQuantity: 1`);
+					
 				}).catch(error => {
 					console.error('Error adding product to cart:', error);
 				});

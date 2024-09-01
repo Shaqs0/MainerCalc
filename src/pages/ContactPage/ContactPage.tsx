@@ -11,12 +11,12 @@ export function ContactPage() {
 	const [phone, setPhone] = useState('');
 	const navigate = useNavigate();
 	const userId = useSelector((state: RootState) => state.user.user_id);
-	const user_id = encodeURIComponent(userId.toString());
+	const user_id = encodeURIComponent(String(userId));
 
 	const handleNext = async () => {
 		const contactData = {
-			fullName,
-			phone,
+			fullName: String(fullName),
+			phone: String(phone),
 		};
 		localStorage.setItem('contactData', JSON.stringify(contactData));
 
@@ -25,21 +25,20 @@ export function ContactPage() {
 	};
 
 	const sendApplication = async () => {
-		const cartData = JSON.parse(localStorage.getItem('cartData'));
 		const paymentData = JSON.parse(localStorage.getItem('paymentData'));
 		const shippingData = JSON.parse(localStorage.getItem('shippingData'));
 		const contactData = JSON.parse(localStorage.getItem('contactData'));
 
 		const requestData = {
-			person_id: user_id,
-			payment_method: paymentData.payment_method,
-			shipping_method: shippingData.deliveryMethod,
+			person_id: String(user_id),
+			payment_method: String(paymentData.payment_method),
+			shipping_method: String(shippingData.deliveryMethod),
 			contact_information: {
-				surname: contactData.fullName.split(' ')[0] || '',
-				name: contactData.fullName.split(' ')[1] || '',
-				patronymic: contactData.fullName.split(' ')[2] || ''
+				surname: String(contactData.fullName.split(' ')[0] || ''),
+				name: String(contactData.fullName.split(' ')[1] || ''),
+				patronymic: String(contactData.fullName.split(' ')[2] || '')
 			},
-			phone_number: contactData.phone,
+			phone_number: String(contactData.phone),
 			save_person_data: true
 		};
 

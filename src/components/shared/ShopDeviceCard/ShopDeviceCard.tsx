@@ -10,20 +10,29 @@ interface ShopDeviceCardProps {
   priceUSDT: string;
   onAddToCart: () => void;
   onRemoveFromCart: () => void;
-  productNew?: boolean; 
+  productNew?: boolean;
 }
-
-export function ShopDeviceCard({ imageSrc, title, hashrate, priceRUB, priceUSDT, onAddToCart, onRemoveFromCart, productNew }: ShopDeviceCardProps) {
+export function ShopDeviceCard({
+	imageSrc,
+	title,
+	hashrate,
+	priceRUB,
+	priceUSDT,
+	onAddToCart,
+	onRemoveFromCart,
+	productNew,
+}: ShopDeviceCardProps) {
+	console.log('productNew:', productNew); //
 	const [quantity, setQuantity] = useState(0);
 
 	const handleAdd = () => {
-		setQuantity(prevQuantity => prevQuantity + 1);
+		setQuantity((prevQuantity) => prevQuantity + 1);
 		onAddToCart();
 	};
 
 	const handleRemove = () => {
 		if (quantity > 0) {
-			setQuantity(prevQuantity => prevQuantity - 1);
+			setQuantity((prevQuantity) => prevQuantity - 1);
 			onRemoveFromCart();
 		}
 	};
@@ -34,7 +43,7 @@ export function ShopDeviceCard({ imageSrc, title, hashrate, priceRUB, priceUSDT,
 			<div className={styles.details}>
 				<div className={styles.header}>
 					<span className={styles.title}>{title}</span>
-					{productNew && <span className={styles.newBadge}>NEW</span>} {/* NEW badge placed under the title */}
+					{productNew && <span className={styles.newBadge}>NEW</span>}
 				</div>
 				<span className={styles.hashrate}>{hashrate}</span>
 				<span className={styles.price}>Цена (RUB): {priceRUB}</span>
@@ -43,7 +52,7 @@ export function ShopDeviceCard({ imageSrc, title, hashrate, priceRUB, priceUSDT,
 			<div className={styles.actions}>
 				{quantity > 0 ? (
 					<div className={styles.quantityControl}>
-						<Button onClick={handleRemove}>-</Button>
+						<Button onClick={handleRemove} disabled={quantity === 0}>-</Button>
 						<span className={styles.quantity}>{quantity}</span>
 						<Button onClick={handleAdd}>+</Button>
 					</div>

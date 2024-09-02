@@ -179,7 +179,6 @@ export function CartPage() {
 								/>
 								<div className={styles.itemInfo}>
 									<h3>{item.name}</h3>
-									<p>Hashrate: <span>{item.hashrate}</span> TH</p>
 									<p className={styles.itemPrice}>
 										{prices[item.product_id]?.priceUsdt || 'Loading...'} USDT
 									</p>

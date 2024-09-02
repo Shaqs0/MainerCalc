@@ -9,10 +9,9 @@ import { RootState } from '../../store/store';
 import { setDeviceData } from '../../store/deviceCardSlice';
 
 export interface Device {
-  id: string;
-  imageUrl?: string;
-  title: string;
-  
+    id: string;
+    imageUrl?: string;
+    title: string;
 }
 
 export function ShopDevicesPage() {
@@ -30,11 +29,12 @@ export function ShopDevicesPage() {
 			});
 			const data: string[] = response.data;
 
+			console.log('Fetched brands:', data);
+
 			const deviceObjects: Device[] = data.map((title, index) => ({
 				id: `device-${index}`,
 				title,
 				imageUrl: '/path/to/default-image.jpg',
-
 			}));
 
 			dispatch(setDeviceData(deviceObjects));
@@ -53,17 +53,17 @@ export function ShopDevicesPage() {
 				},
 				params: { brand },
 			});
-      
+    
 			const modelsData = response.data;
-      
-			console.log('Data received:', modelsData);  
 
+			console.log('Data received for brand:', brand, modelsData);
+    
 			if (Array.isArray(modelsData) && modelsData.length > 0) {
 				navigate('/shop', {
 					state: {
 						modelsData,
 						brand,
-						deviceDetails: modelsData[0], 
+						deviceDetails: modelsData[0],
 					},
 				});
 			} else {
@@ -73,7 +73,6 @@ export function ShopDevicesPage() {
 			console.error(`Error fetching model data for ${brand}: ${error}`);
 		}
 	};
-      
 
 	useEffect(() => {
 		fetchData();

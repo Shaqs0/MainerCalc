@@ -13,7 +13,7 @@ export function ShopPage() {
 	const navigate = useNavigate();
 	const dispatch = useDispatch();  
 	const { modelsData, brand } = location.state || {};
-	const [images, setImages] = useState<string[]>([]);
+	const [images, setImages] = useState<{ modelId: string; imageUrl: string }[]>([]);
 	const [cart, setCart] = useState<any[]>([]);
   
 	const userId = useSelector((state: RootState) => state.user.user_id);
@@ -33,6 +33,7 @@ export function ShopPage() {
 
 				const imageUrls = await Promise.all(imagePromises);
 				setImages(imageUrls);
+				console.log('Fetched images:', imageUrls);
 			} catch (error) {
 				console.error('Error fetching images:', error);
 			}
@@ -66,7 +67,7 @@ export function ShopPage() {
 						'Content-Type': 'application/json',
 					},
 				}).then(() => {
-
+					console.log(`Product ${updatedItem.id} quantity updated to ${updatedItem.quantity}`);
 				}).catch(error => {
 					console.error('Error adding product to cart:', error);
 				});
@@ -89,7 +90,7 @@ export function ShopPage() {
 						'Content-Type': 'application/json',
 					},
 				}).then(() => {
-          
+					console.log(`Added new product ${model.id} to cart`);
 				}).catch(error => {
 					console.error('Error adding product to cart:', error);
 				});
@@ -131,9 +132,11 @@ export function ShopPage() {
 					console.error('Error updating product quantity:', error);
 				});
 
+				console.log(`Product ${updatedItem.id} quantity decreased to ${updatedItem.quantity}`);
 				return updatedCart;
 			} else {
 				const updatedCart = prevCart.filter((item) => item.product_id !== model.product_id);
+				console.log(`Removed product ${model.product_id} from cart`);
 				return updatedCart;
 			}
 		});
@@ -157,11 +160,12 @@ export function ShopPage() {
 						'Content-Type': 'application/json',
 					},
 				});
+				console.log(`Product ${product.product_id} added to basket`);
 			}
 
 			navigate('/cart', { state: { cart: products } });
 		} catch (error) {
-			console.log(error);
+			console.error('Error processing order:', error);
 		}
 	};
 
@@ -181,11 +185,12 @@ export function ShopPage() {
 						onAddToCart={() => handleAddToCart(model)}
 						onRemoveFromCart={() => handleRemoveFromCart(model)}
 					/>
+				
 				))}
 			</div>
 			{cart.length > 0 && (
 				<button className={styles.cartButton} onClick={handleOrderClick}>
-          Перейти в корзину
+                    Перейти в корзину
 				</button>
 			)}
 		</div>

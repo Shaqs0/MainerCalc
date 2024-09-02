@@ -208,33 +208,16 @@ export function CartPage() {
 							<span>{totalPriceRub.toFixed(2)} RUB</span>
 						</div>
 					</div>
-					<div className={styles.checkoutOptions}>
-						<Link to='/payment' className={styles.optionButton}>
-                            Payment method
-						</Link>
-
-						<Link to='/shipping' className={styles.optionButton}>
-                            Shipping method
-						</Link>
-						<Link to='/contact' className={styles.optionButton}>
-                            Contact details
-						</Link>
-					</div>
 					<div className={styles.checkoutActions}>
-						<button className={styles.checkoutButton} onClick={handleCheckout}>
-                            Checkout
-						</button>
+						<Link to='/payment' className={styles.optionButton} onClick={handleCheckout}>
+                            Заполнить данные для оформления заказа
+						</Link>
 					</div>
 				</div>
 			) : (
 				<div className={styles.order}>
 					<div className={styles.orderDetails}>
 						<p className={styles.emptyCartMessage}>В данный момент ваша корзина пуста</p>
-					</div>
-					<div className={styles.checkoutActions}>
-						<button className={styles.continueShoppingButton} onClick={() => navigate('/shop')}>
-                            Продолжить покупки
-						</button>
 					</div>
 				</div>
 			)}

@@ -54,6 +54,8 @@ export function ShopDevicesPage() {
       
 			const modelsData = response.data;
       
+			console.log('Data received:', modelsData);  // Вывод данных в консоль
+
 			if (Array.isArray(modelsData) && modelsData.length > 0) {
 				navigate('/shop', {
 					state: {

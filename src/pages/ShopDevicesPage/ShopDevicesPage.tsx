@@ -12,6 +12,7 @@ export interface Device {
   id: string;
   imageUrl?: string;
   title: string;
+  
 }
 
 export function ShopDevicesPage() {
@@ -33,6 +34,7 @@ export function ShopDevicesPage() {
 				id: `device-${index}`,
 				title,
 				imageUrl: '/path/to/default-image.jpg',
+
 			}));
 
 			dispatch(setDeviceData(deviceObjects));
@@ -54,7 +56,7 @@ export function ShopDevicesPage() {
       
 			const modelsData = response.data;
       
-			console.log('Data received:', modelsData);  // Вывод данных в консоль
+			console.log('Data received:', modelsData);  
 
 			if (Array.isArray(modelsData) && modelsData.length > 0) {
 				navigate('/shop', {

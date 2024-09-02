@@ -8,22 +8,23 @@ interface ShopDeviceCardProps {
   hashrate: string;
   priceRUB: string;
   priceUSDT: string;
-  onAddToCart: () => void;    
-  onRemoveFromCart: () => void; 
+  onAddToCart: () => void;
+  onRemoveFromCart: () => void;
+  productNew?: boolean; 
 }
 
-export function ShopDeviceCard({ imageSrc, title, hashrate, priceRUB, priceUSDT, onAddToCart, onRemoveFromCart }: ShopDeviceCardProps) {
+export function ShopDeviceCard({ imageSrc, title, hashrate, priceRUB, priceUSDT, onAddToCart, onRemoveFromCart, productNew }: ShopDeviceCardProps) {
 	const [quantity, setQuantity] = useState(0);
 
 	const handleAdd = () => {
 		setQuantity(prevQuantity => prevQuantity + 1);
-		onAddToCart();  
+		onAddToCart();
 	};
 
 	const handleRemove = () => {
 		if (quantity > 0) {
 			setQuantity(prevQuantity => prevQuantity - 1);
-			onRemoveFromCart();  
+			onRemoveFromCart();
 		}
 	};
 
@@ -33,6 +34,7 @@ export function ShopDeviceCard({ imageSrc, title, hashrate, priceRUB, priceUSDT,
 			<div className={styles.details}>
 				<div className={styles.header}>
 					<span className={styles.title}>{title}</span>
+					{productNew && <span className={styles.newBadge}>NEW</span>} {/* NEW badge placed under the title */}
 				</div>
 				<span className={styles.hashrate}>{hashrate}</span>
 				<span className={styles.price}>Цена (RUB): {priceRUB}</span>

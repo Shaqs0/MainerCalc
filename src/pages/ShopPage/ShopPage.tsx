@@ -15,7 +15,7 @@ export function ShopPage() {
 	const { modelsData, brand } = location.state || {};
 	const [images, setImages] = useState<string[]>([]);
 	const [cart, setCart] = useState<any[]>([]);
-	
+  
 	const userId = useSelector((state: RootState) => state.user.user_id);
 	const user_id = encodeURIComponent(userId.toString());
 
@@ -44,7 +44,7 @@ export function ShopPage() {
 	const handleAddToCart = useCallback((model: any) => {
 		setCart((prevCart) => {
 			const existingItemIndex = prevCart.findIndex(item => item.product_id === model.id);
-	
+
 			if (existingItemIndex > -1) {
 				const updatedCart = prevCart.map((item, index) =>
 					index === existingItemIndex
@@ -66,7 +66,7 @@ export function ShopPage() {
 						'Content-Type': 'application/json',
 					},
 				}).then(() => {
-	
+
 				}).catch(error => {
 					console.error('Error adding product to cart:', error);
 				});
@@ -75,7 +75,7 @@ export function ShopPage() {
 			} else {
 				const image = images.find(img => img.modelId === model.id)?.imageUrl;
 				const newCart = [...prevCart, { ...model, quantity: 1, image }];
-				
+        
 				const productData = {
 					person_id: user_id,
 					product_id: model.id,
@@ -89,7 +89,7 @@ export function ShopPage() {
 						'Content-Type': 'application/json',
 					},
 				}).then(() => {
-					
+          
 				}).catch(error => {
 					console.error('Error adding product to cart:', error);
 				});
@@ -97,12 +97,11 @@ export function ShopPage() {
 				return newCart;
 			}
 		});
-	
+
 		dispatch(setProductId(model.id));
 		dispatch(setProductName(model.name));
-	
+
 	}, [images, dispatch, user_id]);
-	
 
 	const handleRemoveFromCart = (model: any) => {
 		setCart((prevCart) => {
@@ -151,7 +150,7 @@ export function ShopPage() {
 			}));
 
 			console.log('Products being sent to /gopayment:', products);
-    
+  
 			for (const product of products) {
 				await axios.post(`${PREFIX}/basket/add-product`, product, {
 					headers: {
@@ -178,15 +177,15 @@ export function ShopPage() {
 						hashrate={`${model.hashrate}`}
 						priceRUB={`${model.priceRUB}`}
 						priceUSDT={`${model.priceUSDT}`}
+						productNew={model.product_new} 
 						onAddToCart={() => handleAddToCart(model)}
 						onRemoveFromCart={() => handleRemoveFromCart(model)}
 					/>
 				))}
 			</div>
-
 			{cart.length > 0 && (
 				<button className={styles.cartButton} onClick={handleOrderClick}>
-					Перейти в корзину
+          Перейти в корзину
 				</button>
 			)}
 		</div>

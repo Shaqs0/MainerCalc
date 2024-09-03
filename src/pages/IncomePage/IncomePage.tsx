@@ -1,12 +1,7 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useSelector } from 'react-redux';
-import axios from 'axios';
 import styles from './Income.module.css';
 import { Bitcoin, Coins, HandCoins, Zap } from 'lucide-react';
-import { PREFIX } from '../../helpers/API';
-import { RootState } from '../../store/store';
-
 
 const formatNumber = (number: number, fractionDigits = 2) => {
 	return number.toLocaleString('ru-RU', {
@@ -19,9 +14,6 @@ export function IncomePage() {
 	const location = useLocation();
 	const navigate = useNavigate();
 	const incomeData = location.state?.incomeData;
-	const user_id = useSelector((state: RootState) => state.user.user_id);
-	const product_id = useSelector((state: RootState) => state.user.product_id);
-	const product_name = useSelector((state: RootState) => state.user.product_name);
 
 	const [activeTab, setActiveTab] = useState<'day' | 'week' | 'month'>('day');
 
@@ -58,7 +50,7 @@ export function IncomePage() {
 						<div className={styles.valueContainer}>
 							<span className={styles.btc}>{formatNumber(currentIncome.costPerBitcoin || 0, 8)} BTC</span>
 							<span className={styles.rub}>{formatNumber(currentIncome.costPerRub || 0)} RUB</span>
-							<span className={styles.rub}>{formatNumber(currentIncome.costPerUsdt|| 0)} USDT</span>
+							<span className={styles.rub}>{formatNumber(currentIncome.costPerUsdt || 0)} USDT</span>
 						</div>
 					</div>
 					{/* Блок с расходами на электричество */}
@@ -67,7 +59,7 @@ export function IncomePage() {
 						<div className={styles.valueContainer}>
 							<span className={styles.btc}>{formatNumber(currentCost.costPerBitcoin || 0, 8)} BTC</span>
 							<span className={styles.rub}>{formatNumber(currentCost.costPerRub || 0)} RUB</span>
-							<span className={styles.rub}>{formatNumber(currentCost.costPerUsdt|| 0)} USDT</span>
+							<span className={styles.rub}>{formatNumber(currentCost.costPerUsdt || 0)} USDT</span>
 						</div>
 					</div>
 					{/* Блок с прибылью */}
@@ -88,34 +80,6 @@ export function IncomePage() {
 			</div>
 		);
 	};
-	const handleOrderClick = async () => {
-		try {
-			const userIdStr = encodeURIComponent(user_id.toString());
-			
-		
-			const product_num = 1; 
-			const product_name_full = `${product_name}`;
-			
-			const response = await axios.post(`${PREFIX}/basket/add-product`, {
-				person_id: userIdStr,
-				product_id: product_id,
-				product_num: product_num,
-				product_name: product_name,
-				product_name_full: product_name_full
-			}, {
-				headers: {
-					'Content-Type': 'application/json',
-				}
-			});
-			console.log('Product added to basket:', response.data);
-			
-			navigate('/cart');
-		} catch (error) {
-			console.log(error);
-			navigate('/cart');
-		}
-	};
-	
 
 	return (
 		<div className={styles.pageContainer}>
@@ -134,25 +98,25 @@ export function IncomePage() {
 						className={`${styles.tabButton} ${activeTab === 'day' ? styles.active : ''}`}
 						onClick={() => setActiveTab('day')}
 					>
-                        День
+            День
 					</button>
 					<button
 						className={`${styles.tabButton} ${activeTab === 'week' ? styles.active : ''}`}
 						onClick={() => setActiveTab('week')}
 					>
-                        Неделя
+            Неделя
 					</button>
 					<button
 						className={`${styles.tabButton} ${activeTab === 'month' ? styles.active : ''}`}
 						onClick={() => setActiveTab('month')}
 					>
-                        Месяц
+            Месяц
 					</button>
 				</div>
 				{incomeData ? renderContent() : <p>Загрузка данных...</p>}
 			</div>
-			<button className={styles.orderButton} onClick={handleOrderClick}>
-                ЗАКАЗАТЬ ASIC-МАЙНЕРЫ
+			<button className={styles.orderButton} onClick={() => navigate('/cart')}>
+        ЗАКАЗАТЬ ASIC-МАЙНЕРЫ
 			</button>
 		</div>
 	);

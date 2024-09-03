@@ -7,15 +7,18 @@ import { PREFIX } from '../../helpers/API';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '../../store/store';
 import { setProductId, setProductName } from '../../store/user.slice';
+import { Spinner } from '../../components/ui/Spinner/Spinner';
+
 
 export function ShopPage() {
 	const location = useLocation();
 	const navigate = useNavigate();
-	const dispatch = useDispatch();  
+	const dispatch = useDispatch();
 	const { modelsData, brand } = location.state || {};
 	const [images, setImages] = useState<{ modelId: string; imageUrl: string }[]>([]);
 	const [cart, setCart] = useState<any[]>([]);
-  
+	const [loading, setLoading] = useState(true);
+
 	const userId = useSelector((state: RootState) => state.user.user_id);
 	const user_id = encodeURIComponent(userId.toString());
 
@@ -28,7 +31,7 @@ export function ShopPage() {
 						params: { imageId: model.id },
 					});
 					const imageUrl = URL.createObjectURL(response.data);
-					return { modelId: model.id, imageUrl }; 
+					return { modelId: model.id, imageUrl };
 				});
 
 				const imageUrls = await Promise.all(imagePromises);
@@ -36,6 +39,8 @@ export function ShopPage() {
 				console.log('Fetched images:', imageUrls);
 			} catch (error) {
 				console.error('Error fetching images:', error);
+			} finally {
+				setLoading(false); 
 			}
 		};
 
@@ -169,6 +174,10 @@ export function ShopPage() {
 		}
 	};
 
+	if (loading) {
+		return <Spinner />;
+	}
+
 	return (
 		<div className={styles.container}>
 			<h1 className={styles.title}>Товары бренда: {brand}</h1>
@@ -185,7 +194,6 @@ export function ShopPage() {
 						onAddToCart={() => handleAddToCart(model)}
 						onRemoveFromCart={() => handleRemoveFromCart(model)}
 					/>
-				
 				))}
 			</div>
 			{cart.length > 0 && (

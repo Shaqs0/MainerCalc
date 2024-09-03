@@ -2,11 +2,13 @@ import axios from 'axios';
 import { DeviceCard } from '../../components/shared';
 import { PREFIX } from '../../helpers/API';
 import styles from './DevicesPage.module.css';
+
 import { useDispatch, useSelector } from 'react-redux';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { RootState } from '../../store/store';
 import { setDeviceData } from '../../store/deviceCardSlice';
+import { Spinner } from '../../components/ui/Spinner/Spinner';
 
 export interface Device {
   id: string;
@@ -20,6 +22,8 @@ export function DevicesPage() {
 	const navigate = useNavigate();
 	const location = useLocation();
 	const { devices: existingDevices, electricityCost } = location.state || {};
+
+	const [loading, setLoading] = useState(true);
 
 	const fetchData = async () => {
 		try {
@@ -41,6 +45,8 @@ export function DevicesPage() {
 			dispatch(setDeviceData(deviceObjects));
 		} catch (error) {
 			console.error(`Error fetching data: ${error}`);
+		} finally {
+			setLoading(false); // Данные загружены, обновляем состояние
 		}
 	};
 
@@ -54,7 +60,7 @@ export function DevicesPage() {
 				params: { brand },
 			});
 			console.log('Models Data:', response.data);
-	
+
 			const modelsData = response.data;
 			if (Array.isArray(modelsData) && modelsData.length > 0) {
 				const devicesWithEnergyAndExtraction = modelsData.map((model: any) => ({
@@ -65,7 +71,6 @@ export function DevicesPage() {
 					hashrate: model.hashrate || 0,
 				}));
 
-	
 				navigate('/models', {
 					state: {
 						modelsData: devicesWithEnergyAndExtraction,
@@ -81,11 +86,14 @@ export function DevicesPage() {
 			console.error(`Error fetching model data for ${brand}: ${error}`);
 		}
 	};
-	
 
 	useEffect(() => {
 		fetchData();
 	}, [dispatch]);
+
+	if (loading) {
+		return <Spinner />;
+	}
 
 	return (
 		<div className={styles.content}>

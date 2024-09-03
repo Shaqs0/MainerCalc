@@ -74,6 +74,8 @@ export function ShopDevicesPage() {
 		}
 	};
 
+	
+
 	useEffect(() => {
 		fetchData();
 		console.log('Data fetch initiated');

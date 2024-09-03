@@ -4,6 +4,8 @@ import axios from 'axios';
 import { DeviceCard } from '../../components/shared';
 import styles from './ModelsPage.module.css';
 import { PREFIX } from '../../helpers/API';
+import { Spinner } from '../../components/ui/Spinner/Spinner';
+
 
 interface Model {
   id: number;
@@ -21,6 +23,7 @@ export function ModelsPage() {
 	const navigate = useNavigate();
 	const { modelsData: initialModelsData, brand, devices: existingDevices, electricityCost } = location.state || {};
 	const [modelsData, setModelsData] = useState<Model[]>(initialModelsData || []);
+	const [loading, setLoading] = useState(true); 
 
 	useEffect(() => {
 		const fetchImages = async () => {
@@ -43,6 +46,7 @@ export function ModelsPage() {
 				})
 			);
 			setModelsData(updatedModels);
+			setLoading(false); 
 		};
 		fetchImages();
 	}, [modelsData]);
@@ -70,6 +74,10 @@ export function ModelsPage() {
 			},
 		});
 	};
+
+	if (loading) {
+		return <Spinner />;
+	}
 
 	return (
 		<div className={styles.container}>

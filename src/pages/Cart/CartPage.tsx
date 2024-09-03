@@ -6,6 +6,7 @@ import styles from './CartPage.module.css';
 import { PREFIX } from '../../helpers/API';
 import { Trash2 } from 'lucide-react';
 import { RootState } from '../../store/store';
+import { Spinner } from '../../components/ui/Spinner/Spinner';
 
 export function CartPage() {
 	const user_id = useSelector((state: RootState) => state.user.user_id);
@@ -14,30 +15,37 @@ export function CartPage() {
 	const [totalPriceUsdt, setTotalPriceUsdt] = useState<number>(0);
 	const [totalPriceRub, setTotalPriceRub] = useState<number>(0);
 	const [courseUsdt, setCourseUsdt] = useState<number>(0);
+	const [loading, setLoading] = useState<boolean>(true); 
 	const navigate = useNavigate();
 
 	const fetchData = async () => {
+		setLoading(true);
 		try {
 			const userIdStr = encodeURIComponent(user_id.toString());
-			const response = await axios.get(`${PREFIX}/basket/get-product`, {
+			const itemsResponse = await axios.get(`${PREFIX}/basket/get-product`, {
 				params: { person_id: userIdStr },
 				headers: {
 					'Content-Type': 'application/json',
 				},
 			});
 
-			const items = response.data;
+			const items = itemsResponse.data;
 			setCartItems(items);
 
-			await fetchPrices(items);
+			const [pricesData, totalPriceData] = await Promise.all([
+				fetchPrices(items),
+				fetchTotalPrice(),
+			]);
 
-			const totalPriceData = await fetchTotalPrice();
+			setPrices(pricesData);
 			setTotalPriceUsdt(totalPriceData.priceUsdt);
 			setTotalPriceRub(totalPriceData.priceRub);
 			setCourseUsdt(totalPriceData.courseUsdt);
 		} catch (error) {
 			setCartItems([]);
-			console.log(error);
+			console.log('Error fetching data:', error);
+		} finally {
+			setLoading(false);
 		}
 	};
 
@@ -91,12 +99,13 @@ export function CartPage() {
 		});
 
 		await Promise.all(pricePromises);
-		setPrices(newPrices);
+		return newPrices;
 	};
 
-	const increaseQuantity = async (product_id: number) => {
+	const updateQuantity = async (product_id: number, action: 'add' | 'subtract') => {
 		try {
-			const response = await axios.post(`${PREFIX}/basket/product-add`, {
+			const endpoint = action === 'add' ? '/basket/product-add' : '/basket/product-subtract';
+			const response = await axios.post(`${PREFIX}${endpoint}`, {
 				person_id: user_id,
 				product_id: product_id,
 			});
@@ -105,22 +114,7 @@ export function CartPage() {
 				fetchData();
 			}
 		} catch (error) {
-			console.log(`Error increasing quantity: ${error}`);
-		}
-	};
-
-	const decreaseQuantity = async (product_id: number) => {
-		try {
-			const response = await axios.post(`${PREFIX}/basket/product-subtract`, {
-				person_id: user_id,
-				product_id: product_id,
-			});
-
-			if (response.status === 200) {
-				fetchData();
-			}
-		} catch (error) {
-			console.log(`Error decreasing quantity: ${error}`);
+			console.log(`Error updating quantity: ${error}`);
 		}
 	};
 
@@ -145,10 +139,6 @@ export function CartPage() {
 		fetchData();
 	}, [user_id]);
 
-	useEffect(() => {
-		fetchTotalPrice();
-	});
-
 	const getImageUrl = (product_id: number) => {
 		return `${PREFIX}/product/image?imageId=${product_id}`;
 	};
@@ -166,59 +156,65 @@ export function CartPage() {
 
 	return (
 		<div className={styles.cartContainer}>
-			<h2>Order #</h2>
-			{cartItems.length > 0 ? (
-				<div className={styles.order}>
-					<div className={styles.orderDetails}>
-						{cartItems.map((item) => (
-							<div className={styles.itemDetails} key={item.product_id}>
-								<img
-									src={getImageUrl(item.product_id)}
-									alt={item.name}
-									className={styles.itemImage}
-								/>
-								<div className={styles.itemInfo}>
-									<h3>{item.name}</h3>
-									<p className={styles.itemPrice}>
-										{prices[item.product_id]?.priceUsdt || 'Loading...'} USDT
-									</p>
-									<p>
-                                        Count: <span className={styles.highlight}>{item.product_num >= 1 ? item.product_num : 1}</span>
-									</p>
-								</div>
-								<div className={styles.quantityButtons}>
-									<button className={styles.btn} onClick={() => decreaseQuantity(item.product_id)}>
-										<span className={styles.trash}>-</span>
-									</button>
-									<button className={styles.btn} onClick={() => deleteProduct(item.product_id)}>
-										<Trash2 className={styles.trash} />
-									</button>
-									<button className={styles.btn} onClick={() => increaseQuantity(item.product_id)}>
-										<span className={styles.trash}>+</span>
-									</button>
+			{loading ? (
+				<Spinner /> 
+			) : (
+				<>
+					<h2>Order #</h2>
+					{cartItems.length > 0 ? (
+						<div className={styles.order}>
+							<div className={styles.orderDetails}>
+								{cartItems.map((item) => (
+									<div className={styles.itemDetails} key={item.product_id}>
+										<img
+											src={getImageUrl(item.product_id)}
+											alt={item.name}
+											className={styles.itemImage}
+										/>
+										<div className={styles.itemInfo}>
+											<h3>{item.name}</h3>
+											<p className={styles.itemPrice}>
+												{prices[item.product_id]?.priceUsdt || 'Loading...'} USDT
+											</p>
+											<p>
+                                                Count: <span className={styles.highlight}>{item.product_num >= 1 ? item.product_num : 1}</span>
+											</p>
+										</div>
+										<div className={styles.quantityButtons}>
+											<button className={styles.btn} onClick={() => updateQuantity(item.product_id, 'subtract')}>
+												<span className={styles.trash}>-</span>
+											</button>
+											<button className={styles.btn} onClick={() => deleteProduct(item.product_id)}>
+												<Trash2 className={styles.trash} />
+											</button>
+											<button className={styles.btn} onClick={() => updateQuantity(item.product_id, 'add')}>
+												<span className={styles.trash}>+</span>
+											</button>
+										</div>
+									</div>
+								))}
+							</div>
+							<div className={styles.total}>
+								<span>Total:</span>
+								<div className={styles.total_values}>
+									<span>{totalPriceUsdt.toFixed(2)} USDT</span>
+									<span>{totalPriceRub.toFixed(2)} RUB</span>
 								</div>
 							</div>
-						))}
-					</div>
-					<div className={styles.total}>
-						<span>Total:</span>
-						<div className={styles.total_values}>
-							<span>{totalPriceUsdt.toFixed(2)} USDT</span>
-							<span>{totalPriceRub.toFixed(2)} RUB</span>
+							<div className={styles.checkoutActions}>
+								<Link to='/payment' className={styles.optionButton} onClick={handleCheckout}>
+                                    Заполнить данные для оформления заказа
+								</Link>
+							</div>
 						</div>
-					</div>
-					<div className={styles.checkoutActions}>
-						<Link to='/payment' className={styles.optionButton} onClick={handleCheckout}>
-                            Заполнить данные для оформления заказа
-						</Link>
-					</div>
-				</div>
-			) : (
-				<div className={styles.order}>
-					<div className={styles.orderDetails}>
-						<p className={styles.emptyCartMessage}>В данный момент ваша корзина пуста</p>
-					</div>
-				</div>
+					) : (
+						<div className={styles.order}>
+							<div className={styles.orderDetails}>
+								<p className={styles.emptyCartMessage}>В данный момент ваша корзина пуста</p>
+							</div>
+						</div>
+					)}
+				</>
 			)}
 		</div>
 	);

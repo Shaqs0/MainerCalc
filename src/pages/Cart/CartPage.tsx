@@ -15,7 +15,8 @@ export function CartPage() {
 	const [totalPriceUsdt, setTotalPriceUsdt] = useState<number>(0);
 	const [totalPriceRub, setTotalPriceRub] = useState<number>(0);
 	const [courseUsdt, setCourseUsdt] = useState<number>(0);
-	const [loading, setLoading] = useState<boolean>(true); 
+	const [loading, setLoading] = useState<boolean>(true);
+	const [hasLoaded, setHasLoaded] = useState<boolean>(false);
 	const navigate = useNavigate();
 
 	const fetchData = async () => {
@@ -46,6 +47,7 @@ export function CartPage() {
 			console.log('Error fetching data:', error);
 		} finally {
 			setLoading(false);
+			setHasLoaded(true); // Mark the initial load as complete
 		}
 	};
 
@@ -156,11 +158,11 @@ export function CartPage() {
 
 	return (
 		<div className={styles.cartContainer}>
-			{loading ? (
+			{loading && !hasLoaded ? (
 				<Spinner /> 
 			) : (
 				<>
-					<h2>Order #</h2>
+					<h2>Order</h2>
 					{cartItems.length > 0 ? (
 						<div className={styles.order}>
 							<div className={styles.orderDetails}>

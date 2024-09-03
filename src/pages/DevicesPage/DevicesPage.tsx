@@ -46,7 +46,7 @@ export function DevicesPage() {
 		} catch (error) {
 			console.error(`Error fetching data: ${error}`);
 		} finally {
-			setLoading(false); // Данные загружены, обновляем состояние
+			setLoading(false); 
 		}
 	};
 

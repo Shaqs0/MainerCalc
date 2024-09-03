@@ -9,6 +9,8 @@ import { PREFIX } from '../../helpers/API';
 import { Button } from '../../components/ui';
 import { setProductId, setProductName } from '../../store/user.slice';
 import { Trash2 } from 'lucide-react';
+import { Spinner } from '../../components/ui/Spinner/Spinner';
+
 
 interface DeviceModel {
   id: number;
@@ -30,6 +32,7 @@ export function TotalPage() {
 	const electricityCost = useSelector((state: RootState) => state.electricity.electricityCost);
 
 	const [devices, setDevices] = useState<Device[]>(() => location.state?.devices || []);
+	const [loading, setLoading] = useState<boolean>(false);
 
 	useEffect(() => {
 		if (location.state?.newDevice) {
@@ -58,6 +61,7 @@ export function TotalPage() {
 	};
 
 	const handleNextClick = async () => {
+		setLoading(true); 
 		try {
 			const requestData = {
 				price_of_electricity: parseFloat(electricityCost),
@@ -70,22 +74,23 @@ export function TotalPage() {
 			};
 
 			console.log('Request Data:', requestData);
-	
+    
 			const response = await axios.post(`${PREFIX}/calculate/bitcoin`, requestData, {
 				headers: {
 					'Content-Type': 'application/json',
 				}
 			});
-	
+    
 			console.log('API Response:', response.data);
   
 			navigate('/income', { state: { incomeData: response.data } });
 			console.log(requestData);
 		} catch (error) {
 			console.error('Error sending data:', error);
+		} finally {
+			setLoading(false); 
 		}
 	};
- 
 
 	const handleQuantityChange = (device: Device, amount: number) => {
 		setDevices(prevDevices => {
@@ -109,7 +114,7 @@ export function TotalPage() {
 			dispatch(setProductName(device.model?.name));
 		});
 	}, [devices, dispatch]);
-	
+    
 	const getImageUrl = (id: number) => {
 		return `${PREFIX}/product/image?imageId=${id}`;
 	};
@@ -133,14 +138,14 @@ export function TotalPage() {
 								className={styles.quantityButton}
 								onClick={() => handleQuantityChange(device, -1)}
 							>
-								-
+                                -
 							</button>
 							<span className={styles.quantity}>{device.quantity || '0'}</span>
 							<button
 								className={styles.quantityButton}
 								onClick={() => handleQuantityChange(device, 1)}
 							>
-								+
+                                +
 							</button>
 							<button
 								className={styles.deleteButton}
@@ -153,7 +158,7 @@ export function TotalPage() {
 				))}
 
 				<button className={styles.addDeviceButton} onClick={handleAddDeviceClick}>
-					+ Add device
+                    + Add device
 				</button>
 
 				<div className={styles.electricityCost}>
@@ -168,11 +173,17 @@ export function TotalPage() {
 				</div>
 			</div>
 
-			<div className={styles.bottomButtonWrapper}>
-				<Button className={styles.nextButton} onClick={handleNextClick} appearence="next">
-					NEXT
-				</Button>
-			</div>
+			{loading ? ( 
+				<div className={styles.spinnerContainer}>
+					<Spinner />
+				</div>
+			) : (
+				<div className={styles.bottomButtonWrapper}>
+					<Button className={styles.nextButton} onClick={handleNextClick} appearence="next">
+                        NEXT
+					</Button>
+				</div>
+			)}
 		</div>
 	);
 }

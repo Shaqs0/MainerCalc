@@ -22,7 +22,6 @@ export function ShopDeviceCard({
 	onRemoveFromCart,
 	productNew,
 }: ShopDeviceCardProps) {
-	console.log('productNew:', productNew); //
 	const [quantity, setQuantity] = useState(0);
 
 	const handleAdd = () => {

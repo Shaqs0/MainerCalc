@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './DeliveryPage.module.css';
+import { Button } from '../../components/ui';
 
 export function DeliveryPage() {
 	const [fullName, setFullName] = useState('');
@@ -70,7 +71,11 @@ export function DeliveryPage() {
 				></textarea>
 			</div>
 
-			<button className={styles.nextButton} onClick={handleNext}>Далее</button>
+			<div className={styles.buttonWrapper}>
+				<Button appearence="next" onClick={handleNext}>
+      Далее	
+				</Button>
+			</div>
 		</div>
 	);
 }

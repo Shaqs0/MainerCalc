@@ -43,7 +43,7 @@ export function QuantityOfDevices() {
 			</div>
 			<div className={styles.buttonWrapper}>
 				<Button appearence="next" onClick={handleNextClick}>
-      NEXT
+      Далее
 				</Button>
 			</div>
 		</div>

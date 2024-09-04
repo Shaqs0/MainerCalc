@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './Shipping.module.css';
+import { Button } from '../../components/ui';
 
 export function ShippingPage() {
 	const [deliveryMethod, setDeliveryMethod] = useState('');
@@ -35,7 +36,7 @@ export function ShippingPage() {
 						<div className={styles.optionText}>
 							Самовывоз из офиса в Москве
 							<br />
-							<span className={styles.subText}>Polikarpova street, 27c3 (10:00-21:00)</span>
+							<span className={styles.subText}>Москва, Электрический переулок, 3/10с1</span>
 						</div>
 					</label>
 				</div>
@@ -54,9 +55,11 @@ export function ShippingPage() {
 				</div>
 			</div>
 
-			<button  className={styles.nextButton} onClick={handleNextClick}>
-				Далее
-			</button>
+			<div className={styles.buttonWrapper}>
+				<Button appearence="next" onClick={handleNextClick}>
+      Далее	
+				</Button>
+			</div>
 		</div>
 	);
 }

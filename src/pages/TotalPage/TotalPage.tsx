@@ -186,9 +186,9 @@ export function TotalPage() {
 					<Spinner />
 				</div>
 			) : (
-				<div className={styles.bottomButtonWrapper}>
-					<Button className={styles.nextButton} onClick={handleNextClick} appearence="next">
-                        Далее
+				<div className={styles.buttonWrapper}>
+					<Button appearence="next" onClick={handleNextClick}>
+      Далее
 					</Button>
 				</div>
 			)}

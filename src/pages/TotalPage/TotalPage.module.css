@@ -131,3 +131,9 @@
   height: 2.5vh;
   color: white;
 }
+
+.buttonWrapper {
+  width: 100%; 
+  box-sizing: border-box; 
+  text-align: center;
+}

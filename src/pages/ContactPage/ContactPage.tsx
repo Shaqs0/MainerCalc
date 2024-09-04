@@ -5,6 +5,7 @@ import styles from './ContactPage.module.css';
 import { PREFIX } from '../../helpers/API';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../store/store';
+import { Button } from '../../components/ui';
 
 export function ContactPage() {
 	const [fullName, setFullName] = useState('');
@@ -75,7 +76,11 @@ export function ContactPage() {
 					value={phone}
 					onChange={(e) => setPhone(e.target.value)}
 				/>
-				<button className={styles.nextButton} onClick={handleNext}>Отправить заявку</button>
+				<div className={styles.buttonWrapper}>
+					<Button appearence="next" onClick={handleNext}>
+      Далее	
+					</Button>
+				</div>
 			</div>
 		</div>
 	);

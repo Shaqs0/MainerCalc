@@ -52,17 +52,16 @@
     height: 60px;
 }
 
-.nextButton {
-    background-color: #4a90e2;
-    color: white;
-    padding: 10px;
-    border: none;
-    border-radius: 8px;
-    width: 100%;
-    font-size: 16px;
-    cursor: pointer;
-}
 
-.nextButton:hover {
-    background-color: #357ab8;
-}
+
+.buttonWrapper {
+    margin-top: auto;
+    width: 100%;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    bottom: 0;
+    width: 100%; 
+    box-sizing: border-box; 
+    text-align: center;
+  }

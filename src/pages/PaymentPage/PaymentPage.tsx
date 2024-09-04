@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './PaymentPage.module.css';
+import { Button } from '../../components/ui';
 
 export function PaymentPage() {
 	const [selectedOption, setSelectedOption] = useState('');
@@ -81,9 +82,11 @@ export function PaymentPage() {
 						onChange={handleOptionChange}
 					/>
 				</div>
-				<button className={styles.nextButton} onClick={handleNextClick}>
-                    Далее
-				</button>
+				<div className={styles.buttonWrapper}>
+					<Button appearence="next" onClick={handleNextClick}>
+      Далее	
+					</Button>
+				</div>
 			</div>
 		</div>
 	);

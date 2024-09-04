@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const userSlice = createSlice({
 	name: 'user',
 	initialState: {
-		user_id: '1234',
+		user_id: '904504072',
 		product_id: 0,
 		product_name: '',
 	},

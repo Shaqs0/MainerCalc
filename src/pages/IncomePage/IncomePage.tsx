@@ -1,7 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import styles from './Income.module.css';
 import { Bitcoin, Coins, HandCoins, Zap } from 'lucide-react';
+import axios from 'axios';
+import { PREFIX } from '../../helpers/API';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../store/store';
 
 const formatNumber = (number: number, fractionDigits = 2) => {
 	return number.toLocaleString('ru-RU', {
@@ -14,6 +18,47 @@ export function IncomePage() {
 	const location = useLocation();
 	const navigate = useNavigate();
 	const incomeData = location.state?.incomeData;
+
+	const user_id = useSelector((state: RootState) => state.user.user_id);
+	const userId = encodeURIComponent(user_id.toString());
+
+	const [isRequestSent, setIsRequestSent] = useState(false);
+
+	useEffect(() => {
+		if (isRequestSent) return;
+	
+		const requestData = localStorage.getItem('requestData');
+	
+		if (requestData) {
+			const parsedData = JSON.parse(requestData);
+	
+			parsedData.devices.forEach(async (device: any) => {
+				const basketData = {
+					person_id: userId,
+					product_id: device.device_id,
+					product_num: device.device_quantity,
+					product_name: device.product_name || 'Default Name',
+					product_name_full: device.product_name_full || 'Default Full Name',
+				};
+	
+				console.log('Sending to basket:', basketData);
+	
+				try {
+					const response = await axios.post(`${PREFIX}/basket/add-num-product`, basketData, {
+						headers: {
+							'Content-Type': 'application/json',
+						},
+					});
+	
+					console.log('Basket API Response:', response.data);
+				} catch (error) {
+					console.error('Error adding product to basket:', error);
+				}
+			});
+		}
+	
+		setIsRequestSent(true);
+	}, [isRequestSent, userId]);
 
 	const [activeTab, setActiveTab] = useState<'day' | 'week' | 'month'>('day');
 
@@ -44,7 +89,6 @@ export function IncomePage() {
 		return (
 			<div className={styles.detailsContainer}>
 				<div className={styles.details}>
-					{/* Блок с доходом */}
 					<div className={styles.detailItem}>
 						<span><Coins className={styles.coinsIcon}/>Доход:</span>
 						<div className={styles.valueContainer}>
@@ -53,7 +97,6 @@ export function IncomePage() {
 							<span className={styles.rub}>{formatNumber(currentIncome.costPerUsdt || 0)} USDT</span>
 						</div>
 					</div>
-					{/* Блок с расходами на электричество */}
 					<div className={styles.detailItem}>
 						<span><Zap className={styles.zapIcon}/>Затраты на электричество:</span>
 						<div className={styles.valueContainer}>
@@ -62,7 +105,6 @@ export function IncomePage() {
 							<span className={styles.rub}>{formatNumber(currentCost.costPerUsdt || 0)} USDT</span>
 						</div>
 					</div>
-					{/* Блок с прибылью */}
 					<div className={styles.detailItem}>
 						<span><HandCoins className={styles.handCoinsIcon}/>Прибыль:</span>
 						<div className={styles.valueContainer}>
@@ -72,13 +114,17 @@ export function IncomePage() {
 						</div>
 					</div>
 				</div>
-				{/* Отображение цены биткоина */}
 				<div className={styles.footer}>
 					<span><Bitcoin className={styles.bitcoinIcon}/>Цена биткоина:</span>
 					<span>{formatNumber(incomeData.curs_costPerBitcoinRUB || 0)} RUB</span>
 				</div>
 			</div>
 		);
+	};
+
+	const handleOrderButtonClick = () => {
+		localStorage.removeItem('requestData');
+		navigate('/cart');
 	};
 
 	return (
@@ -98,25 +144,25 @@ export function IncomePage() {
 						className={`${styles.tabButton} ${activeTab === 'day' ? styles.active : ''}`}
 						onClick={() => setActiveTab('day')}
 					>
-            День
+						День
 					</button>
 					<button
 						className={`${styles.tabButton} ${activeTab === 'week' ? styles.active : ''}`}
 						onClick={() => setActiveTab('week')}
 					>
-            Неделя
+						Неделя
 					</button>
 					<button
 						className={`${styles.tabButton} ${activeTab === 'month' ? styles.active : ''}`}
 						onClick={() => setActiveTab('month')}
 					>
-            Месяц
+						Месяц
 					</button>
 				</div>
 				{incomeData ? renderContent() : <p>Загрузка данных...</p>}
 			</div>
-			<button className={styles.orderButton} onClick={() => navigate('/cart')}>
-        ЗАКАЗАТЬ ASIC-МАЙНЕРЫ
+			<button className={styles.orderButton} onClick={handleOrderButtonClick}>
+				ЗАКАЗАТЬ ASIC-МАЙНЕРЫ
 			</button>
 		</div>
 	);

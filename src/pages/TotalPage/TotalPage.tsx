@@ -30,6 +30,8 @@ export function TotalPage() {
 	const navigate = useNavigate();
 	const location = useLocation();
 	const electricityCost = useSelector((state: RootState) => state.electricity.electricityCost);
+	const userId = useSelector((state: RootState) => state.user.user_id);
+	const user_id = encodeURIComponent(userId.toString());
 
 	const [devices, setDevices] = useState<Device[]>(() => location.state?.devices || []);
 	const [loading, setLoading] = useState<boolean>(false);
@@ -72,25 +74,30 @@ export function TotalPage() {
 					device_hashrate: device.model.hashrate
 				}))
 			};
-
+	
 			console.log('Request Data:', requestData);
-    
+	
+			// Сохранение данных в localStorage
+			localStorage.setItem('requestData', JSON.stringify(requestData));
+	
 			const response = await axios.post(`${PREFIX}/calculate/bitcoin`, requestData, {
 				headers: {
 					'Content-Type': 'application/json',
 				}
 			});
-    
+	
 			console.log('API Response:', response.data);
-  
+	
+			// Навигация к странице доходов с данными от API
 			navigate('/income', { state: { incomeData: response.data } });
-			console.log(requestData);
+			
 		} catch (error) {
 			console.error('Error sending data:', error);
 		} finally {
 			setLoading(false); 
 		}
 	};
+	
 
 	const handleQuantityChange = (device: Device, amount: number) => {
 		setDevices(prevDevices => {

@@ -22,6 +22,7 @@ export function IncomePage() {
 	const user_id = useSelector((state: RootState) => state.user.user_id);
 	const userId = encodeURIComponent(user_id.toString());
 
+
 	const [isRequestSent, setIsRequestSent] = useState(false);
 
 	useEffect(() => {
@@ -41,6 +42,7 @@ export function IncomePage() {
 					product_name_full: device.product_name_full || 'Default Full Name',
 				};
 	
+
 				console.log('Sending to basket:', basketData);
 	
 				try {
@@ -59,6 +61,8 @@ export function IncomePage() {
 	
 		setIsRequestSent(true);
 	}, [isRequestSent, userId]);
+
+	
 
 	const [activeTab, setActiveTab] = useState<'day' | 'week' | 'month'>('day');
 
@@ -124,6 +128,7 @@ export function IncomePage() {
 
 	const handleOrderButtonClick = () => {
 		localStorage.removeItem('requestData');
+		
 		navigate('/cart');
 	};
 
@@ -144,25 +149,25 @@ export function IncomePage() {
 						className={`${styles.tabButton} ${activeTab === 'day' ? styles.active : ''}`}
 						onClick={() => setActiveTab('day')}
 					>
-						День
+            День
 					</button>
 					<button
 						className={`${styles.tabButton} ${activeTab === 'week' ? styles.active : ''}`}
 						onClick={() => setActiveTab('week')}
 					>
-						Неделя
+            Неделя
 					</button>
 					<button
 						className={`${styles.tabButton} ${activeTab === 'month' ? styles.active : ''}`}
 						onClick={() => setActiveTab('month')}
 					>
-						Месяц
+            Месяц
 					</button>
 				</div>
 				{incomeData ? renderContent() : <p>Загрузка данных...</p>}
 			</div>
 			<button className={styles.orderButton} onClick={handleOrderButtonClick}>
-				ЗАКАЗАТЬ ASIC-МАЙНЕРЫ
+        ЗАКАЗАТЬ ASIC-МАЙНЕРЫ
 			</button>
 		</div>
 	);

@@ -63,7 +63,7 @@ export function TotalPage() {
 	};
 
 	const handleNextClick = async () => {
-		setLoading(true); 
+		setLoading(true);
 		try {
 			const requestData = {
 				price_of_electricity: parseFloat(electricityCost),
@@ -77,7 +77,6 @@ export function TotalPage() {
 	
 			console.log('Request Data:', requestData);
 	
-			// Сохранение данных в localStorage
 			localStorage.setItem('requestData', JSON.stringify(requestData));
 	
 			const response = await axios.post(`${PREFIX}/calculate/bitcoin`, requestData, {
@@ -88,15 +87,17 @@ export function TotalPage() {
 	
 			console.log('API Response:', response.data);
 	
-			// Навигация к странице доходов с данными от API
 			navigate('/income', { state: { incomeData: response.data } });
+	
+			setDevices([]);
 			
 		} catch (error) {
 			console.error('Error sending data:', error);
 		} finally {
-			setLoading(false); 
+			setLoading(false);
 		}
 	};
+	
 	
 
 	const handleQuantityChange = (device: Device, amount: number) => {

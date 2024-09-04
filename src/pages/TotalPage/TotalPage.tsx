@@ -166,11 +166,11 @@ export function TotalPage() {
 				))}
 
 				<button className={styles.addDeviceButton} onClick={handleAddDeviceClick}>
-                    + Add device
+                    + Добавить устройство
 				</button>
 
 				<div className={styles.electricityCost}>
-					<p>Electricity cost:</p>
+					<p>Стоимость электричества:</p>
 					<input
 						type="text"
 						value={electricityCost}
@@ -188,7 +188,7 @@ export function TotalPage() {
 			) : (
 				<div className={styles.bottomButtonWrapper}>
 					<Button className={styles.nextButton} onClick={handleNextClick} appearence="next">
-                        NEXT
+                        Далее
 					</Button>
 				</div>
 			)}

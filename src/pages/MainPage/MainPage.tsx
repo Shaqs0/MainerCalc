@@ -28,7 +28,7 @@ export function MainPage() {
 				</Button>
         
 				<div className={styles.input}>
-					<label className={styles.inputLabel}>Electricity cost:</label>
+					<label className={styles.inputLabel}>Стоимость электричества:</label>
 					<Input
 						appearence="none_radius"
 						placeholder='RUB/kWh'

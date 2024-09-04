@@ -23,22 +23,22 @@ export function DeliveryPage() {
 	return (
 		<div className={styles.container}>
 			<div className={styles.section}>
-				<h2 className={styles.title}>YOUR CONTACT DETAILS</h2>
+				<h2 className={styles.title}>Ваши данные</h2>
 				<div className={styles.inputGroup}>
-					<label className={styles.label}>Full Name</label>
+					<label className={styles.label}>ФИО</label>
 					<input
 						type="text"
-						placeholder="Full name, last name and middle name"
+						placeholder="Имя Фамилия Отчество"
 						className={styles.input}
 						value={fullName}
 						onChange={(e) => setFullName(e.target.value)}
 					/>
 				</div>
 				<div className={styles.inputGroup}>
-					<label className={styles.label}>Phone</label>
+					<label className={styles.label}>Телефон</label>
 					<input
 						type="text"
-						placeholder="Phone"
+						placeholder="Телефон"
 						className={styles.input}
 						value={phone}
 						onChange={(e) => setPhone(e.target.value)}
@@ -47,12 +47,12 @@ export function DeliveryPage() {
 			</div>
 
 			<div className={styles.section}>
-				<h2 className={styles.title}>SHIPPING ADDRESS</h2>
+				<h2 className={styles.title}>Адрес доставки</h2>
 				<div className={styles.inputGroup}>
-					<label className={styles.label}>Address</label>
+					<label className={styles.label}>Адрес</label>
 					<input
 						type="text"
-						placeholder="Shipping address"
+						placeholder="Адрес доставки"
 						className={styles.input}
 						value={address}
 						onChange={(e) => setAddress(e.target.value)}
@@ -61,16 +61,16 @@ export function DeliveryPage() {
 			</div>
 
 			<div className={styles.section}>
-				<h2 className={styles.title}>ORDER COMMENT</h2>
+				<h2 className={styles.title}>Комментарий для заказа</h2>
 				<textarea
-					placeholder="Enter a comment"
+					placeholder="Введите комментарий"
 					className={styles.textarea}
 					value={comment}
 					onChange={(e) => setComment(e.target.value)}
 				></textarea>
 			</div>
 
-			<button className={styles.nextButton} onClick={handleNext}>NEXT</button>
+			<button className={styles.nextButton} onClick={handleNext}>Далее</button>
 		</div>
 	);
 }

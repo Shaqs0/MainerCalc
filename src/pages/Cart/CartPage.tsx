@@ -47,7 +47,7 @@ export function CartPage() {
 			console.log('Error fetching data:', error);
 		} finally {
 			setLoading(false);
-			setHasLoaded(true); // Mark the initial load as complete
+			setHasLoaded(true); 
 		}
 	};
 
@@ -162,7 +162,7 @@ export function CartPage() {
 				<Spinner /> 
 			) : (
 				<>
-					<h2>Order</h2>
+					<h2>Заказ</h2>
 					{cartItems.length > 0 ? (
 						<div className={styles.order}>
 							<div className={styles.orderDetails}>
@@ -179,7 +179,7 @@ export function CartPage() {
 												{prices[item.product_id]?.priceUsdt || 'Loading...'} USDT
 											</p>
 											<p>
-                                                Count: <span className={styles.highlight}>{item.product_num >= 1 ? item.product_num : 1}</span>
+                                                Количество: <span className={styles.highlight}>{item.product_num >= 1 ? item.product_num : 1}</span>
 											</p>
 										</div>
 										<div className={styles.quantityButtons}>
@@ -197,7 +197,7 @@ export function CartPage() {
 								))}
 							</div>
 							<div className={styles.total}>
-								<span>Total:</span>
+								<span>Всего:</span>
 								<div className={styles.total_values}>
 									<span>{totalPriceUsdt.toFixed(2)} USDT</span>
 									<span>{totalPriceRub.toFixed(2)} RUB</span>

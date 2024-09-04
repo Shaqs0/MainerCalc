@@ -18,16 +18,16 @@ export function PaymentPage() {
 			localStorage.setItem('paymentData', JSON.stringify(paymentData));
 			navigate('/shipping');
 		} else {
-			alert('Please select a payment method');
+			alert('Пожалуйста, выберите метод оплаты');
 		}
 	};
 
 	return (
 		<div className={styles.container}>
 			<div className={styles.paymentMethodBox}>
-				<div className={styles.paymentMethodTitle}>PAYMENT METHOD</div>
+				<div className={styles.paymentMethodTitle}>Метод оплаты</div>
 				<div className={styles.paymentMethodOption}>
-					<label htmlFor="usdtSelf">USDT (pay by myself)</label>
+					<label htmlFor="usdtSelf">USDT (оплатить самостоятельно)</label>
 					<input
 						type="radio"
 						id="usdtSelf"
@@ -38,7 +38,7 @@ export function PaymentPage() {
 					/>
 				</div>
 				<div className={styles.paymentMethodOption}>
-					<label htmlFor="usdtManager">USDT (pay with the manager)</label>
+					<label htmlFor="usdtManager">USDT (оплата с менеджером)</label>
 					<input
 						type="radio"
 						id="usdtManager"
@@ -49,7 +49,7 @@ export function PaymentPage() {
 					/>
 				</div>
 				<div className={styles.paymentMethodOption}>
-					<label htmlFor="cashlessVat">Cashless payment with VAT</label>
+					<label htmlFor="cashlessVat">Безналичный расчёт с НДС</label>
 					<input
 						type="radio"
 						id="cashlessVat"
@@ -60,7 +60,7 @@ export function PaymentPage() {
 					/>
 				</div>
 				<div className={styles.paymentMethodOption}>
-					<label htmlFor="cardTransfer">Transfer from card to card</label>
+					<label htmlFor="cardTransfer">На карту</label>
 					<input
 						type="radio"
 						id="cardTransfer"
@@ -71,7 +71,7 @@ export function PaymentPage() {
 					/>
 				</div>
 				<div className={styles.paymentMethodOption}>
-					<label htmlFor="cash">Cash</label>
+					<label htmlFor="cash">Наличными</label>
 					<input
 						type="radio"
 						id="cash"
@@ -82,7 +82,7 @@ export function PaymentPage() {
 					/>
 				</div>
 				<button className={styles.nextButton} onClick={handleNextClick}>
-                    NEXT
+                    Далее
 				</button>
 			</div>
 		</div>

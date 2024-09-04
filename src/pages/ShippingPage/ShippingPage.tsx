@@ -14,14 +14,14 @@ export function ShippingPage() {
 			localStorage.setItem('shippingData', JSON.stringify(shippingData));
 			navigate('/contact');
 		} else {
-			alert('Please select a delivery method');
+			alert('Пожалуйста, выберите метод доставки');
 		}
 	};
 
 	return (
 		<div className={styles.container}>
 			<div className={styles.deliveryMethod}>
-				<h2 className={styles.title}>DELIVERY METHOD</h2>
+				<h2 className={styles.title}>Метод доставки</h2>
 
 				<div className={styles.option}>
 					<input
@@ -33,7 +33,7 @@ export function ShippingPage() {
 					/>
 					<label htmlFor="pickup" className={styles.optionLabel}>
 						<div className={styles.optionText}>
-							Pickup from the office in Moscow
+							Самовывоз из офиса в Москве
 							<br />
 							<span className={styles.subText}>Polikarpova street, 27c3 (10:00-21:00)</span>
 						</div>
@@ -49,13 +49,13 @@ export function ShippingPage() {
 						onChange={() => setDeliveryMethod('delivery')}
 					/>
 					<label htmlFor="delivery" className={styles.optionLabel}>
-						<div className={styles.optionText}>Delivery</div>
+						<div className={styles.optionText}>Доставка</div>
 					</label>
 				</div>
 			</div>
 
-			<button className={styles.nextButton} onClick={handleNextClick}>
-				NEXT
+			<button  className={styles.nextButton} onClick={handleNextClick}>
+				Далее
 			</button>
 		</div>
 	);

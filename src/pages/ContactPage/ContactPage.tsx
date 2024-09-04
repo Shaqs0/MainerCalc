@@ -50,8 +50,7 @@ export function ContactPage() {
 			});
 
 			if (response.status === 200) {
-				console.log('Order successfully sent!');
-				alert('Order successfully sent!\n' + (response.data.message || ''));
+				alert('Заявка успешно отправлена!');
 			}
 		} catch (error) {
 			console.log('Error sending order:', error);
@@ -61,22 +60,22 @@ export function ContactPage() {
 	return (
 		<div className={styles.container}>
 			<div className={styles.contactBox}>
-				<div className={styles.contactTitle}>Your Contact Details</div>
+				<div className={styles.contactTitle}>Ваши контактные данные</div>
 				<input
 					type="text"
-					placeholder="Full name, last name and middle name"
+					placeholder="Имя Фамилия Отчество"
 					className={styles.inputField}
 					value={fullName}
 					onChange={(e) => setFullName(e.target.value)}
 				/>
 				<input
 					type="text"
-					placeholder="Phone"
+					placeholder="Телефон"
 					className={styles.inputField}
 					value={phone}
 					onChange={(e) => setPhone(e.target.value)}
 				/>
-				<button className={styles.nextButton} onClick={handleNext}>Next</button>
+				<button className={styles.nextButton} onClick={handleNext}>Отправить заявку</button>
 			</div>
 		</div>
 	);

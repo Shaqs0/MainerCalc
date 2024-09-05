@@ -1,8 +1,13 @@
 import { useState } from 'react';
 import styles from './ShopDeviceCard.module.css';
 import { Button } from '../../ui';
+import { useSelector } from 'react-redux';
+import { RootState } from '../../../store/store';
+import axios from 'axios';
+import { PREFIX } from '../../../helpers/API';
 
 interface ShopDeviceCardProps {
+  product_id?: number;
   imageSrc: string;
   title: string;
   hashrate: string;
@@ -13,6 +18,7 @@ interface ShopDeviceCardProps {
   productNew?: boolean;
 }
 export function ShopDeviceCard({
+	product_id,
 	imageSrc,
 	title,
 	hashrate,
@@ -22,7 +28,26 @@ export function ShopDeviceCard({
 	onRemoveFromCart,
 	productNew,
 }: ShopDeviceCardProps) {
+	const userId = useSelector((state: RootState) => state.user.user_id);
+	const user_id = encodeURIComponent(userId.toString());
 	const [quantity, setQuantity] = useState(0);
+
+
+	const updateQuantity = async () => {
+		try {
+			const response = await axios.post(`${PREFIX}/basket/product-subtract`, {
+				person_id: user_id,
+				product_id: product_id,
+			});
+
+			if (response.status === 200) {
+				console.log('subtract');
+			}
+		} catch (error) {
+			console.log(`Error updating quantity: ${error}`);
+		}
+	};
+
 
 	const handleAdd = () => {
 		setQuantity((prevQuantity) => prevQuantity + 1);
@@ -30,10 +55,10 @@ export function ShopDeviceCard({
 	};
 
 	const handleRemove = () => {
-		if (quantity > 0) {
-			setQuantity((prevQuantity) => prevQuantity - 1);
-			onRemoveFromCart();
-		}
+		setQuantity((prevQuantity) => prevQuantity - 1);
+		updateQuantity();
+		onRemoveFromCart();
+
 	};
 
 	return (

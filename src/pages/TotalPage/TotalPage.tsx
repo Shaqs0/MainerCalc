@@ -30,9 +30,6 @@ export function TotalPage() {
 	const navigate = useNavigate();
 	const location = useLocation();
 	const electricityCost = useSelector((state: RootState) => state.electricity.electricityCost);
-	const userId = useSelector((state: RootState) => state.user.user_id);
-	const user_id = encodeURIComponent(userId.toString());
-
 	const [devices, setDevices] = useState<Device[]>(() => location.state?.devices || []);
 	const [loading, setLoading] = useState<boolean>(false);
 
@@ -139,7 +136,7 @@ export function TotalPage() {
 						/>
 						<div className={styles.deviceInfo}>
 							<p className={styles.deviceName}>{device.model?.name || 'Device Name'}</p>
-							<p className={styles.deviceHashrate}>Hashrate: {device.model?.hashrate || '0'}</p>
+							<p className={styles.deviceHashrate}>Хэшрейт: {device.model?.hashrate || '0'}</p>
 						</div>
 						<div className={styles.quantityControls}>
 							<button

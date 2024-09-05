@@ -109,43 +109,73 @@ export function ShopPage() {
 
 	}, [images, dispatch, user_id]);
 
-	const handleRemoveFromCart = (model: any) => {
+	const handleRemoveFromCart = useCallback((model: any) => {
 		setCart((prevCart) => {
-			const existingProduct = prevCart.find((item) => item.product_id === model.product_id);
-
-			if (existingProduct && existingProduct.quantity > 1) {
-				const updatedCart = prevCart.map((item) =>
-					item.product_id === model.product_id
-						? { ...item, quantity: item.quantity - 1 }
-						: item
-				);
-
-				const updatedItem = updatedCart.find(item => item.product_id === model.product_id);
-				const productData = {
-					person_id: user_id,
-					product_id: updatedItem.id,
-					product_num: updatedItem.quantity,
-					product_name: updatedItem.name,
-					product_name_full: `${updatedItem.name} Full`,
-				};
-
-				axios.post(`${PREFIX}/basket/add-product`, productData, {
-					headers: {
-						'Content-Type': 'application/json',
-					},
-				}).catch(error => {
-					console.error('Error updating product quantity:', error);
-				});
-
-				console.log(`Product ${updatedItem.id} quantity decreased to ${updatedItem.quantity}`);
-				return updatedCart;
-			} else {
-				const updatedCart = prevCart.filter((item) => item.product_id !== model.product_id);
-				console.log(`Removed product ${model.product_id} from cart`);
+			const existingItemIndex = prevCart.findIndex(item => item.product_id === model.id);
+	
+			if (existingItemIndex > -1) {
+				const updatedCart = prevCart.map((item, index) => {
+					if (index === existingItemIndex) {
+						const newQuantity = item.quantity - 1;
+						return newQuantity > 0 ? { ...item, quantity: newQuantity } : null;
+					}
+					return item;
+				}).filter(item => item !== null);
+	
+				const updatedItem = updatedCart.find(item => item?.product_id === model.id);
+				const updatedQuantity = updatedItem?.quantity || 0;
+	
+				
+				if (updatedQuantity > 0) {
+					const productData = {
+						person_id: user_id,
+						product_id: updatedItem.product_id,
+						product_num: updatedQuantity,
+						product_name: updatedItem.name,
+						product_name_full: `${updatedItem.name} Full`,
+					};
+	
+					axios.post(`${PREFIX}/basket/add-product`, productData, {
+						headers: {
+							'Content-Type': 'application/json',
+						},
+					}).then(() => {
+						console.log(`Product ${updatedItem.product_id} quantity updated to ${updatedQuantity}`);
+					}).catch(error => {
+						console.error('Error updating product in cart:', error);
+					});
+				} else {
+					
+					axios.post(`${PREFIX}/basket/remove-product`, {
+						person_id: user_id,
+						product_id: model.id,
+					}, {
+						headers: {
+							'Content-Type': 'application/json',
+						},
+					}).then(() => {
+						console.log(`Product ${model.id} removed from cart`);
+					}).catch(error => {
+						console.error('Error removing product from cart:', error);
+					});
+				}
+	
+				
 				return updatedCart;
 			}
+	
+			return prevCart;
 		});
-	};
+	
+		dispatch(setProductId(model.id));
+		dispatch(setProductName(model.name));
+		console.log(`Removed or updated product ${model.id} from cart`);
+	
+	}, [dispatch, user_id]);
+	
+	
+	
+	
 
 	const handleOrderClick = async () => {
 		try {
@@ -186,6 +216,7 @@ export function ShopPage() {
 					<ShopDeviceCard
 						key={index}
 						imageSrc={images.find(img => img.modelId === model.id)?.imageUrl || '/path/to/default-image.jpg'}
+						product_id={model.id}
 						title={model.name}
 						hashrate={`${model.hashrate}`}
 						priceRUB={`${model.priceRUB}`}

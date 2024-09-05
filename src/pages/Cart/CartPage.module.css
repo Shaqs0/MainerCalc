@@ -100,7 +100,7 @@
 	font-weight: bold;
 	padding-top: 10px;
 	border-top: 1px solid #444;
-	margin-top: auto; /* Pushes it to the bottom */
+	margin-top: auto; 
 }
 
 .total_values {
@@ -118,7 +118,7 @@
 }
 
 .optionButton {
-	background-color: var(--button-and-input);
+	background-color: #2511A8; 
 	color: white;
 	border: none;
 	padding: 15px;
@@ -131,14 +131,6 @@
 }
 
 
-.cancelButton {
-	background-color: transparent;
-	color: #7d8696;
-	border: none;
-	cursor: pointer;
-	font-size: 16px;
-	margin-right: 10%;
-}
 
 .checkoutActions {
 	display: flex;

@@ -43,7 +43,7 @@
 }
 
 .newBadge {
-  background-color: red;
+  background-color: #2511A8; 
   color: white;
   padding: 5px 10px;
   border-radius: 5px;
@@ -55,13 +55,14 @@
 }
 
 .hashrate {
+  margin-bottom: -1vh;
   font-size: 14px;
   color: #a0a0a0;
 }
 
 .price {
   font-size: 16px;
-  color: #ffa500;
+  color: white;
   margin-top: 8px;
 }
 
@@ -78,7 +79,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #ffa500;
+  background-color: #2511A8; 
   color: #ffffff;
   padding: 8px 16px;
   border-radius: 4px;
@@ -92,7 +93,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background-color: #ffa500;
+  background-color: #2511A8; 
   color: #ffffff;
   border-radius: 12px;
   height: 5vh;
@@ -110,7 +111,7 @@
 }
 
 .quantity {
-  margin: 0 12px;
+  margin: 0px 12px;
   font-size: 16px;
   color: #ffffff;
 }

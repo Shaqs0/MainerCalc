@@ -18,49 +18,44 @@ export function IncomePage() {
 	const location = useLocation();
 	const navigate = useNavigate();
 	const incomeData = location.state?.incomeData;
+	const devices = location.state?.devices; 
 
 	const user_id = useSelector((state: RootState) => state.user.user_id);
 	const userId = encodeURIComponent(user_id.toString());
-
 
 	const [isRequestSent, setIsRequestSent] = useState(false);
 
 	useEffect(() => {
 		if (isRequestSent) return;
-	
-		const requestData = localStorage.getItem('requestData');
-	
-		if (requestData) {
-			const parsedData = JSON.parse(requestData);
-	
-			parsedData.devices.forEach(async (device: any) => {
+
+		if (devices) {  
+			devices.forEach(async (device: any) => {
 				const basketData = {
 					person_id: userId,
 					product_id: device.device_id,
 					product_num: device.device_quantity,
-					product_name: device.product_name || 'Default Name',
+					product_name: device.device_name || 'Default Name', 
 					product_name_full: device.product_name_full || 'Default Full Name',
 				};
-	
 
 				console.log('Sending to basket:', basketData);
-	
+
 				try {
 					const response = await axios.post(`${PREFIX}/basket/add-num-product`, basketData, {
 						headers: {
 							'Content-Type': 'application/json',
 						},
 					});
-	
+
 					console.log('Basket API Response:', response.data);
 				} catch (error) {
 					console.error('Error adding product to basket:', error);
 				}
 			});
 		}
-	
+
 		setIsRequestSent(true);
-	}, [isRequestSent, userId]);
+	}, [isRequestSent, userId, devices]);
 
 	
 

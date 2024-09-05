@@ -67,8 +67,9 @@ export function TotalPage() {
 				devices: devices.map(device => ({
 					device_id: device.model.id,
 					device_quantity: device.quantity,
+					device_name: device.model.name,  // Include the device name here
 					device_energy: device.model.device_energy || device.model.energy_consumption || 0,
-					device_hashrate: device.model.hashrate
+					device_hashrate: device.model.hashrate,
 				}))
 			};
 	
@@ -84,7 +85,7 @@ export function TotalPage() {
 	
 			console.log('API Response:', response.data);
 	
-			navigate('/income', { state: { incomeData: response.data } });
+			navigate('/income', { state: { incomeData: response.data, devices: requestData.devices } }); // Pass the devices array to IncomePage
 	
 			setDevices([]);
 			
@@ -94,6 +95,7 @@ export function TotalPage() {
 			setLoading(false);
 		}
 	};
+	
 	
 	
 

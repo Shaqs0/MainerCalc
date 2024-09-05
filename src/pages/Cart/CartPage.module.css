@@ -15,7 +15,7 @@
 .cartContainer h2 {
   color: white;
   width: 90%;
-  margin-bottom: -0.2vh;
+  margin-bottom: 10px; 
   border-bottom: 2px solid #444;
 }
 
@@ -27,8 +27,8 @@
 	color: white;
 	display: flex;
 	flex-direction: column;
-	justify-content: space-between;
-	height: 100vh;
+	justify-content: flex-start; 
+	flex: 1; 
 }
 
 .orderDetails {
@@ -100,6 +100,7 @@
 	font-weight: bold;
 	padding-top: 10px;
 	border-top: 1px solid #444;
+	margin-top: auto; /* Pushes it to the bottom */
 }
 
 .total_values {
@@ -126,7 +127,9 @@
 	text-align: center;
 	font-size: 16px;
 	cursor: pointer;
+	text-decoration: none; 
 }
+
 
 .cancelButton {
 	background-color: transparent;
@@ -141,32 +144,6 @@
 	display: flex;
 	flex-direction: row;
 	justify-content: flex-end;
-	margin-top: auto;
-	text-decoration: none;
 	margin-top: 4vh;
-}
-
-.checkoutButton {
-	background-color: #5a6376;
-	color: white;
-	border: none;
-	padding: 15px 20px;
-	border-radius: 5px;
-	cursor: not-allowed;
-	font-size: 16px;
 	text-decoration: none;
 }
-
-.checkoutOptions {
-	display: flex;
-	flex-direction: column;
-  }
-  
-  .checkoutButton a,
-  .checkoutButton button {
-	text-decoration: none;
-	flex: 1;
-	margin: 5px 0;
-  }
-  
-  

@@ -90,7 +90,7 @@ export function IncomePage() {
 						<span><Coins className={styles.coinsIcon}/>Доход:</span>
 						<div className={styles.valueContainer}>
 							<span className={styles.btc}>{formatNumber(currentIncome.costPerBitcoin || 0, 8)} BTC</span>
-							<span className={styles.rub}>{formatNumber(currentIncome.costPerRub || 0)} Руб</span>
+							<span className={styles.rub}>{formatNumber(currentIncome.costPerRub || 0)} RUB</span>
 							<span className={styles.rub}>{formatNumber(currentIncome.costPerUsdt || 0)} USDT</span>
 						</div>
 					</div>
@@ -98,7 +98,7 @@ export function IncomePage() {
 						<span><Zap className={styles.zapIcon}/>Затраты на электричество:</span>
 						<div className={styles.valueContainer}>
 							<span className={styles.btc}>{formatNumber(currentCost.costPerBitcoin || 0, 8)} BTC</span>
-							<span className={styles.rub}>{formatNumber(currentCost.costPerRub || 0)} Руб</span>
+							<span className={styles.rub}>{formatNumber(currentCost.costPerRub || 0)} RUB</span>
 							<span className={styles.rub}>{formatNumber(currentCost.costPerUsdt || 0)} USDT</span>
 						</div>
 					</div>
@@ -106,14 +106,17 @@ export function IncomePage() {
 						<span><HandCoins className={styles.handCoinsIcon}/>Прибыль:</span>
 						<div className={styles.valueContainer}>
 							<span className={styles.btc}>{formatNumber(currentProfit.costPerBitcoin || 0, 8)} BTC</span>
-							<span className={styles.rub}>{formatNumber(currentProfit.costPerRub || 0)} Руб</span>
+							<span className={styles.rub}>{formatNumber(currentProfit.costPerRub || 0)} RUB</span>
 							<span className={styles.rub}>{formatNumber(currentProfit.costPerUsdt || 0)} USDT</span>
 						</div>
 					</div>
 				</div>
 				<div className={styles.footer}>
 					<span><Bitcoin className={styles.bitcoinIcon}/>Цена биткоина:</span>
-					<span>{formatNumber(incomeData.curs_costPerBitcoinRUB || 0)} Руб</span>
+					<div className={styles.cost}>
+						<span>{formatNumber(incomeData.curs_costPerBitcoinRUB || 0)} RUB</span>
+						<span>{formatNumber(incomeData.curs_costPerBitcoinBTC || 0)} USD</span>
+					</div>
 				</div>
 			</div>
 		);
@@ -133,7 +136,7 @@ export function IncomePage() {
 						<span className={styles.positive}>
 							{formatNumber(incomeData?.profit?.[activeTab]?.costPerRub || 0)}
 						</span>
-						<span> Руб/{activeTab === 'day' ? 'день' : activeTab === 'week' ? 'неделя' : 'месяц'}</span>
+						<span> РУБ/{activeTab === 'day' ? 'день' : activeTab === 'week' ? 'неделя' : 'месяц'}</span>
 					</div>
 				</div>
 				<div className={styles.tabMenu}>

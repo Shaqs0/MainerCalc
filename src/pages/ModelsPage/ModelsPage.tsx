@@ -89,7 +89,6 @@ export function ModelsPage() {
 							imageSrc={model.imageUrl || '/path/to/default-image.jpg'}
 							title={model.name}
 							description={model.hashrate} 
-							extraction={model.extraction}
 							onClick={() => handleModelClick(model)}
 						/>
 					</div>

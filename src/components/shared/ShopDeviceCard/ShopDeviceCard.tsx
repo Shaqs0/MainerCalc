@@ -70,8 +70,8 @@ export function ShopDeviceCard({
 					{productNew && <span className={styles.newBadge}>NEW</span>}
 				</div>
 				<span className={styles.hashrate}>{hashrate}</span>
-				<span className={styles.price}>Цена (RUB): {priceRUB}</span>
-				<span className={styles.price}>Цена (USDT): {priceUSDT}</span>
+				<span className={styles.price}>Цена (₽): {priceRUB}</span>
+				<span className={styles.price}>Цена ($): {priceUSDT}</span>
 			</div>
 			<div className={styles.actions}>
 				{quantity > 0 ? (

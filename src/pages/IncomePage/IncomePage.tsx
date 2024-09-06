@@ -115,7 +115,7 @@ export function IncomePage() {
 				</div>
 				<div className={styles.footer}>
 					<span><Bitcoin className={styles.bitcoinIcon}/>Цена биткоина:</span>
-					<span>{formatNumber(incomeData.curs_costPerBitcoinRUB || 0)} RUB</span>
+					<span>{formatNumber(incomeData.curs_costPerBitcoinRUB || 0)} Руб</span>
 				</div>
 			</div>
 		);

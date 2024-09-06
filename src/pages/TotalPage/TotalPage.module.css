@@ -55,17 +55,21 @@
 }
 
 .quantityButton, .deleteButton {
-  background-color: #1E1E1E;
+  background-color: #2511A8; 
   border: none;
   color: white;
-  padding: 4px 8px;
+  padding: 6px 10px;
   margin: 0 4px;
   border-radius: 3px;
   cursor: pointer;
 }
 
+.quantityButton {
+  border-radius: 12px;
+}
+
 .quantityButton:hover, .deleteButton:hover {
-  background-color: #2E2E2E;
+  background-color: #2310a1; 
 }
 
 .quantity {

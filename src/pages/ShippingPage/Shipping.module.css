@@ -31,7 +31,7 @@
 .radio {
 	transform: scale(1.5);
 	margin-right: 10px;    
-	accent-color: #3ba55c;
+	accent-color: #2511A8; 
 }
 
 .optionText {
@@ -58,5 +58,6 @@
 .optionLabel {
 	display: flex;
 	align-items: center;
+
 	width: 100%;
 }

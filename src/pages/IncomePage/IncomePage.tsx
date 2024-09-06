@@ -57,8 +57,6 @@ export function IncomePage() {
 		setIsRequestSent(true);
 	}, [isRequestSent, userId, devices]);
 
-	
-
 	const [activeTab, setActiveTab] = useState<'day' | 'week' | 'month'>('day');
 
 	const renderContent = () => {
@@ -92,7 +90,7 @@ export function IncomePage() {
 						<span><Coins className={styles.coinsIcon}/>Доход:</span>
 						<div className={styles.valueContainer}>
 							<span className={styles.btc}>{formatNumber(currentIncome.costPerBitcoin || 0, 8)} BTC</span>
-							<span className={styles.rub}>{formatNumber(currentIncome.costPerRub || 0)} RUB</span>
+							<span className={styles.rub}>{formatNumber(currentIncome.costPerRub || 0)} Руб</span>
 							<span className={styles.rub}>{formatNumber(currentIncome.costPerUsdt || 0)} USDT</span>
 						</div>
 					</div>
@@ -100,7 +98,7 @@ export function IncomePage() {
 						<span><Zap className={styles.zapIcon}/>Затраты на электричество:</span>
 						<div className={styles.valueContainer}>
 							<span className={styles.btc}>{formatNumber(currentCost.costPerBitcoin || 0, 8)} BTC</span>
-							<span className={styles.rub}>{formatNumber(currentCost.costPerRub || 0)} RUB</span>
+							<span className={styles.rub}>{formatNumber(currentCost.costPerRub || 0)} Руб</span>
 							<span className={styles.rub}>{formatNumber(currentCost.costPerUsdt || 0)} USDT</span>
 						</div>
 					</div>
@@ -108,7 +106,7 @@ export function IncomePage() {
 						<span><HandCoins className={styles.handCoinsIcon}/>Прибыль:</span>
 						<div className={styles.valueContainer}>
 							<span className={styles.btc}>{formatNumber(currentProfit.costPerBitcoin || 0, 8)} BTC</span>
-							<span className={styles.rub}>{formatNumber(currentProfit.costPerRub || 0)} RUB</span>
+							<span className={styles.rub}>{formatNumber(currentProfit.costPerRub || 0)} Руб</span>
 							<span className={styles.rub}>{formatNumber(currentProfit.costPerUsdt || 0)} USDT</span>
 						</div>
 					</div>
@@ -123,7 +121,6 @@ export function IncomePage() {
 
 	const handleOrderButtonClick = () => {
 		localStorage.removeItem('requestData');
-		
 		navigate('/cart');
 	};
 
@@ -136,7 +133,7 @@ export function IncomePage() {
 						<span className={styles.positive}>
 							{formatNumber(incomeData?.profit?.[activeTab]?.costPerRub || 0)}
 						</span>
-						<span> RUB/{activeTab}</span>
+						<span> Руб/{activeTab === 'day' ? 'день' : activeTab === 'week' ? 'неделя' : 'месяц'}</span>
 					</div>
 				</div>
 				<div className={styles.tabMenu}>
@@ -144,25 +141,25 @@ export function IncomePage() {
 						className={`${styles.tabButton} ${activeTab === 'day' ? styles.active : ''}`}
 						onClick={() => setActiveTab('day')}
 					>
-            День
+						День
 					</button>
 					<button
 						className={`${styles.tabButton} ${activeTab === 'week' ? styles.active : ''}`}
 						onClick={() => setActiveTab('week')}
 					>
-            Неделя
+						Неделя
 					</button>
 					<button
 						className={`${styles.tabButton} ${activeTab === 'month' ? styles.active : ''}`}
 						onClick={() => setActiveTab('month')}
 					>
-            Месяц
+						Месяц
 					</button>
 				</div>
 				{incomeData ? renderContent() : <p>Загрузка данных...</p>}
 			</div>
 			<button className={styles.orderButton} onClick={handleOrderButtonClick}>
-        ЗАКАЗАТЬ ASIC-МАЙНЕРЫ
+				ЗАКАЗАТЬ ASIC-МАЙНЕРЫ
 			</button>
 		</div>
 	);

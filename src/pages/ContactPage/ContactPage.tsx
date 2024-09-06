@@ -6,15 +6,19 @@ import { PREFIX } from '../../helpers/API';
 import { useSelector } from 'react-redux';
 import { RootState } from '../../store/store';
 import { Button } from '../../components/ui';
+import { Spinner } from '../../components/ui/Spinner/Spinner';
+
 
 export function ContactPage() {
 	const [fullName, setFullName] = useState('');
 	const [phone, setPhone] = useState('');
+	const [loading, setLoading] = useState(false);
 	const navigate = useNavigate();
 	const userId = useSelector((state: RootState) => state.user.user_id);
 	const user_id = encodeURIComponent(String(userId));
 
 	const handleNext = async () => {
+		setLoading(true); 
 		const contactData = {
 			fullName: String(fullName),
 			phone: String(phone),
@@ -22,6 +26,8 @@ export function ContactPage() {
 		localStorage.setItem('contactData', JSON.stringify(contactData));
 
 		await sendApplication();
+
+		setLoading(false);
 		navigate('/');
 	};
 
@@ -77,10 +83,11 @@ export function ContactPage() {
 					onChange={(e) => setPhone(e.target.value)}
 				/>
 				<div className={styles.buttonWrapper}>
-					<Button appearence="next" onClick={handleNext}>
-      Далее	
+					<Button appearence="next" onClick={handleNext} disabled={loading}>
+						Далее
 					</Button>
 				</div>
+				{loading && <div className={styles.spinnerWrapper}><Spinner /></div>}
 			</div>
 		</div>
 	);

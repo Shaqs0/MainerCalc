@@ -70,7 +70,7 @@ export function ContactPage() {
 				<div className={styles.contactTitle}>Ваши контактные данные</div>
 				<input
 					type="text"
-					placeholder="Имя Фамилия Отчество"
+					placeholder="Фамилия Имя Отчество"
 					className={styles.inputField}
 					value={fullName}
 					onChange={(e) => setFullName(e.target.value)}

@@ -67,7 +67,7 @@ export function TotalPage() {
 				devices: devices.map(device => ({
 					device_id: device.model.id,
 					device_quantity: device.quantity,
-					device_name: device.model.name,  
+					device_name: device.model.name,
 					device_energy: device.model.device_energy || device.model.energy_consumption || 0,
 					device_hashrate: device.model.hashrate,
 				}))
@@ -88,9 +88,12 @@ export function TotalPage() {
 			navigate('/income', { state: { incomeData: response.data, devices: requestData.devices } }); // Pass the devices array to IncomePage
 	
 			setDevices([]);
-			
 		} catch (error) {
-			console.error('Error sending data:', error);
+			if (axios.isAxiosError(error) && error.response?.status === 400) {
+				alert('Пожалуйста, введите стоимость электричества');
+			} else {
+				console.error('Error sending data:', error);
+			}
 		} finally {
 			setLoading(false);
 		}

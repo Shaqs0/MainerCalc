@@ -33,8 +33,8 @@ export function PaymentPage() {
 						type="radio"
 						id="usdtSelf"
 						name="paymentMethod"
-						value="USDT (pay by myself)"
-						checked={selectedOption === 'USDT (pay by myself)'}
+						value="USDT (оплатить самостоятельно)"
+						checked={selectedOption === 'USDT (оплатить самостоятельно)'}
 						onChange={handleOptionChange}
 					/>
 				</div>
@@ -44,8 +44,8 @@ export function PaymentPage() {
 						type="radio"
 						id="usdtManager"
 						name="paymentMethod"
-						value="USDT (pay with the manager)"
-						checked={selectedOption === 'USDT (pay with the manager)'}
+						value="USDT (оплата с менеджером)"
+						checked={selectedOption === 'USDT (оплата с менеджером)'}
 						onChange={handleOptionChange}
 					/>
 				</div>
@@ -55,8 +55,8 @@ export function PaymentPage() {
 						type="radio"
 						id="cashlessVat"
 						name="paymentMethod"
-						value="Cashless payment with VAT"
-						checked={selectedOption === 'Cashless payment with VAT'}
+						value="Безналичный расчёт с НДС"
+						checked={selectedOption === 'Безналичный расчёт с НДС'}
 						onChange={handleOptionChange}
 					/>
 				</div>
@@ -66,8 +66,8 @@ export function PaymentPage() {
 						type="radio"
 						id="cardTransfer"
 						name="paymentMethod"
-						value="Transfer from card to card"
-						checked={selectedOption === 'Transfer from card to card'}
+						value="На карту"
+						checked={selectedOption === 'На карту'}
 						onChange={handleOptionChange}
 					/>
 				</div>
@@ -77,8 +77,8 @@ export function PaymentPage() {
 						type="radio"
 						id="cash"
 						name="paymentMethod"
-						value="Cash"
-						checked={selectedOption === 'Cash'}
+						value="Наличными"
+						checked={selectedOption === 'Наличными'}
 						onChange={handleOptionChange}
 					/>
 				</div>

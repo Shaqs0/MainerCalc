@@ -124,7 +124,7 @@ export function IncomePage() {
 
 	const handleOrderButtonClick = () => {
 		localStorage.removeItem('requestData');
-		navigate('/front/v1/cart');
+		navigate('/cart');
 	};
 
 	return (

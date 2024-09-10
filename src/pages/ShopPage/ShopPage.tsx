@@ -198,7 +198,7 @@ export function ShopPage() {
 				console.log(`Product ${product.product_id} added to basket`);
 			}
 
-			navigate('/front/v1/cart', { state: { cart: products } });
+			navigate('/cart', { state: { cart: products } });
 		} catch (error) {
 			console.error('Error processing order:', error);
 		}

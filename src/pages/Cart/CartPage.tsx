@@ -153,7 +153,7 @@ export function CartPage() {
 			total_price_rub: totalPriceRub
 		};
 		localStorage.setItem('cartData', JSON.stringify(cartData));
-		navigate('front/v1/payment');
+		navigate('/payment');
 	};
 
 	return (
@@ -204,7 +204,7 @@ export function CartPage() {
 								</div>
 							</div>
 							<div className={styles.checkoutActions}>
-								<Link to='front/v1/payment' className={styles.optionButton} onClick={handleCheckout}>
+								<Link to='/payment' className={styles.optionButton} onClick={handleCheckout}>
                                     Заполнить данные для оформления заказа
 								</Link>
 							</div>

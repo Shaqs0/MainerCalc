@@ -8,63 +8,63 @@ import { ModelsPage } from './pages/ModelsPage/ModelsPage';
 
 const router = createBrowserRouter([
 	{
-		path: '/front/v1',
+		path: '/',
 		element: <StartPage/>
 	},
 	{
-		path: 'front/v1/main',
+		path: '/main',
 		element: <MainPage/>
 	},
 	{
-		path: 'front/v1/main/devices',
+		path: '/devices',
 		element: <DevicesPage/>
 	},
 	{
-		path: 'front/v1/main/devices/models',
+		path: '/models',
 		element: <ModelsPage/>
 	},
 	{
-		path: 'front/v1/main/devices/models/quantity',
+		path: '/quantity',
 		element: <QuantityOfDevices/>
 	},
 	{
-		path: 'front/v1/main/devices/models/quantity/total',
+		path: '/total',
 		element: <TotalPage/>
 	},
 	{
-		path: 'front/v1/main/devices/models/quantity/total/income',
+		path: '/income',
 		element: <IncomePage/>
 	},
 	{
-		path: 'front/v1/shop_devices',
+		path: '/shop_devices',
 		element: <ShopDevicesPage/>
 	},
 	{
-		path: 'front/v1/shop_devices/shop',
+		path: '/shop',
 		element: <ShopPage/>
 	},
 	{
-		path: 'front/v1/gopayment',
+		path: '/gopayment',
 		element: <GoToPaymentPage/>
 	},
 	{
-		path: 'front/v1/cart',
+		path: '/cart',
 		element: <CartPage/>
 	},
 	{
-		path: 'front/v1/delivery',
+		path: '/delivery',
 		element: <DeliveryPage/>
 	},
 	{
-		path: 'front/v1/contact',
+		path: '/contact',
 		element: <ContactPage/>
 	},
 	{
-		path: 'front/v1/payment',
+		path: '/payment',
 		element: <PaymentPage/>,
 	},
 	{
-		path: 'front/v1/shipping',
+		path: '/shipping',
 		element: <ShippingPage/>
 	}
 ]);

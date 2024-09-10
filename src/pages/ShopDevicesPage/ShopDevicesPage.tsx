@@ -59,7 +59,7 @@ export function ShopDevicesPage() {
 			console.log('Data received for brand:', brand, modelsData);
     
 			if (Array.isArray(modelsData) && modelsData.length > 0) {
-				navigate('./shop', {
+				navigate('/shop', {
 					state: {
 						modelsData,
 						brand,

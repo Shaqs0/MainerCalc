@@ -28,7 +28,7 @@ export function ContactPage() {
 		await sendApplication();
 
 		setLoading(false);
-		navigate('/front/v1');
+		navigate('/');
 	};
 
 	const sendApplication = async () => {

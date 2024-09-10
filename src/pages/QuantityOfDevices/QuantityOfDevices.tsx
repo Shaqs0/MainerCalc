@@ -19,7 +19,7 @@ export function QuantityOfDevices() {
 		  quantity: parseInt(deviceQuantity, 10) || 1 
 		};
 	  
-		navigate('./total', { 
+		navigate('/total', { 
 		  state: { 
 				newDevice,
 				devices: existingDevices,

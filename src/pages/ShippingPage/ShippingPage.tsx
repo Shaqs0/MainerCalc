@@ -13,7 +13,7 @@ export function ShippingPage() {
 				deliveryMethod,
 			};
 			localStorage.setItem('shippingData', JSON.stringify(shippingData));
-			navigate('/front/v1/contact');
+			navigate('/contact');
 		} else {
 			alert('Пожалуйста, выберите метод доставки');
 		}

@@ -62,7 +62,7 @@ export function ModelsPage() {
 	}, [modelsData]);
 
 	const handleModelClick = (model: Model) => {
-		navigate('./quantity', {
+		navigate('/quantity', {
 			state: {
 				selectedModel: {
 					...model,

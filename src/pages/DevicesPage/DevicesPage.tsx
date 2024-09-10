@@ -71,7 +71,7 @@ export function DevicesPage() {
 					hashrate: model.hashrate || 0,
 				}));
 
-				navigate('./models', {
+				navigate('/models', {
 					state: {
 						modelsData: devicesWithEnergyAndExtraction,
 						brand,

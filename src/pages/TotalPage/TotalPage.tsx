@@ -56,7 +56,7 @@ export function TotalPage() {
 	};
 
 	const handleAddDeviceClick = () => {
-		navigate('/devices', { state: { devices, electricityCost } });
+		navigate('/front/v1/main/devices', { state: { devices, electricityCost } });
 	};
 
 	const handleNextClick = async () => {
@@ -85,7 +85,7 @@ export function TotalPage() {
 	
 			console.log('API Response:', response.data);
 	
-			navigate('/income', { state: { incomeData: response.data, devices: requestData.devices } }); // Pass the devices array to IncomePage
+			navigate('/front/v1/main/devices/models/quantity/total/income', { state: { incomeData: response.data, devices: requestData.devices } }); // Pass the devices array to IncomePage
 	
 			setDevices([]);
 		} catch (error) {

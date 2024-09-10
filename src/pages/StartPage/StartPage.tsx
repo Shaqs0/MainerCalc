@@ -15,10 +15,10 @@ export function StartPage() {
 	return (
 		<div className={styles.container}>
 			<Link to='./shop_devices' className={styles.btn}>
-				<img src='src/pages/StartPage/shop.jpg' alt='Shop' />
+				<img src='/shop.jpg' alt='Shop' />
 			</Link>
-			<Link to='/main' className={styles.btn}>
-				<img src='src/pages/StartPage/calc.jpg' alt='Calculator' />
+			<Link to='./main' className={styles.btn}>
+				<img src='./calc.jpg' alt='Calculator' />
 			</Link>
 		</div>
 	);

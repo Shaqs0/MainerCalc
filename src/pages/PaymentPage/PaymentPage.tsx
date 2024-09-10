@@ -17,7 +17,7 @@ export function PaymentPage() {
 				payment_method: selectedOption
 			};
 			localStorage.setItem('paymentData', JSON.stringify(paymentData));
-			navigate('/shipping');
+			navigate('/front/v1/shipping');
 		} else {
 			alert('Пожалуйста, выберите метод оплаты');
 		}

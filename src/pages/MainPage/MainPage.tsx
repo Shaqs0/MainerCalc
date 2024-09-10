@@ -12,7 +12,7 @@ export function MainPage() {
 	const navigate = useNavigate();
 
 	const handleNextClick = () => {
-		navigate('/devices'); 
+		navigate('./devices'); 
 	};
 
 	return (

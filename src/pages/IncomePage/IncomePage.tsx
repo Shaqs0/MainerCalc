@@ -38,9 +38,9 @@ export function IncomePage() {
 					product_id: device.device_id,
 					product_num: device.device_quantity,
 					product_name: device.device_name || 'Default Name', 
-					product_name_full: device.device_name || 'Default Full Name',
+					device_full_name: device.device_full_name|| 'Default Full Name',
 				};
-	
+
 				console.log('Sending to basket:', basketData);
 	
 				try {

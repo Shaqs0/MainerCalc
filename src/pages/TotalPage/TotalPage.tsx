@@ -15,6 +15,7 @@ import { Spinner } from '../../components/ui/Spinner/Spinner';
 interface DeviceModel {
   id: number;
   name: string;
+  name_full: string;
   hashrate: number;
   device_energy: number;
   energy_consumption: number;
@@ -68,6 +69,7 @@ export function TotalPage() {
 					device_id: device.model.id,
 					device_quantity: device.quantity,
 					device_name: device.model.name,
+					device_full_name: device.model.name_full,
 					device_energy: device.model.device_energy || device.model.energy_consumption || 0,
 					device_hashrate: device.model.hashrate,
 				}))
@@ -85,7 +87,7 @@ export function TotalPage() {
 	
 			console.log('API Response:', response.data);
 	
-			navigate('/income', { state: { incomeData: response.data, devices: requestData.devices } }); // Pass the devices array to IncomePage
+			navigate('/income', { state: { incomeData: response.data, devices: requestData.devices } }); 
 	
 			setDevices([]);
 		} catch (error) {

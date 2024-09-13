@@ -66,10 +66,12 @@ export function DevicesPage() {
 				const devicesWithEnergyAndExtraction = modelsData.map((model: any) => ({
 					id: model.id,
 					name: model.name,
+					name_full: model.name_full,
 					device_energy: model.device_energy || 0,
 					extraction: model.extraction,
 					hashrate: model.hashrate || 0,
 				}));
+				
 
 				navigate('/models', {
 					state: {

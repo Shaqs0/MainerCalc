@@ -10,6 +10,7 @@ import { Spinner } from '../../components/ui/Spinner/Spinner';
 interface Model {
   id: number;
   name: string;
+  name_full: string;
   hashrate: string;
   device_energy: number;
   imageId?: number;

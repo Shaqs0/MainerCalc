@@ -26,34 +26,38 @@ export function IncomePage() {
 	const [isRequestSent, setIsRequestSent] = useState(false);
 
 	useEffect(() => {
-		if (isRequestSent) return;
-
-		if (devices) {  
+		const storedRequestStatus = sessionStorage.getItem('isRequestSent');
+		const hasRequestBeenSent = storedRequestStatus === 'true';
+	
+		if (hasRequestBeenSent || isRequestSent) return;
+	
+		if (devices) {
 			devices.forEach(async (device: any) => {
 				const basketData = {
 					person_id: userId,
 					product_id: device.device_id,
 					product_num: device.device_quantity,
 					product_name: device.device_name || 'Default Name', 
-					product_name_full: device.device_name|| 'Default Full Name',
+					product_name_full: device.device_name || 'Default Full Name',
 				};
-
+	
 				console.log('Sending to basket:', basketData);
-
+	
 				try {
 					const response = await axios.post(`${PREFIX}/basket/add-num-product`, basketData, {
 						headers: {
 							'Content-Type': 'application/json',
 						},
 					});
-
+	
 					console.log('Basket API Response:', response.data);
 				} catch (error) {
 					console.error('Error adding product to basket:', error);
 				}
 			});
 		}
-
+	
+		sessionStorage.setItem('isRequestSent', 'true');
 		setIsRequestSent(true);
 	}, [isRequestSent, userId, devices]);
 
@@ -123,9 +127,11 @@ export function IncomePage() {
 	};
 
 	const handleOrderButtonClick = () => {
-		localStorage.removeItem('requestData');
+		sessionStorage.removeItem('isRequestSent');
+		sessionStorage.removeItem('requestData'); 
 		navigate('/cart');
 	};
+	
 
 	return (
 		<div className={styles.pageContainer}>
